@@ -1,0 +1,58 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_synonyms__molecule_synonym__iexact=10-1074&limit=5&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms&format=json
+  response:
+    body:
+      string: '{"molecules": [{"max_phase": "2.0", "molecule_chembl_id": "CHEMBL4297679",
+        "molecule_hierarchy": {"active_chembl_id": "CHEMBL4297679", "molecule_chembl_id":
+        "CHEMBL4297679", "parent_chembl_id": "CHEMBL4297679"}, "molecule_synonyms":
+        [{"molecule_synonym": "10-1074", "syn_type": "OTHER", "synonyms": "10-1074"},
+        {"molecule_synonym": "10-1074", "syn_type": "RESEARCH_CODE", "synonyms": "10-1074"},
+        {"molecule_synonym": "10-1074-LS", "syn_type": "RESEARCH_CODE", "synonyms":
+        "10-1074-LS"}, {"molecule_synonym": "GS-2872", "syn_type": "RESEARCH_CODE",
+        "synonyms": "GS-2872"}, {"molecule_synonym": "Zinlirvimab", "syn_type": "INN",
+        "synonyms": "ZINLIRVIMAB"}, {"molecule_synonym": "Zinlirvimab", "syn_type":
+        "INN_FRENCH", "synonyms": "ZINLIRVIMAB"}, {"molecule_synonym": "Zinlirvimab",
+        "syn_type": "INN_SPANISH", "synonyms": "ZINLIRVIMAB"}, {"molecule_synonym":
+        "Zinlirvimab", "syn_type": "OTHER", "synonyms": "ZINLIRVIMAB"}, {"molecule_synonym":
+        "Zinlirvimab", "syn_type": "USAN", "synonyms": "ZINLIRVIMAB"}], "molecule_type":
+        "Antibody", "pref_name": "ZINLIRVIMAB"}], "page_meta": {"limit": 5, "next":
+        null, "offset": 0, "previous": null, "total_count": 1}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '1154'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:12 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'True'
+      x-chembl-retrieval-time:
+      - '0.058460235595703125'
+    status:
+      code: 200
+      message: OK
+version: 1

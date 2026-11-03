@@ -1,0 +1,219 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/stats/field/values?fields=Phase
+  response:
+    body:
+      string: '[{"type":"ENUM","piece":"Phase","field":"protocolSection.designModule.phases","missingStudiesCount":144616,"uniqueValuesCount":6,"topValues":[{"value":"NA","studiesCount":240302},{"value":"PHASE2","studiesCount":90829},{"value":"PHASE1","studiesCount":66163},{"value":"PHASE3","studiesCount":50145},{"value":"PHASE4","studiesCount":36043},{"value":"EARLY_PHASE1","studiesCount":6535}]}]'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '386'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:31 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      set-cookie:
+      - ncbi_sid=63AB997FDE0338DD_CBD9SID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '7'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/stats/field/sizes?fields=Condition
+  response:
+    body:
+      string: '[{"piece":"Condition","field":"protocolSection.conditionsModule.conditions","uniqueSizesCount":112,"minSize":1,"maxSize":354,"topSizes":[{"size":1,"studiesCount":384889},{"size":2,"studiesCount":113068},{"size":3,"studiesCount":55333},{"size":4,"studiesCount":25951},{"size":5,"studiesCount":13320},{"size":6,"studiesCount":5956},{"size":7,"studiesCount":3253},{"size":8,"studiesCount":1953},{"size":9,"studiesCount":1275},{"size":10,"studiesCount":853},{"size":11,"studiesCount":549},{"size":12,"studiesCount":438},{"size":13,"studiesCount":278},{"size":14,"studiesCount":254},{"size":15,"studiesCount":173},{"size":16,"studiesCount":155},{"size":17,"studiesCount":151},{"size":18,"studiesCount":95},{"size":19,"studiesCount":93},{"size":20,"studiesCount":71},{"size":22,"studiesCount":60},{"size":23,"studiesCount":58},{"size":21,"studiesCount":52},{"size":27,"studiesCount":40},{"size":25,"studiesCount":39},{"size":24,"studiesCount":31},{"size":28,"studiesCount":29},{"size":26,"studiesCount":28},{"size":29,"studiesCount":26},{"size":33,"studiesCount":20},{"size":31,"studiesCount":19},{"size":34,"studiesCount":17},{"size":30,"studiesCount":17},{"size":32,"studiesCount":14},{"size":38,"studiesCount":11},{"size":36,"studiesCount":11},{"size":35,"studiesCount":11},{"size":45,"studiesCount":10},{"size":41,"studiesCount":10},{"size":37,"studiesCount":10},{"size":44,"studiesCount":9},{"size":39,"studiesCount":8},{"size":50,"studiesCount":7},{"size":55,"studiesCount":6},{"size":42,"studiesCount":6},{"size":86,"studiesCount":5},{"size":64,"studiesCount":5},{"size":59,"studiesCount":5},{"size":46,"studiesCount":5},{"size":67,"studiesCount":4},{"size":60,"studiesCount":4},{"size":54,"studiesCount":4},{"size":48,"studiesCount":4},{"size":100,"studiesCount":3},{"size":89,"studiesCount":3},{"size":76,"studiesCount":3},{"size":62,"studiesCount":3},{"size":56,"studiesCount":3},{"size":52,"studiesCount":3},{"size":51,"studiesCount":3},{"size":43,"studiesCount":3},{"size":40,"studiesCount":3},{"size":136,"studiesCount":2},{"size":87,"studiesCount":2},{"size":85,"studiesCount":2},{"size":84,"studiesCount":2},{"size":83,"studiesCount":2},{"size":81,"studiesCount":2},{"size":80,"studiesCount":2},{"size":68,"studiesCount":2},{"size":63,"studiesCount":2},{"size":61,"studiesCount":2},{"size":58,"studiesCount":2},{"size":57,"studiesCount":2},{"size":53,"studiesCount":2},{"size":49,"studiesCount":2},{"size":47,"studiesCount":2},{"size":354,"studiesCount":1},{"size":187,"studiesCount":1},{"size":185,"studiesCount":1},{"size":179,"studiesCount":1},{"size":174,"studiesCount":1},{"size":172,"studiesCount":1},{"size":154,"studiesCount":1},{"size":145,"studiesCount":1},{"size":135,"studiesCount":1},{"size":127,"studiesCount":1},{"size":126,"studiesCount":1},{"size":124,"studiesCount":1},{"size":118,"studiesCount":1},{"size":117,"studiesCount":1},{"size":116,"studiesCount":1},{"size":114,"studiesCount":1},{"size":111,"studiesCount":1},{"size":104,"studiesCount":1},{"size":103,"studiesCount":1},{"size":102,"studiesCount":1},{"size":101,"studiesCount":1},{"size":97,"studiesCount":1},{"size":95,"studiesCount":1},{"size":94,"studiesCount":1},{"size":92,"studiesCount":1},{"size":88,"studiesCount":1},{"size":79,"studiesCount":1},{"size":78,"studiesCount":1},{"size":77,"studiesCount":1},{"size":74,"studiesCount":1},{"size":73,"studiesCount":1},{"size":72,"studiesCount":1},{"size":71,"studiesCount":1},{"size":66,"studiesCount":1},{"size":65,"studiesCount":1}]}]'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '3474'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:32 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '6'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/stats/size
+  response:
+    body:
+      string: '{"totalStudies":609811,"averageSizeBytes":17315,"percentiles":{"5%":4573,"10%":5323,"15%":5925,"20%":6465,"25%":6989,"30%":7512,"35%":8048,"40%":8615,"45%":9217,"50%":9875,"55%":10625,"60%":11475,"65%":12483,"70%":13732,"75%":15331,"80%":17593,"85%":21157,"90%":28350,"95%":49771,"99%":149643},"ranges":[{"sizeRange":"0
+        - 10 kb","studiesCount":320370},{"sizeRange":"10 - 20 kb","studiesCount":193371},{"sizeRange":"20
+        - 30 kb","studiesCount":40896},{"sizeRange":"30 - 40 kb","studiesCount":16446},{"sizeRange":"40
+        - 50 kb","studiesCount":9326},{"sizeRange":"50 - 60 kb","studiesCount":5984},{"sizeRange":"60
+        - 70 kb","studiesCount":4346},{"sizeRange":"70 - 80 kb","studiesCount":3264},{"sizeRange":"80
+        - 90 kb","studiesCount":2466},{"sizeRange":"90 - 100 kb","studiesCount":1938},{"sizeRange":"100
+        - 110 kb","studiesCount":1586},{"sizeRange":"110 - 120 kb","studiesCount":1306},{"sizeRange":"120
+        - 130 kb","studiesCount":1042},{"sizeRange":"130 - 140 kb","studiesCount":872},{"sizeRange":"140
+        - 150 kb","studiesCount":737},{"sizeRange":"150 - 160 kb","studiesCount":641},{"sizeRange":"160
+        - 170 kb","studiesCount":557},{"sizeRange":"170 - 180 kb","studiesCount":485},{"sizeRange":"180
+        - 190 kb","studiesCount":419},{"sizeRange":"190 - 200 kb","studiesCount":360},{"sizeRange":"200
+        - 210 kb","studiesCount":320},{"sizeRange":"210 - 220 kb","studiesCount":285},{"sizeRange":"220
+        - 230 kb","studiesCount":256},{"sizeRange":"230 - 240 kb","studiesCount":225},{"sizeRange":"240
+        - 250 kb","studiesCount":187},{"sizeRange":"250 - 260 kb","studiesCount":160},{"sizeRange":"260
+        - 270 kb","studiesCount":165},{"sizeRange":"270 - 280 kb","studiesCount":163},{"sizeRange":"280
+        - 290 kb","studiesCount":126},{"sizeRange":"290 - 300 kb","studiesCount":96},{"sizeRange":"300
+        - 310 kb","studiesCount":89},{"sizeRange":"310 - 320 kb","studiesCount":95},{"sizeRange":"320
+        - 330 kb","studiesCount":90},{"sizeRange":"330 - 340 kb","studiesCount":70},{"sizeRange":"340
+        - 350 kb","studiesCount":76},{"sizeRange":"350 - 360 kb","studiesCount":69},{"sizeRange":"360
+        - 370 kb","studiesCount":51},{"sizeRange":"370 - 380 kb","studiesCount":41},{"sizeRange":"380
+        - 390 kb","studiesCount":43},{"sizeRange":"390 - 400 kb","studiesCount":59},{"sizeRange":"400
+        - 410 kb","studiesCount":47},{"sizeRange":"410 - 420 kb","studiesCount":42},{"sizeRange":"420
+        - 430 kb","studiesCount":32},{"sizeRange":"430 - 440 kb","studiesCount":39},{"sizeRange":"440
+        - 450 kb","studiesCount":29},{"sizeRange":"450 - 460 kb","studiesCount":27},{"sizeRange":"460
+        - 470 kb","studiesCount":26},{"sizeRange":"470 - 480 kb","studiesCount":23},{"sizeRange":"480
+        - 490 kb","studiesCount":24},{"sizeRange":"490 - 500 kb","studiesCount":21},{"sizeRange":"500
+        - 510 kb","studiesCount":27},{"sizeRange":"510 - 520 kb","studiesCount":21},{"sizeRange":"520
+        - 530 kb","studiesCount":17},{"sizeRange":"530 - 540 kb","studiesCount":14},{"sizeRange":"540
+        - 550 kb","studiesCount":20},{"sizeRange":"550 - 560 kb","studiesCount":14},{"sizeRange":"560
+        - 570 kb","studiesCount":11},{"sizeRange":"570 - 580 kb","studiesCount":15},{"sizeRange":"580
+        - 590 kb","studiesCount":13},{"sizeRange":"590 - 600 kb","studiesCount":17},{"sizeRange":"600
+        - 610 kb","studiesCount":9},{"sizeRange":"610 - 620 kb","studiesCount":15},{"sizeRange":"620
+        - 630 kb","studiesCount":6},{"sizeRange":"630 - 640 kb","studiesCount":11},{"sizeRange":"640
+        - 650 kb","studiesCount":10},{"sizeRange":"650 - 660 kb","studiesCount":6},{"sizeRange":"660
+        - 670 kb","studiesCount":6},{"sizeRange":"670 - 680 kb","studiesCount":7},{"sizeRange":"680
+        - 690 kb","studiesCount":9},{"sizeRange":"690 - 700 kb","studiesCount":12},{"sizeRange":"700
+        - 710 kb","studiesCount":11},{"sizeRange":"710 - 720 kb","studiesCount":7},{"sizeRange":"720
+        - 730 kb","studiesCount":9},{"sizeRange":"730 - 740 kb","studiesCount":4},{"sizeRange":"740
+        - 750 kb","studiesCount":6},{"sizeRange":"750 - 760 kb","studiesCount":4},{"sizeRange":"760
+        - 770 kb","studiesCount":3},{"sizeRange":"770 - 780 kb","studiesCount":3},{"sizeRange":"780
+        - 790 kb","studiesCount":2},{"sizeRange":"790 - 800 kb","studiesCount":3},{"sizeRange":"800
+        - 810 kb","studiesCount":4},{"sizeRange":"810 - 820 kb","studiesCount":3},{"sizeRange":"820
+        - 830 kb","studiesCount":5},{"sizeRange":"830 - 840 kb","studiesCount":3},{"sizeRange":"840
+        - 850 kb","studiesCount":4},{"sizeRange":"850 - 860 kb","studiesCount":3},{"sizeRange":"860
+        - 870 kb","studiesCount":2},{"sizeRange":"870 - 880 kb","studiesCount":2},{"sizeRange":"880
+        - 890 kb","studiesCount":2},{"sizeRange":"890 - 900 kb","studiesCount":4},{"sizeRange":"900
+        - 910 kb","studiesCount":1},{"sizeRange":"910 - 920 kb","studiesCount":1},{"sizeRange":"920
+        - 930 kb","studiesCount":2},{"sizeRange":"930 - 940 kb","studiesCount":5},{"sizeRange":"950
+        - 960 kb","studiesCount":3},{"sizeRange":"960 - 970 kb","studiesCount":3},{"sizeRange":"970
+        - 980 kb","studiesCount":3},{"sizeRange":"980 - 990 kb","studiesCount":2},{"sizeRange":"990
+        - 1000 kb","studiesCount":2},{"sizeRange":"1000 - 1010 kb","studiesCount":2},{"sizeRange":"1010
+        - 1020 kb","studiesCount":2},{"sizeRange":"1030 - 1040 kb","studiesCount":3},{"sizeRange":"1040
+        - 1050 kb","studiesCount":1},{"sizeRange":"1060 - 1070 kb","studiesCount":3},{"sizeRange":"1070
+        - 1080 kb","studiesCount":2},{"sizeRange":"1080 - 1090 kb","studiesCount":2},{"sizeRange":"1090
+        - 1100 kb","studiesCount":2},{"sizeRange":"1120 - 1130 kb","studiesCount":1},{"sizeRange":"1130
+        - 1140 kb","studiesCount":1},{"sizeRange":"1140 - 1150 kb","studiesCount":2},{"sizeRange":"1160
+        - 1170 kb","studiesCount":2},{"sizeRange":"1180 - 1190 kb","studiesCount":1},{"sizeRange":"1190
+        - 1200 kb","studiesCount":1},{"sizeRange":"1210 - 1220 kb","studiesCount":1},{"sizeRange":"1230
+        - 1240 kb","studiesCount":1},{"sizeRange":"1260 - 1270 kb","studiesCount":2},{"sizeRange":"1280
+        - 1290 kb","studiesCount":1},{"sizeRange":"1290 - 1300 kb","studiesCount":1},{"sizeRange":"1310
+        - 1320 kb","studiesCount":1},{"sizeRange":"1330 - 1340 kb","studiesCount":2},{"sizeRange":"1340
+        - 1350 kb","studiesCount":1},{"sizeRange":"1380 - 1390 kb","studiesCount":1},{"sizeRange":"1400
+        - 1410 kb","studiesCount":1},{"sizeRange":"1410 - 1420 kb","studiesCount":2},{"sizeRange":"1450
+        - 1460 kb","studiesCount":1},{"sizeRange":"1510 - 1520 kb","studiesCount":1},{"sizeRange":"1690
+        - 1700 kb","studiesCount":3},{"sizeRange":"1700 - 1710 kb","studiesCount":1},{"sizeRange":"1860
+        - 1870 kb","studiesCount":1},{"sizeRange":"1920 - 1930 kb","studiesCount":1},{"sizeRange":"1960
+        - 1970 kb","studiesCount":1},{"sizeRange":"1970 - 1980 kb","studiesCount":1},{"sizeRange":"2020
+        - 2030 kb","studiesCount":1},{"sizeRange":"2110 - 2120 kb","studiesCount":2},{"sizeRange":"2460
+        - 2470 kb","studiesCount":1},{"sizeRange":"2670 - 2680 kb","studiesCount":1},{"sizeRange":"2740
+        - 2750 kb","studiesCount":1},{"sizeRange":"2790 - 2800 kb","studiesCount":1},{"sizeRange":"3510
+        - 3520 kb","studiesCount":1}],"largestStudies":[{"id":"NCT02723955","sizeBytes":3596767},{"id":"NCT03688620","sizeBytes":2865033},{"id":"NCT03278067","sizeBytes":2814054},{"id":"NCT01772004","sizeBytes":2734466},{"id":"NCT04403880","sizeBytes":2520867},{"id":"NCT04368728","sizeBytes":2167535},{"id":"NCT03192176","sizeBytes":2165312},{"id":"NCT04518410","sizeBytes":2070687},{"id":"NCT00042289","sizeBytes":2027096},{"id":"NCT02531633","sizeBytes":2007661}]}'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '7302'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:32 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '4'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

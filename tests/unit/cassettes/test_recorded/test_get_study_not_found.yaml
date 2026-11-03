@@ -1,0 +1,49 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies/NCT99999999?format=json
+  response:
+    body:
+      string: NCT number NCT99999999 not found
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '32'
+      content-type:
+      - text/plain; charset=UTF-8
+      date:
+      - Tue, 03 Nov 2026 09:25:28 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw"'
+      server:
+      - istio-envoy
+      set-cookie:
+      - ncbi_sid=AF597011610EB69D_4958SID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '10'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: Not Found
+version: 1

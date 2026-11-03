@@ -1,0 +1,68 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api-evsrest.nci.nih.gov
+    method: GET
+    uri: https://api-evsrest.nci.nih.gov/api/v1/concept/ncit/search?term=Triapine&type=match&include=synonyms&pageSize=5
+  response:
+    body:
+      string: '{"total":1,"timeTaken":35,"parameters":{"term":"Triapine","type":"match","include":"synonyms","fromRecord":0,"pageSize":5,"terminology":["ncit"]},"concepts":[{"code":"C2242","name":"Triapine","terminology":"ncit","version":"26.10d","conceptStatus":"DEFAULT","leaf":true,"active":true,"synonyms":[{"name":"Triapine","termType":"DN","type":"FULL_SYN","typeCode":"P90","source":"CTRP"},{"name":"OCX-0191","termType":"PT","type":"FULL_SYN","typeCode":"P90","source":"FDA","code":"U4XIL4091C","subSource":"UNII"},{"name":"3-aminopyridine-2-carboxaldehyde
+        thiosemicarbazone","termType":"PT","type":"FULL_SYN","typeCode":"P90","source":"NCI-GLOSS","code":"CDR0000044850"},{"name":"3-AP","termType":"PT","type":"FULL_SYN","typeCode":"P90","source":"NCI-GLOSS","code":"CDR0000044881"},{"name":"Triapine","termType":"PT","type":"FULL_SYN","typeCode":"P90","source":"NCI-GLOSS","code":"CDR0000367459"},{"name":"3-Aminopyridine-2-carboxaldehyde
+        Thiosemicarbazone","termType":"SN","type":"FULL_SYN","typeCode":"P90","source":"NCI"},{"name":"3-AP","termType":"AB","type":"FULL_SYN","typeCode":"P90","source":"NCI"},{"name":"3-Apct","termType":"AB","type":"FULL_SYN","typeCode":"P90","source":"NCI"},{"name":"OCX-191","termType":"CN","type":"FULL_SYN","typeCode":"P90","source":"NCI"},{"name":"OCX191","termType":"CN","type":"FULL_SYN","typeCode":"P90","source":"NCI"},{"name":"PAN-811","termType":"CN","type":"FULL_SYN","typeCode":"P90","source":"NCI"},{"name":"Triapine","termType":"PT","type":"FULL_SYN","typeCode":"P90","source":"NCI"},{"name":"Triapine","type":"Display_Name","typeCode":"P107"},{"name":"Triapine","type":"Preferred_Name","typeCode":"P108"}]}]}'
+    headers:
+      connection:
+      - keep-alive
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:18 GMT
+      server:
+      - Apache
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+    status:
+      code: 200
+      message: ''
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api-evsrest.nci.nih.gov
+    method: GET
+    uri: https://api-evsrest.nci.nih.gov/api/v1/concept/ncit/search?term=NSC+740&type=match&include=synonyms&pageSize=5
+  response:
+    body:
+      string: '{"total":0,"timeTaken":32,"parameters":{"term":"NSC 740","type":"match","include":"synonyms","fromRecord":0,"pageSize":5,"terminology":["ncit"]}}'
+    headers:
+      connection:
+      - keep-alive
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:18 GMT
+      server:
+      - Apache
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+    status:
+      code: 200
+      message: ''
+version: 1

@@ -1,0 +1,70 @@
+interactions:
+- request:
+    body: name=zinlirvimab
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '16'
+      content-type:
+      - application/x-www-form-urlencoded
+      host:
+      - pubchem.ncbi.nlm.nih.gov
+    method: POST
+    uri: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/synonyms/JSON
+  response:
+    body:
+      string: "{\n  \"Fault\": {\n    \"Code\": \"PUGREST.NotFound\",\n    \"Message\":
+        \"No CID found\",\n    \"Details\": [\n      \"No CID found that matches the
+        given name\"\n    ]\n  }\n}\n"
+    headers:
+      access-control-allow-origin:
+      - '*'
+      alt-svc:
+      - clear
+      cache-control:
+      - private
+      content-length:
+      - '156'
+      content-security-policy:
+      - upgrade-insecure-requests
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:16 GMT
+      expires:
+      - Tue, 03 Nov 2026 10:25:16 GMT
+      ncbi-phid:
+      - 95B76A62AE9A87C10000000000000001.m_1
+      ncbi-sid:
+      - 95B76A62AE9A87C1_0000SID
+      referrer-policy:
+      - origin-when-cross-origin
+      server:
+      - Apache
+      set-cookie:
+      - ncbi_sid=95B76A62AE9A87C1_0000SID; domain=.nih.gov; path=/; expires=Wed, 03
+        Nov 2027 09:25:16 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-throttling-control:
+      - 'Request Count status: Green (0%), Request Time status: Green (0%), Service
+        status: Green (33%)'
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: PUGREST.NotFound
+version: 1

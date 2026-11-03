@@ -1,0 +1,186 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies?query.spons=%22National+Cancer+Institute+%28NCI%29%22&fields=protocolSection.identificationModule%7CprotocolSection.statusModule%7CprotocolSection.sponsorCollaboratorsModule%7CprotocolSection.conditionsModule%7CprotocolSection.designModule%7CprotocolSection.armsInterventionsModule%7CderivedSection.conditionBrowseModule%7CderivedSection.interventionBrowseModule%7ChasResults&format=json&pageSize=5
+  response:
+    body:
+      string: '{"studies":[
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT01266031","orgStudyIdInfo":{"id":"999916116"},"secondaryIdInfos":[{"id":"16-C-N116"}],"organization":{"fullName":"National
+        Institutes of Health Clinical Center (CC)","class":"NIH"},"briefTitle":"Phase
+        I/II Adaptive Randomized Trial of Bevacizumab Versus Bevacizumab Plus Vorinostat
+        in Adults With Recurrent Glioblastoma","officialTitle":"Phase I/II Adaptive
+        Randomized Trial of Bevacizumab Versus Bevacizumab Plus Vorinostat in Adults
+        With Recurrent Glioblastoma"},"statusModule":{"statusVerifiedDate":"2018-07","overallStatus":"COMPLETED","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"2011-07-12","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2015-06-30","type":"ACTUAL"},"completionDateStruct":{"date":"2017-01-31","type":"ACTUAL"},"studyFirstSubmitDate":"2010-12-22","studyFirstSubmitQcDate":"2010-12-22","studyFirstPostDateStruct":{"date":"2010-12-24","type":"ESTIMATED"},"resultsFirstSubmitDate":"2016-03-15","resultsFirstSubmitQcDate":"2016-08-02","resultsFirstPostDateStruct":{"date":"2016-09-23","type":"ESTIMATED"},"lastUpdateSubmitDate":"2018-07-03","lastUpdatePostDateStruct":{"date":"2018-07-31","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"PRINCIPAL_INVESTIGATOR","investigatorFullName":"Mark
+        Gilbert, M.D.","investigatorTitle":"Principal Investigator","investigatorAffiliation":"National
+        Cancer Institute (NCI)"},"leadSponsor":{"name":"National Cancer Institute
+        (NCI)","class":"NIH"},"collaborators":[{"name":"M.D. Anderson Cancer Center","class":"OTHER"},{"name":"Genentech,
+        Inc.","class":"INDUSTRY"},{"name":"Merck Sharp & Dohme LLC","class":"INDUSTRY"},{"name":"Brain
+        Tumor Trials Collaborative","class":"OTHER"},{"name":"Ohio State University","class":"OTHER"},{"name":"Northwestern
+        University","class":"OTHER"},{"name":"UF Health Cancer Center at Orlando Health","class":"UNKNOWN"},{"name":"Baylor
+        Health Care System","class":"OTHER"},{"name":"MUSC Hollings Cancer Center","class":"UNKNOWN"},{"name":"University
+        of Utah Health System","class":"UNKNOWN"},{"name":"University of Washington","class":"OTHER"},{"name":"Henry
+        Ford Health System","class":"OTHER"},{"name":"Columbia University","class":"OTHER"},{"name":"Rush
+        University Medical Center","class":"OTHER"},{"name":"Endeavor Health","class":"OTHER"},{"name":"The
+        Cleveland Clinic","class":"OTHER"},{"name":"University of North Carolina,
+        Chapel Hill","class":"OTHER"},{"name":"Washington University School of Medicine","class":"OTHER"},{"name":"Texas
+        Oncology-Austin","class":"UNKNOWN"}]},"conditionsModule":{"conditions":["Malignant
+        Glioma","Recurrent Glioblastoma"],"keywords":["Glioblastoma Multiforme"]},"designModule":{"studyType":"INTERVENTIONAL","phases":["PHASE1","PHASE2"],"designInfo":{"allocation":"RANDOMIZED","interventionModel":"PARALLEL","primaryPurpose":"TREATMENT","maskingInfo":{"masking":"NONE"}},"enrollmentInfo":{"count":96,"type":"ACTUAL"}},"armsInterventionsModule":{"armGroups":[{"label":"Bevacizumab","type":"EXPERIMENTAL","description":"10
+        mg/kg/dose by vein on days 1 and 15 of a 28 day cycle.","interventionNames":["Drug:
+        bevacizumab"]},{"label":"Vorinostat and Bevacizumab","type":"EXPERIMENTAL","description":"Vorinostat:
+        400 mg/day by mouth on days 1 to 7 and days 15 to 21 of a 28 day cycle.\n\nBevacizumab:
+        10 mg/kg/dose by vein on days 1 and 15 of a 28 day cycle.","interventionNames":["Drug:
+        vorinostat","Drug: bevacizumab"]}],"interventions":[{"type":"DRUG","name":"vorinostat","description":"Vorinostat
+        400mg/day will be administered on day 1 to 7 and day 15 to 21 orally on a
+        28 day cycle in the arm with combination of vorinostat and bevacizumab. Vorinostat
+        will be administered orally. Vorinostat capsules should not be opened or crushed
+        and must be administered whole.","armGroupLabels":["Vorinostat and Bevacizumab"],"otherNames":["Zolinza"]},{"type":"DRUG","name":"bevacizumab","description":"Bevacizumab
+        10mg/kg will be administered on day 1 and 15 intravenously on a 28 day cycle
+        in both arms.","armGroupLabels":["Bevacizumab","Vorinostat and Bevacizumab"],"otherNames":["Avastin"]}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D005910","term":"Glioma"},{"id":"D005909","term":"Glioblastoma"}],"ancestors":[{"id":"D018302","term":"Neoplasms,
+        Neuroepithelial"},{"id":"D017599","term":"Neuroectodermal Tumors"},{"id":"D009373","term":"Neoplasms,
+        Germ Cell and Embryonal"},{"id":"D009370","term":"Neoplasms by Histologic
+        Type"},{"id":"D009369","term":"Neoplasms"},{"id":"D009375","term":"Neoplasms,
+        Glandular and Epithelial"},{"id":"D009380","term":"Neoplasms, Nerve Tissue"},{"id":"D001254","term":"Astrocytoma"}]},"interventionBrowseModule":{"meshes":[{"id":"D000077337","term":"Vorinostat"},{"id":"D000068258","term":"Bevacizumab"}],"ancestors":[{"id":"D000813","term":"Anilides"},{"id":"D000577","term":"Amides"},{"id":"D009930","term":"Organic
+        Chemicals"},{"id":"D000814","term":"Aniline Compounds"},{"id":"D000588","term":"Amines"},{"id":"D006877","term":"Hydroxamic
+        Acids"},{"id":"D006898","term":"Hydroxylamines"},{"id":"D006880","term":"Hydroxy
+        Acids"},{"id":"D002264","term":"Carboxylic Acids"},{"id":"D061067","term":"Antibodies,
+        Monoclonal, Humanized"},{"id":"D000911","term":"Antibodies, Monoclonal"},{"id":"D000906","term":"Antibodies"},{"id":"D007136","term":"Immunoglobulins"},{"id":"D007162","term":"Immunoproteins"},{"id":"D001798","term":"Blood
+        Proteins"},{"id":"D011506","term":"Proteins"},{"id":"D000602","term":"Amino
+        Acids, Peptides, and Proteins"},{"id":"D012712","term":"Serum Globulins"},{"id":"D005916","term":"Globulins"}]}},"hasResults":true},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT05431439","orgStudyIdInfo":{"id":"10000046"},"secondaryIdInfos":[{"id":"000046-C"}],"organization":{"fullName":"National
+        Institutes of Health Clinical Center (CC)","class":"NIH"},"briefTitle":"Omics
+        of Cancer: OncoGenomics","officialTitle":"Omics of Cancer: OncoGenomics"},"statusModule":{"statusVerifiedDate":"2023-09","overallStatus":"WITHDRAWN","whyStopped":"No
+        participants enrolled","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"2023-09-27","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2023-09-27","type":"ACTUAL"},"completionDateStruct":{"date":"2023-09-27","type":"ACTUAL"},"studyFirstSubmitDate":"2022-06-17","studyFirstSubmitQcDate":"2022-06-23","studyFirstPostDateStruct":{"date":"2022-06-24","type":"ACTUAL"},"lastUpdateSubmitDate":"2023-09-27","lastUpdatePostDateStruct":{"date":"2023-09-29","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"SPONSOR"},"leadSponsor":{"name":"National
+        Cancer Institute (NCI)","class":"NIH"}},"conditionsModule":{"conditions":["Neoplasms","Cancer"],"keywords":["Oncogenomics","Malignancies","Therapeutic
+        Strategies","Human Genome Project","Cancer","Tumor Genome","Natural History"]},"designModule":{"studyType":"OBSERVATIONAL","designInfo":{"observationalModel":"COHORT","timePerspective":"PROSPECTIVE"},"enrollmentInfo":{"count":0,"type":"ACTUAL"}},"armsInterventionsModule":{"armGroups":[{"label":"Cohort
+        1","description":"Participants with cancer or cancer predisposition"}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D009369","term":"Neoplasms"}]}},"hasResults":false},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT04007601","orgStudyIdInfo":{"id":"NEUROSTIM"},"secondaryIdInfos":[{"id":"R01CA239630","type":"NIH","link":"https://reporter.nih.gov/quickSearch/R01CA239630"}],"organization":{"fullName":"St.
+        Jude Children''s Research Hospital","class":"OTHER"},"briefTitle":"Neurostimulation
+        In Adult Survivors of Childhood Acute Lymphoblastic Leukemia (ALL)","officialTitle":"Neurostimulation
+        In Adult Survivors of Childhood Acute Lymphoblastic Leukemia (ALL)"},"statusModule":{"statusVerifiedDate":"2026-10","overallStatus":"COMPLETED","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"2019-12-12","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2023-06-21","type":"ACTUAL"},"completionDateStruct":{"date":"2023-06-21","type":"ACTUAL"},"studyFirstSubmitDate":"2019-06-18","studyFirstSubmitQcDate":"2019-07-01","studyFirstPostDateStruct":{"date":"2019-07-05","type":"ACTUAL"},"resultsFirstSubmitDate":"2024-05-06","resultsFirstSubmitQcDate":"2026-10-15","resultsFirstPostDateStruct":{"date":"2026-10-16","type":"ACTUAL"},"lastUpdateSubmitDate":"2026-10-19","lastUpdatePostDateStruct":{"date":"2026-10-21","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"SPONSOR"},"leadSponsor":{"name":"St.
+        Jude Children''s Research Hospital","class":"OTHER"},"collaborators":[{"name":"National
+        Cancer Institute (NCI)","class":"NIH"}]},"conditionsModule":{"conditions":["Acute
+        Lymphoblastic Leukemia"],"keywords":["Acute Lymphoblastic Leukemia","Neurocognitive
+        impairment","Executive dysfunction","Survivorship"]},"designModule":{"studyType":"INTERVENTIONAL","phases":["NA"],"designInfo":{"allocation":"RANDOMIZED","interventionModel":"PARALLEL","primaryPurpose":"SUPPORTIVE_CARE","maskingInfo":{"masking":"QUADRUPLE","whoMasked":["PARTICIPANT","CARE_PROVIDER","INVESTIGATOR","OUTCOMES_ASSESSOR"]}},"enrollmentInfo":{"count":127,"type":"ACTUAL"}},"armsInterventionsModule":{"armGroups":[{"label":"Active
+        tDCS","type":"ACTIVE_COMPARATOR","description":"Remotely delivered active
+        tDCS + cognitive training","interventionNames":["Device: Active tDCS"]},{"label":"Sham
+        tDCS","type":"PLACEBO_COMPARATOR","description":"Remotely delivered sham tDCS
+        + cognitive training","interventionNames":["Device: Sham tDCS"]}],"interventions":[{"type":"DEVICE","name":"Active
+        tDCS","description":"Participants will receive active 1mA direct current stimulation
+        over the left dorsolateral prefrontal cortex for 20 minutes. Cognitive training:
+        Participants will complete 20 minutes of online cognitive training via Lumosity
+        two days per week for a 6-month intervention period.","armGroupLabels":["Active
+        tDCS"]},{"type":"DEVICE","name":"Sham tDCS","description":"Participants will
+        receive sham (no direct current) stimulation over the left dorsolateral prefrontal
+        cortex for 20 minutes. Cognitive training: Participants will complete 20 minutes
+        of online cognitive training via Lumosity two days per week for a 6-month
+        intervention period.","armGroupLabels":["Sham tDCS"]}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D054198","term":"Precursor
+        Cell Lymphoblastic Leukemia-Lymphoma"}],"ancestors":[{"id":"D007945","term":"Leukemia,
+        Lymphoid"},{"id":"D007938","term":"Leukemia"},{"id":"D009370","term":"Neoplasms
+        by Histologic Type"},{"id":"D009369","term":"Neoplasms"},{"id":"D006402","term":"Hematologic
+        Diseases"},{"id":"D006425","term":"Hemic and Lymphatic Diseases"},{"id":"D008232","term":"Lymphoproliferative
+        Disorders"},{"id":"D008206","term":"Lymphatic Diseases"},{"id":"D007160","term":"Immunoproliferative
+        Disorders"},{"id":"D007154","term":"Immune System Diseases"}]}},"hasResults":true},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT05583981","orgStudyIdInfo":{"id":"OSU-21198"},"secondaryIdInfos":[{"id":"NCI-2021-08725","type":"REGISTRY","domain":"CTRP
+        (Clinical Trial Reporting Program)"},{"id":"1K08CA263488-01A1","type":"NIH","link":"https://reporter.nih.gov/quickSearch/1K08CA263488-01A1"},{"id":"202010121","type":"OTHER_GRANT","domain":"Alliance
+        NCTN Foundation"}],"organization":{"fullName":"Ohio State University Comprehensive
+        Cancer Center","class":"OTHER"},"briefTitle":"Stakeholder Assessment of Implementing
+        the Commission on Cancer Operative Standards for Cancer Surgery","officialTitle":"Stakeholder
+        Assessment of Implementing the Commission on Cancer Operative Standards for
+        Cancer Surgery"},"statusModule":{"statusVerifiedDate":"2023-02","overallStatus":"COMPLETED","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"2021-12-01","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2022-06-15","type":"ACTUAL"},"completionDateStruct":{"date":"2022-06-15","type":"ACTUAL"},"studyFirstSubmitDate":"2022-10-12","studyFirstSubmitQcDate":"2022-10-13","studyFirstPostDateStruct":{"date":"2022-10-18","type":"ACTUAL"},"lastUpdateSubmitDate":"2023-02-28","lastUpdatePostDateStruct":{"date":"2023-03-02","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"PRINCIPAL_INVESTIGATOR","investigatorFullName":"Ko
+        Un Park","investigatorTitle":"Principal Investigator","investigatorAffiliation":"Ohio
+        State University Comprehensive Cancer Center"},"leadSponsor":{"name":"Ohio
+        State University Comprehensive Cancer Center","class":"OTHER"},"collaborators":[{"name":"National
+        Cancer Institute (NCI)","class":"NIH"}]},"conditionsModule":{"conditions":["Breast
+        Carcinoma"]},"designModule":{"studyType":"OBSERVATIONAL","designInfo":{"observationalModel":"COHORT","timePerspective":"PROSPECTIVE"},"enrollmentInfo":{"count":31,"type":"ACTUAL"}},"armsInterventionsModule":{"armGroups":[{"label":"Observational
+        (interview)","description":"Participants participate in interview over 30-60
+        minutes.","interventionNames":["Other: Interview"]}],"interventions":[{"type":"OTHER","name":"Interview","description":"Participate
+        in interview","armGroupLabels":["Observational (interview)"]}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D001943","term":"Breast
+        Neoplasms"}],"ancestors":[{"id":"D009371","term":"Neoplasms by Site"},{"id":"D009369","term":"Neoplasms"},{"id":"D001941","term":"Breast
+        Diseases"},{"id":"D012871","term":"Skin Diseases"},{"id":"D017437","term":"Skin
+        and Connective Tissue Diseases"}]},"interventionBrowseModule":{"meshes":[{"id":"D007407","term":"Interviews
+        as Topic"}],"ancestors":[{"id":"D003625","term":"Data Collection"},{"id":"D004812","term":"Epidemiologic
+        Methods"},{"id":"D008919","term":"Investigative Techniques"},{"id":"D017531","term":"Health
+        Care Evaluation Mechanisms"},{"id":"D011787","term":"Quality of Health Care"},{"id":"D017530","term":"Health
+        Care Quality, Access, and Evaluation"},{"id":"D011634","term":"Public Health"},{"id":"D004778","term":"Environment
+        and Public Health"}]}},"hasResults":false},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT03258567","orgStudyIdInfo":{"id":"170125"},"secondaryIdInfos":[{"id":"17-C-0125"}],"organization":{"fullName":"National
+        Institutes of Health Clinical Center (CC)","class":"NIH"},"briefTitle":"Nivolumab
+        in Epstein-Barr Virus (EBV)-Positive Lymphoproliferative Disorders and EBV-Positive
+        Non-HodgkinLymphomas","officialTitle":"Phase 2 Trial of Nivolumab in Epstein-Barr
+        Virus (EBV)-Positive Lymphoproliferative Disorders and EBV-Positive Non-Hodgkin
+        Lymphomas"},"statusModule":{"statusVerifiedDate":"2026-10-13","overallStatus":"RECRUITING","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"2018-04-26","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2029-06-01","type":"ESTIMATED"},"completionDateStruct":{"date":"2031-06-01","type":"ESTIMATED"},"studyFirstSubmitDate":"2017-08-22","studyFirstSubmitQcDate":"2017-08-22","studyFirstPostDateStruct":{"date":"2017-08-23","type":"ACTUAL"},"lastUpdateSubmitDate":"2026-10-15","lastUpdatePostDateStruct":{"date":"2026-10-16","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"SPONSOR"},"leadSponsor":{"name":"National
+        Cancer Institute (NCI)","class":"NIH"}},"conditionsModule":{"conditions":["Epstein-Barr
+        Virus Infections","Lymphoma","Lymphoproliferative Disorder","Disorders, Lymphoproliferative"],"keywords":["Monoclonal
+        Antibody"]},"designModule":{"studyType":"INTERVENTIONAL","phases":["PHASE2"],"designInfo":{"allocation":"NON_RANDOMIZED","interventionModel":"SINGLE_GROUP","primaryPurpose":"TREATMENT","maskingInfo":{"masking":"NONE"}},"enrollmentInfo":{"count":40,"type":"ESTIMATED"}},"armsInterventionsModule":{"armGroups":[{"label":"Nivolumab
+        (A)","type":"EXPERIMENTAL","description":"Nivolumab, 3mg/kg IV every 2 weeks
+        for up to 2 years in subjects with responding disease with clinical benefit
+        if they are tolerating treatment (closed effective with activation of Amendment
+        C)","interventionNames":["Biological: Nivolumab"]},{"label":"Nivolumab (B)","type":"EXPERIMENTAL","description":"Nivolumab,
+        480 mg IV every 4 weeks for up to 2 years in subjects with responding disease
+        with clinical benefit if they are tolerating treatment","interventionNames":["Biological:
+        Nivolumab"]}],"interventions":[{"type":"BIOLOGICAL","name":"Nivolumab","description":"Nivolumab,
+        480 mg IV every 4 weeks for up to 2 years in subjects with responding disease
+        with clinical benefit if they are tolerating treatment","armGroupLabels":["Nivolumab
+        (A)","Nivolumab (B)"]}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D020031","term":"Epstein-Barr
+        Virus Infections"},{"id":"D008223","term":"Lymphoma"},{"id":"D008232","term":"Lymphoproliferative
+        Disorders"}],"ancestors":[{"id":"D006566","term":"Herpesviridae Infections"},{"id":"D004266","term":"DNA
+        Virus Infections"},{"id":"D014777","term":"Virus Diseases"},{"id":"D007239","term":"Infections"},{"id":"D014412","term":"Tumor
+        Virus Infections"},{"id":"D009370","term":"Neoplasms by Histologic Type"},{"id":"D009369","term":"Neoplasms"},{"id":"D008206","term":"Lymphatic
+        Diseases"},{"id":"D006425","term":"Hemic and Lymphatic Diseases"},{"id":"D007160","term":"Immunoproliferative
+        Disorders"},{"id":"D007154","term":"Immune System Diseases"}]},"interventionBrowseModule":{"meshes":[{"id":"D000077594","term":"Nivolumab"}],"ancestors":[{"id":"D061067","term":"Antibodies,
+        Monoclonal, Humanized"},{"id":"D000911","term":"Antibodies, Monoclonal"},{"id":"D000906","term":"Antibodies"},{"id":"D007136","term":"Immunoglobulins"},{"id":"D007162","term":"Immunoproteins"},{"id":"D001798","term":"Blood
+        Proteins"},{"id":"D011506","term":"Proteins"},{"id":"D000602","term":"Amino
+        Acids, Peptides, and Proteins"},{"id":"D012712","term":"Serum Globulins"},{"id":"D005916","term":"Globulins"}]}},"hasResults":false}
+
+        ],"nextPageToken":"ZVJ76sWHmqU2wRk2CJf6_LLvwtOWKd8od7KrgP4Tnj-e"}'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '17996'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:33 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      set-cookie:
+      - ncbi_sid=02325D311069BFDC_A7B0SID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '12'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

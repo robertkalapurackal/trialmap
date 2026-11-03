@@ -1,0 +1,286 @@
+# trialmap
+
+A typed Python client for the **ClinicalTrials.gov v2 API**. It also turns the drug codes in trial
+records (`NSC 740`, `10-1074`, `VRC-HIVMAB060-00-AB`) into **named assets** (methotrexate,
+zinlirvimab, VRC01) and groups a sponsor's trials into a **pipeline**: company → asset → trials.
+
+```console
+$ pip install trialmap              # core: httpx + platformdirs
+$ pip install "trialmap[pandas]"    # + DataFrame output
+```
+
+Requires Python ≥ 3.10.
+
+## Why
+
+ClinicalTrials.gov retired its classic API in 2024. Existing wrappers leave gaps:
+
+| | `pytrials` 1.0 | trialmap |
+|---|---|---|
+| Search fields | `query.term` only | every `query.*`, `filter.*`, `postFilter.*`, `aggFilters`, `geoDecay`, `fields`, `sort`… (checked against the OpenAPI spec in CI) |
+| Pagination | capped at 1000, no `pageToken` | `iter_studies()` follows `nextPageToken`; optional `max_studies` |
+| Encoding | search text pasted into the URL ("Texas A&M University" breaks) | parameters are URL-encoded by httpx |
+| Nested data | flattened CSV | typed models + raw JSON; DataFrames can be exploded per intervention/sponsor |
+| Drug → asset | — | ChEMBL → PubChem (+ NCI EVS, your own lists) with caching |
+
+## Quick start: the API client
+
+```python
+from trialmap import CTGovClient, Status, Phase
+
+with CTGovClient() as ct:
+    # every page, typed
+    for study in ct.iter_studies(
+        query_spons='"National Cancer Institute"',
+        filter_overall_status=[Status.RECRUITING, Status.NOT_YET_RECRUITING],
+        filter_advanced="AREA[Phase](PHASE2 OR PHASE3)",
+        max_studies=500,
+    ):
+        print(study.nct_id, study.phases, study.lead_sponsor.name, study.brief_title)
+        for iv in study.interventions:
+            print("   ", iv.type, iv.name, iv.other_names)
+
+    ct.count_studies(query_cond='"atopic dermatitis"')  # → int
+    page = ct.search_studies(query_intr="triapine", page_size=50, count_total=True)
+    page.studies, page.next_page_token, page.total_count
+
+    study = ct.get_study("NCT02256631")  # typed
+    # format: json | csv | json.zip | fhir.json | ris
+    fhir = ct.get_study_raw("NCT02256631", format="fhir.json")
+    raw = study.raw["resultsSection"]  # all the JSON is still there
+```
+
+Every endpoint in the v2 spec is covered:
+
+| Endpoint | Method |
+|---|---|
+| `GET /studies` | `search_studies`, `search_studies_raw` (json/csv), `iter_studies`, `iter_pages`, `count_studies` |
+| `GET /studies/{nctId}` | `get_study`, `get_study_raw` |
+| `GET /studies/metadata` | `metadata(include_indexed_only=, include_historic_only=)` |
+| `GET /studies/search-areas` | `search_areas()` |
+| `GET /studies/enums` | `enums()` |
+| `GET /stats/size` | `size_stats()` |
+| `GET /stats/field/values` | `field_values(fields, types=)` |
+| `GET /stats/field/sizes` | `field_sizes(fields)` |
+| `GET /version` | `version()` |
+
+**Search parameters** are keyword arguments: the API name in snake_case (`query.cond` → `query_cond`,
+`filter.overallStatus` → `filter_overall_status`, `postFilter.geo` → `post_filter_geo`). The
+full list, with docs, is `trialmap.StudyQueryParams`. Lists are pipe-joined for you. A
+`StudyQuery` holds a reusable set:
+
+```python
+from trialmap import StudyQuery, GeoDistance
+
+q = StudyQuery(
+    query_cond="psoriasis",
+    filter_geo=GeoDistance(51.5, -0.12, 50, "km"),
+    fields=["NCTId", "BriefTitle", "LeadSponsorName"],
+    sort=["LastUpdatePostDate:desc"],
+)
+for s in ct.iter_studies(q, raw=True):  # raw=True yields the JSON dicts
+    ...
+```
+
+**Typed models** (`trialmap.models`) cover identification, status and dates, lead sponsor and
+collaborators (with agency class), conditions, keywords, design, phases, enrollment,
+interventions (with `other_names`) and MeSH terms. Every model keeps `.raw`. The raw JSON is
+typed too, with TypedDicts generated from the spec (`StudyDict`, …). Enum fields hold the API
+string. `trialmap.enums` has every API enum, and its members compare equal to those strings.
+
+**DataFrames** need the `[pandas]` extra. Without pandas, `study_rows()` returns the same rows as
+dicts:
+
+```python
+from trialmap import to_frame
+
+df = to_frame(studies)  # one row per study, lists joined with "|"
+# one row per intervention, other_names kept with it
+df = to_frame(studies, explode="interventions")
+df = to_frame(studies, explode="sponsors")  # one row per sponsor with class + role
+```
+
+**Reliability:**
+- GET requests retry on 429/5xx and network errors, with exponential backoff and jitter.
+  `Retry-After` is honoured.
+- Requests are rate limited (2/s by default; `rate_limit=` changes it).
+- Every request has a timeout.
+- The User-Agent is configurable (see [User-Agent](#user-agent)).
+
+## Quick start: drug codes → assets
+
+```python
+from trialmap.assets import AssetResolver
+
+with AssetResolver() as r:  # ChEMBL exact synonym → PubChem; on-disk cache
+    r.resolve("NSC 740").asset_name  # 'methotrexate' (PubChem)
+    r.resolve("10-1074").asset_name  # 'zinlirvimab'  (ChEMBL, Antibody, max phase 2)
+    m = r.resolve("VRC-HIVMAB060-00-AB", other_names=["VRC01"])  # matched on "VRC01"
+    m.resolution.source, m.resolution.source_id, m.resolution.url, m.resolution.matched_on
+```
+
+How a name is resolved:
+
+1. **Cleaning.** The name loses dose ("100 mg", "1*10^11 vp"), regimen ("Q4W", "once
+   daily"), route and formulation ("oral tablet", "prefilled syringe"), arm labels ("Dose Level
+   2", "Experimental: …") and stray punctuation ("XYZ-21235,").
+2. **Skipped interventions.** Placebo, vehicle, standard of care and sham are dropped, as are
+   non-drug types. Only `DRUG`, `BIOLOGICAL`, `GENETIC` and `COMBINATION_PRODUCT` are resolved.
+3. **Multi-product names.** Names that list several products are split (`A + B`, `A; Placebo`,
+   `A, B`). A bare `/` is not split, because `ABC/3TC/DTG` is one product.
+4. **Candidate order.** The intervention name is tried first, then each `otherNames` entry, then
+   any text in parentheses.
+5. **Resolver order.** For each candidate, each resolver is tried in turn. The first hit wins.
+6. **Unresolved codes.** A code that nothing resolves stays its own asset (`needs_review=True`).
+
+| Resolver | Good at | Notes |
+|---|---|---|
+| `ChemblResolver` (default) | antibodies, research codes, approved drugs | exact `molecule_synonym`/`pref_name` match, never free-text search; gives `molecule_type`, `max_phase` |
+| `PubChemResolver` (default) | small molecules, peptides | prefers the `[INN]` synonym; antibodies usually miss; ≤ 5 req/s |
+| `NciEvsResolver` (opt-in) | NCI Thesaurus concepts | exact `match` mode (the `contains` mode is too noisy) |
+| `MappingResolver` | your internal pipeline list | dict or CSV (`name,asset`), case/punctuation-insensitive |
+
+**Your own resolver** is anything with a `name` and a `lookup()` method:
+
+```python
+from trialmap.assets import AssetResolver, ChemblResolver, PubChemResolver, Resolution
+
+
+class InternalPipeline:
+    name = "internal"
+
+    def lookup(self, name: str) -> Resolution | None:  # None = definite miss (cached)
+        asset = MY_TABLE.get(name.upper())  # raise ResolverError = transient (not cached)
+        return Resolution(asset, source=self.name) if asset else None
+
+
+r = AssetResolver([InternalPipeline(), ChemblResolver(), PubChemResolver()])
+```
+
+**Cache.** The default is SQLite in the user cache directory
+(`~/Library/Caches/trialmap/` on macOS, `~/.cache/trialmap/` on Linux).
+- Hits are kept for 180 days and misses for 30, because new INNs keep being assigned.
+- Transient errors are never cached.
+- `AssetResolver(cache=False)` keeps the cache in memory only.
+- `cache=SQLiteCache(path, hit_ttl=..., miss_ttl=...)` lets you choose the file and the
+  lifetimes.
+
+## Quick start: company pipelines
+
+```python
+from trialmap import Company, trials_for_companies, companies_for_keywords, build_pipeline
+from trialmap.assets import AssetResolver
+
+niaid = Company(
+    "National Institute of Allergy and Infectious Diseases",
+    aliases=("NIAID", "Vaccine Research Center"),
+)
+trials = trials_for_companies([niaid, "National Cancer Institute"], max_studies=200)
+# one TrialSponsor per (trial, company, role); role is "lead" or "collaborator"
+
+with AssetResolver() as resolver:
+    pipeline = build_pipeline(trials, resolver)
+
+for a in pipeline.for_company("National Cancer Institute")[:5]:
+    print(a.asset, a.codes, a.n_trials, a.highest_phase, a.needs_review)
+pipeline.to_frame()  # company × asset: codes, n_trials, nct_ids, phases, conditions…
+pipeline.drug_rows()  # intervention name → asset, source, matched_on, synonyms
+
+# Who runs trials in an area? Industry sponsors only, by default.
+rows = companies_for_keywords('"atopic dermatitis" OR eczema', field="cond")
+```
+
+`query.spons` searches lead sponsors and collaborators, but it is a token match. So every
+returned trial is filtered again, sponsor by sponsor:
+- The company name or an alias must appear as whole words, ignoring case and punctuation.
+  "NCI" matches "National Cancer Institute (NCI)", not "NCIC Clinical Trials Group".
+- `Company(..., exact=True)` requires the whole sponsor name to match.
+
+Only the record sections the pipeline needs are fetched (`PIPELINE_FIELDS`), which keeps pages
+small.
+
+## Command line
+
+```console
+$ trialmap trials --companies "National Cancer Institute" "Mayo Clinic" --out nci
+$ trialmap trials --companies-file companies.txt --format json
+$ trialmap trials --keywords '"Atopic Dermatitis" OR Eczema' --field cond --max-studies 500
+$ trialmap resolve "NSC 740" 10-1074 triapine
+NSC 740         -> methotrexate [pubchem CID126941]
+10-1074         -> zinlirvimab  [chembl CHEMBL4297679; Antibody, max phase 2]
+triapine        -> triapine     [chembl CHEMBL231616; Small molecule, max phase 3]
+$ trialmap cache info
+```
+
+`trials` writes three files:
+- `<out>_trials.csv`: one row per (trial, company, role).
+- `<out>_drugs.csv`: intervention → asset.
+- `<out>_assets.csv`: the company × asset pipeline.
+
+A companies file has one company per line, with aliases after `|`:
+
+```text
+National Institute of Allergy and Infectious Diseases | NIAID | Vaccine Research Center
+National Cancer Institute | NCI
+Mayo Clinic
+```
+
+Other options: `--mapping internal.csv` (your own name→asset table, tried first), `--no-resolve`,
+`--no-cache`, `--user-agent`, `-v`.
+
+## User-Agent
+
+Every HTTP request carries a `User-Agent` header that names the calling program. trialmap sends
+this by default, with no personal information:
+
+```text
+trialmap/0.1.0 (+https://pypi.org/project/trialmap/) httpx/0.28.1
+```
+
+Setting it is **optional**. If you run large or scheduled jobs, it helps to name your tool, so
+the API operators (NLM, EMBL-EBI, NCBI) can tell your traffic apart. You may add a contact, but
+you don't have to. If you do, prefer a team address to a personal one, because it is sent with
+every request.
+
+```python
+from trialmap import CTGovClient
+from trialmap.assets import AssetResolver
+
+CTGovClient(user_agent="pipeline-scan/1.0")  # ClinicalTrials.gov requests
+AssetResolver(user_agent="pipeline-scan/1.0")  # ChEMBL / PubChem lookups
+```
+
+```console
+$ trialmap --user-agent "pipeline-scan/1.0" trials --companies "Mayo Clinic"
+```
+
+## Data sources and terms
+
+trialmap ships **no third-party data**. It queries public APIs at run time, and each result
+records its `source`, `source_id` and `url` so you can attribute it. Your use of the data is
+governed by each provider's terms:
+
+| Source | Used for | Terms |
+|---|---|---|
+| [ClinicalTrials.gov](https://clinicaltrials.gov/about-site/terms-conditions) (U.S. NLM) | trial records | See the ClinicalTrials.gov terms and conditions. Records change over time, so keep the retrieval date (`CTGovClient.version()["dataTimestamp"]`) with your outputs, and don't imply NLM endorsement. |
+| [ChEMBL](https://chembl.gitbook.io/chembl-interface-documentation/about) (EMBL-EBI) | antibody/code → name | **CC BY-SA 3.0.** Attribute ChEMBL. Data derived from it that you *redistribute* must be shared under the same licence. |
+| [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/programmatic-access) (NCBI) | small-molecule/peptide synonyms | NCBI usage policy: keep to ≤ 5 requests/second (the default here). Individual depositors' records may carry their own terms. |
+| [NCI Thesaurus / EVS](https://evs.nci.nih.gov/) (NCI) | optional resolver | NCIt is published under CC BY 4.0. Attribute NCI. |
+
+**DrugBank** is not used, and must not be bundled with this package: its licence forbids
+redistribution. If you have a DrugBank licence, wrap your own copy in a custom resolver.
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
+
+```console
+$ uv sync
+$ uv run pytest                    # offline: recorded HTTP cassettes, network blocked
+$ uv run pytest -m live --live     # opt-in: real APIs
+$ uv run ruff check . && uv run mypy
+```
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

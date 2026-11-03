@@ -1,0 +1,200 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies?query.intr=VRC01&fields=NCTId&format=json&pageSize=11
+  response:
+    body:
+      string: '{"studies":[
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02471326"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02140255"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02599896"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02411539"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02664415"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT01993706"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT05890963"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02463227"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT03208231"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT03831945"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02568215"}}}
+
+        ],"nextPageToken":"ZVJ76sWHmqU2wRk2CJf6_LLvwtOWKd8od7KrgP4bmT2Sufk8IQ"}'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '853'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:30 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      set-cookie:
+      - ncbi_sid=F54800A6884B9435_E3F9SID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '24'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies?query.intr=VRC01&fields=NCTId&format=json&pageSize=11&pageToken=ZVJ76sWHmqU2wRk2CJf6_LLvwtOWKd8od7KrgP4bmT2Sufk8IQ
+  response:
+    body:
+      string: '{"studies":[
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02591420"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02579083"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT04801758"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT03729752"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02256631"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02797171"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT04860323"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT01950325"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT06006546"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02716675"}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02165267"}}}
+
+        ],"nextPageToken":"ZVJ76sWHmqU2wRk2CJf6_LLvwtOWKd8od7KrgP4enDuVvP41IQ"}'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '853'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:30 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '23'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies?query.intr=VRC01&fields=NCTId&format=json&pageSize=11&pageToken=ZVJ76sWHmqU2wRk2CJf6_LLvwtOWKd8od7KrgP4enDuVvP41IQ
+  response:
+    body:
+      string: '{"studies":[
+
+
+        ]}'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '16'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:31 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '7'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

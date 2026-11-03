@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- **ClinicalTrials.gov v2 client (`CTGovClient`)** for all 9 endpoints in API spec 2.0.5:
+  - studies search, single study, metadata, search areas, enums, the three stats endpoints,
+    and version;
+  - every search parameter as a typed keyword argument (`StudyQueryParams`), or a reusable
+    `StudyQuery`;
+  - pagination that follows `nextPageToken` (`iter_studies`, `iter_pages`), with `max_studies`;
+  - retries with backoff on 429/5xx (honouring `Retry-After`), timeouts, rate limiting, and a
+    configurable User-Agent;
+  - every single-study format: JSON, CSV, `json.zip`, FHIR JSON and RIS.
+- **Typed models:** dataclasses for the commonly used study sections, plus TypedDicts for all
+  of the raw JSON and enums for every API enum. Both are generated from the pinned OpenAPI spec.
+- **Flat output:** `study_rows` / `to_frame`, with `explode=` for interventions, sponsors or
+  conditions. pandas is optional, through the `[pandas]` extra.
+- **Drug-code → asset resolution (`AssetResolver`):**
+  - resolvers for ChEMBL (exact synonym), PubChem (INN preferred), NCI EVS (exact match) and
+    user mappings;
+  - name cleaning and splitting of multi-product names;
+  - a SQLite cache where errors are never cached.
+- **Company workflows:** `trials_for_companies` (with aliases and lead/collaborator roles),
+  `companies_for_keywords`, and `build_pipeline` (company × asset).
+- **CLI:** `trialmap trials | resolve | cache`, writing CSV or JSON.

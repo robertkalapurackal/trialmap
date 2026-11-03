@@ -1,0 +1,88 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_synonyms__molecule_synonym__iexact=ZZZ-NOTADRUG-99&limit=5&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms&format=json
+  response:
+    body:
+      string: '{"molecules": [], "page_meta": {"limit": 5, "next": null, "offset":
+        0, "previous": null, "total_count": 0}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '107'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:14 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'False'
+      x-chembl-retrieval-time:
+      - '0.16370606422424316'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?pref_name__iexact=ZZZ-NOTADRUG-99&limit=5&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms&format=json
+  response:
+    body:
+      string: '{"molecules": [], "page_meta": {"limit": 5, "next": null, "offset":
+        0, "previous": null, "total_count": 0}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '107'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:15 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'False'
+      x-chembl-retrieval-time:
+      - '0.8778460025787354'
+    status:
+      code: 200
+      message: OK
+version: 1

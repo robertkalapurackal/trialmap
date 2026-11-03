@@ -1,0 +1,1646 @@
+[
+ {
+  "protocolSection": {
+   "identificationModule": {
+    "nctId": "NCT02411539",
+    "orgStudyIdInfo": {
+     "id": "ACTG A5342"
+    },
+    "secondaryIdInfos": [
+     {
+      "id": "12003",
+      "type": "REGISTRY",
+      "domain": "DAIDS-ES"
+     },
+     {
+      "id": "UM1AI068636",
+      "type": "NIH",
+      "link": "https://reporter.nih.gov/quickSearch/UM1AI068636"
+     }
+    ],
+    "organization": {
+     "fullName": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "class": "NIH"
+    },
+    "briefTitle": "Evaluating the Safety, Tolerability, and Effect of a Human Monoclonal Antibody (VRC01) on Markers of HIV Persistence in HIV-Infected Adults Receiving Antiretroviral Therapy (ART)",
+    "officialTitle": "A Phase I Study to Evaluate the Safety, Tolerability, and Effect of a Human Monoclonal Antibody, VRC-HIVMAB060-00-AB (VRC01), on Markers of HIV Persistence in ART-treated, HIV-infected Adults"
+   },
+   "statusModule": {
+    "statusVerifiedDate": "2018-06",
+    "overallStatus": "COMPLETED",
+    "expandedAccessInfo": {
+     "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+     "date": "2015-08-25",
+     "type": "ACTUAL"
+    },
+    "primaryCompletionDateStruct": {
+     "date": "2016-04-15",
+     "type": "ACTUAL"
+    },
+    "completionDateStruct": {
+     "date": "2016-09-29",
+     "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2015-04-02",
+    "studyFirstSubmitQcDate": "2015-04-06",
+    "studyFirstPostDateStruct": {
+     "date": "2015-04-08",
+     "type": "ESTIMATED"
+    },
+    "resultsFirstSubmitDate": "2017-03-17",
+    "resultsFirstSubmitQcDate": "2017-05-03",
+    "resultsFirstPostDateStruct": {
+     "date": "2017-07-31",
+     "type": "ACTUAL"
+    },
+    "lastUpdateSubmitDate": "2021-11-04",
+    "lastUpdatePostDateStruct": {
+     "date": "2021-11-05",
+     "type": "ACTUAL"
+    }
+   },
+   "sponsorCollaboratorsModule": {
+    "responsibleParty": {
+     "type": "SPONSOR"
+    },
+    "leadSponsor": {
+     "name": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "class": "NIH"
+    },
+    "collaborators": [
+     {
+      "name": "Advancing Clinical Therapeutics Globally for HIV/AIDS and Other Infections",
+      "class": "NETWORK"
+     }
+    ]
+   },
+   "conditionsModule": {
+    "conditions": [
+     "HIV Infections"
+    ],
+    "keywords": [
+     "HIV",
+     "VRC01"
+    ]
+   },
+   "designModule": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+     "PHASE1"
+    ],
+    "designInfo": {
+     "allocation": "RANDOMIZED",
+     "interventionModel": "PARALLEL",
+     "primaryPurpose": "TREATMENT",
+     "maskingInfo": {
+      "masking": "QUADRUPLE",
+      "whoMasked": [
+       "PARTICIPANT",
+       "CARE_PROVIDER",
+       "INVESTIGATOR",
+       "OUTCOMES_ASSESSOR"
+      ]
+     }
+    },
+    "enrollmentInfo": {
+     "count": 40,
+     "type": "ACTUAL"
+    }
+   },
+   "armsInterventionsModule": {
+    "armGroups": [
+     {
+      "label": "Arm A: VRC01 followed by placebo",
+      "type": "EXPERIMENTAL",
+      "description": "Participants received an infusion of VRC01 at Day 0 and Week 3 and an infusion of placebo (normal saline) at Weeks 6 and 9.",
+      "interventionNames": [
+       "Biological: VRC01",
+       "Biological: Placebo"
+      ]
+     },
+     {
+      "label": "Arm B: placebo followed by VRC01",
+      "type": "EXPERIMENTAL",
+      "description": "Participants received an infusion of placebo (normal saline) at Day 0 and Week 3 and an infusion of VRC01 at Weeks 6 and 9.",
+      "interventionNames": [
+       "Biological: VRC01",
+       "Biological: Placebo"
+      ]
+     }
+    ],
+    "interventions": [
+     {
+      "type": "BIOLOGICAL",
+      "name": "VRC01",
+      "description": "40 mg/kg of VRC01 administered as an intravenous infusion over about 30 to 60 minutes using a volumetric pump",
+      "armGroupLabels": [
+       "Arm A: VRC01 followed by placebo",
+       "Arm B: placebo followed by VRC01"
+      ],
+      "otherNames": [
+       "VRC-HIVMAB060-00-AB"
+      ]
+     },
+     {
+      "type": "BIOLOGICAL",
+      "name": "Placebo",
+      "description": "Normal saline administered as an intravenous infusion over about 30 to 60 minutes using a volumetric pump",
+      "armGroupLabels": [
+       "Arm A: VRC01 followed by placebo",
+       "Arm B: placebo followed by VRC01"
+      ]
+     }
+    ]
+   }
+  },
+  "derivedSection": {
+   "miscInfoModule": {
+    "versionHolder": "2026-11-02",
+    "removedCountries": [
+     "Puerto Rico"
+    ]
+   },
+   "conditionBrowseModule": {
+    "meshes": [
+     {
+      "id": "D015658",
+      "term": "HIV Infections"
+     }
+    ],
+    "ancestors": [
+     {
+      "id": "D000086982",
+      "term": "Blood-Borne Infections"
+     },
+     {
+      "id": "D003141",
+      "term": "Communicable Diseases"
+     },
+     {
+      "id": "D007239",
+      "term": "Infections"
+     },
+     {
+      "id": "D015229",
+      "term": "Sexually Transmitted Diseases, Viral"
+     },
+     {
+      "id": "D012749",
+      "term": "Sexually Transmitted Diseases"
+     },
+     {
+      "id": "D016180",
+      "term": "Lentivirus Infections"
+     },
+     {
+      "id": "D012192",
+      "term": "Retroviridae Infections"
+     },
+     {
+      "id": "D012327",
+      "term": "RNA Virus Infections"
+     },
+     {
+      "id": "D014777",
+      "term": "Virus Diseases"
+     },
+     {
+      "id": "D000091662",
+      "term": "Genital Diseases"
+     },
+     {
+      "id": "D000091642",
+      "term": "Urogenital Diseases"
+     },
+     {
+      "id": "D007153",
+      "term": "Immunologic Deficiency Syndromes"
+     },
+     {
+      "id": "D007154",
+      "term": "Immune System Diseases"
+     }
+    ]
+   },
+   "interventionBrowseModule": {
+    "meshes": [
+     {
+      "id": "C578595",
+      "term": "VRC01 monoclonal antibody"
+     }
+    ]
+   }
+  },
+  "hasResults": true
+ },
+ {
+  "protocolSection": {
+   "identificationModule": {
+    "nctId": "NCT02664415",
+    "nctIdAliases": [
+     "NCT03036709"
+    ],
+    "orgStudyIdInfo": {
+     "id": "RV 397"
+    },
+    "secondaryIdInfos": [
+     {
+      "id": "12001",
+      "type": "REGISTRY",
+      "domain": "DAIDS-ES Registry Number"
+     }
+    ],
+    "organization": {
+     "fullName": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "class": "NIH"
+    },
+    "briefTitle": "Safety and Therapeutic Efficacy of the VRC01 Antibody in Patients Who Initiated Antiretroviral Therapy During Early Acute HIV Infection",
+    "officialTitle": "Safety and Therapeutic Efficacy of the Broadly Neutralizing HIV-1 Specific Monoclonal Antibody VRC01 During Analytic Treatment Interruption in Patients Who Initiated Antiretroviral Therapy During Early Acute HIV Infection"
+   },
+   "statusModule": {
+    "statusVerifiedDate": "2021-10",
+    "overallStatus": "COMPLETED",
+    "expandedAccessInfo": {
+     "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+     "date": "2016-08"
+    },
+    "primaryCompletionDateStruct": {
+     "date": "2017-08-04",
+     "type": "ACTUAL"
+    },
+    "completionDateStruct": {
+     "date": "2017-08-04",
+     "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2016-01-20",
+    "studyFirstSubmitQcDate": "2016-01-22",
+    "studyFirstPostDateStruct": {
+     "date": "2016-01-27",
+     "type": "ESTIMATED"
+    },
+    "resultsFirstSubmitDate": "2018-08-03",
+    "resultsFirstSubmitQcDate": "2018-10-16",
+    "resultsFirstPostDateStruct": {
+     "date": "2018-10-17",
+     "type": "ACTUAL"
+    },
+    "lastUpdateSubmitDate": "2021-10-29",
+    "lastUpdatePostDateStruct": {
+     "date": "2021-11-02",
+     "type": "ACTUAL"
+    }
+   },
+   "sponsorCollaboratorsModule": {
+    "responsibleParty": {
+     "type": "SPONSOR"
+    },
+    "leadSponsor": {
+     "name": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "class": "NIH"
+    }
+   },
+   "conditionsModule": {
+    "conditions": [
+     "HIV Infections"
+    ],
+    "keywords": [
+     "Human Monoclonal Antibody"
+    ]
+   },
+   "designModule": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+     "PHASE2"
+    ],
+    "designInfo": {
+     "allocation": "RANDOMIZED",
+     "interventionModel": "PARALLEL",
+     "primaryPurpose": "TREATMENT",
+     "maskingInfo": {
+      "masking": "QUADRUPLE",
+      "whoMasked": [
+       "PARTICIPANT",
+       "CARE_PROVIDER",
+       "INVESTIGATOR",
+       "OUTCOMES_ASSESSOR"
+      ]
+     }
+    },
+    "enrollmentInfo": {
+     "count": 23,
+     "type": "ACTUAL"
+    }
+   },
+   "armsInterventionsModule": {
+    "armGroups": [
+     {
+      "label": "VRC01",
+      "type": "EXPERIMENTAL",
+      "description": "Participants will receive an intravenous (IV) infusion of 40 mg/kg of VRC01 at Week 0 and every 3 weeks until Week 24 or until criteria for resumption of ART are met.",
+      "interventionNames": [
+       "Biological: VRC01"
+      ]
+     },
+     {
+      "label": "Placebo for VRC01",
+      "type": "PLACEBO_COMPARATOR",
+      "description": "Participants will receive an IV infusion of placebo at Week 0 and every 3 weeks until Week 24 or until criteria for resumption of ART are met.",
+      "interventionNames": [
+       "Biological: Placebo for VRC01"
+      ]
+     }
+    ],
+    "interventions": [
+     {
+      "type": "BIOLOGICAL",
+      "name": "VRC01",
+      "description": "40 mg/kg; administered IV",
+      "armGroupLabels": [
+       "VRC01"
+      ],
+      "otherNames": [
+       "VRC-HIVMAB060-00-AB"
+      ]
+     },
+     {
+      "type": "BIOLOGICAL",
+      "name": "Placebo for VRC01",
+      "description": "Sodium Chloride for Injection 0.9%, USP; administered IV",
+      "armGroupLabels": [
+       "Placebo for VRC01"
+      ]
+     }
+    ]
+   }
+  },
+  "derivedSection": {
+   "miscInfoModule": {
+    "versionHolder": "2026-11-02"
+   },
+   "conditionBrowseModule": {
+    "meshes": [
+     {
+      "id": "D015658",
+      "term": "HIV Infections"
+     }
+    ],
+    "ancestors": [
+     {
+      "id": "D000086982",
+      "term": "Blood-Borne Infections"
+     },
+     {
+      "id": "D003141",
+      "term": "Communicable Diseases"
+     },
+     {
+      "id": "D007239",
+      "term": "Infections"
+     },
+     {
+      "id": "D015229",
+      "term": "Sexually Transmitted Diseases, Viral"
+     },
+     {
+      "id": "D012749",
+      "term": "Sexually Transmitted Diseases"
+     },
+     {
+      "id": "D016180",
+      "term": "Lentivirus Infections"
+     },
+     {
+      "id": "D012192",
+      "term": "Retroviridae Infections"
+     },
+     {
+      "id": "D012327",
+      "term": "RNA Virus Infections"
+     },
+     {
+      "id": "D014777",
+      "term": "Virus Diseases"
+     },
+     {
+      "id": "D000091662",
+      "term": "Genital Diseases"
+     },
+     {
+      "id": "D000091642",
+      "term": "Urogenital Diseases"
+     },
+     {
+      "id": "D007153",
+      "term": "Immunologic Deficiency Syndromes"
+     },
+     {
+      "id": "D007154",
+      "term": "Immune System Diseases"
+     }
+    ]
+   },
+   "interventionBrowseModule": {
+    "meshes": [
+     {
+      "id": "C578595",
+      "term": "VRC01 monoclonal antibody"
+     }
+    ]
+   }
+  },
+  "hasResults": true
+ },
+ {
+  "protocolSection": {
+   "identificationModule": {
+    "nctId": "NCT03831945",
+    "orgStudyIdInfo": {
+     "id": "190048"
+    },
+    "secondaryIdInfos": [
+     {
+      "id": "19-I-0048"
+     }
+    ],
+    "organization": {
+     "fullName": "National Institutes of Health Clinical Center (CC)",
+     "class": "NIH"
+    },
+    "briefTitle": "Combination Therapy With VRC01 and 10-1074 in HIV-Infected Individuals Undergoing Sequential Treatment Interruptions",
+    "officialTitle": "An Exploratory Study of Combination Therapy With VRC-HIVMAB060-00-AB (VRC01) and 10-1074 in HIVInfected Individuals Undergoing Sequential Treatment Interruptions"
+   },
+   "statusModule": {
+    "statusVerifiedDate": "2021-08",
+    "overallStatus": "TERMINATED",
+    "whyStopped": "unable to recruit due to COVID pandemic",
+    "expandedAccessInfo": {
+     "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+     "date": "2019-04-04",
+     "type": "ACTUAL"
+    },
+    "primaryCompletionDateStruct": {
+     "date": "2020-12-08",
+     "type": "ACTUAL"
+    },
+    "completionDateStruct": {
+     "date": "2020-12-08",
+     "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2019-02-05",
+    "studyFirstSubmitQcDate": "2019-02-05",
+    "studyFirstPostDateStruct": {
+     "date": "2019-02-06",
+     "type": "ACTUAL"
+    },
+    "resultsFirstSubmitDate": "2021-08-02",
+    "resultsFirstSubmitQcDate": "2021-09-22",
+    "resultsFirstPostDateStruct": {
+     "date": "2021-10-12",
+     "type": "ACTUAL"
+    },
+    "lastUpdateSubmitDate": "2021-09-22",
+    "lastUpdatePostDateStruct": {
+     "date": "2021-10-12",
+     "type": "ACTUAL"
+    }
+   },
+   "sponsorCollaboratorsModule": {
+    "responsibleParty": {
+     "type": "SPONSOR"
+    },
+    "leadSponsor": {
+     "name": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "class": "NIH"
+    }
+   },
+   "conditionsModule": {
+    "conditions": [
+     "HIV"
+    ],
+    "keywords": [
+     "HIV Therapy",
+     "HIV Neutralizing Antibodies"
+    ]
+   },
+   "designModule": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+     "PHASE1"
+    ],
+    "designInfo": {
+     "allocation": "RANDOMIZED",
+     "interventionModel": "SINGLE_GROUP",
+     "primaryPurpose": "TREATMENT",
+     "maskingInfo": {
+      "masking": "DOUBLE",
+      "whoMasked": [
+       "PARTICIPANT",
+       "INVESTIGATOR"
+      ]
+     }
+    },
+    "enrollmentInfo": {
+     "count": 27,
+     "type": "ACTUAL"
+    }
+   },
+   "armsInterventionsModule": {
+    "armGroups": [
+     {
+      "label": "Single infusion of VRC01 and 10-1074",
+      "type": "ACTIVE_COMPARATOR",
+      "description": "Single infusion of 40 mg/kg VRC-HIVMAB060-00-AB (VRC01) in 100 mL of saline and 30 mg/kg of 10-1074 in 250 mL of saline when viral load is \\>/= 200 copies/mL in HIV-infected individuals undergoing antiretroviral treatment interruption.",
+      "interventionNames": [
+       "Biological: VRC-HIVMAB060-00-AB (VRC01)",
+       "Biological: 10-1074"
+      ]
+     },
+     {
+      "label": "Single infusion of Normal Saline",
+      "type": "PLACEBO_COMPARATOR",
+      "description": "Single infusion of 100 mL and 250 mL of normal saline when viral load is \\>/= 200 copies/mL in HIV-infected individuals undergoing antiretroviral treatment interruption.",
+      "interventionNames": [
+       "Biological: Normal Saline Placebo"
+      ]
+     }
+    ],
+    "interventions": [
+     {
+      "type": "BIOLOGICAL",
+      "name": "VRC-HIVMAB060-00-AB (VRC01)",
+      "description": "VRC01 is a broadly neutralizing human mAb targeted against the HIV-1CD4 binding site. As single intravenous infusion of VRC01(40 mg/kg) plus10-1074 (30mg/kg) or placebo will be administered after the first analytical treatment interruption phase once the subject's plasma viremia is \\> or = 200 copies/mL.",
+      "armGroupLabels": [
+       "Single infusion of VRC01 and 10-1074"
+      ]
+     },
+     {
+      "type": "BIOLOGICAL",
+      "name": "10-1074",
+      "description": "10-1074 is a recombinant, fully human mAb of the IgG1 lambda isotype that specifically binds to the base of the V3 loop within HIV-1 envelope gp-120. A single intravenous infusion of VRC01 (40 mg/kg) plus 10-1074 (30 mg/kg) or placebo will be administered after the first analytical treatment interruption phase once the subject's plasma viremia is \\> or = 200 copies/mL.",
+      "armGroupLabels": [
+       "Single infusion of VRC01 and 10-1074"
+      ]
+     },
+     {
+      "type": "BIOLOGICAL",
+      "name": "Normal Saline Placebo",
+      "description": "2 sequential infusions of normal saline placebo in matching volumes to antibody infusions will be administered after the first analytical treatment interruption phase once the subject's plasma viremia is \\> or = 200 copies/mL.",
+      "armGroupLabels": [
+       "Single infusion of Normal Saline"
+      ]
+     }
+    ]
+   }
+  },
+  "derivedSection": {
+   "miscInfoModule": {
+    "versionHolder": "2026-11-02"
+   },
+   "interventionBrowseModule": {
+    "meshes": [
+     {
+      "id": "C578595",
+      "term": "VRC01 monoclonal antibody"
+     }
+    ]
+   }
+  },
+  "hasResults": true
+ },
+ {
+  "protocolSection": {
+   "identificationModule": {
+    "nctId": "NCT02256631",
+    "orgStudyIdInfo": {
+     "id": "IMPAACT P1112"
+    },
+    "secondaryIdInfos": [
+     {
+      "id": "11903",
+      "type": "REGISTRY",
+      "domain": "DAIDS ES"
+     }
+    ],
+    "organization": {
+     "fullName": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "class": "NIH"
+    },
+    "briefTitle": "Evaluating the Safety and Pharmacokinetics of VRC01, VRC01LS, and VRC07-523LS, Potent Anti-HIV Neutralizing Monoclonal Antibodies, in HIV-1-Exposed Infants",
+    "officialTitle": "Open-Label, Dose-Escalating, Phase I Study to Determine Safety and Pharmacokinetic Parameters of Subcutaneous (SC) VRC01, VRC01LS, and VRC07-523LS, Potent Anti-HIV Neutralizing Monoclonal Antibodies, in HIV-1-Exposed Infants"
+   },
+   "statusModule": {
+    "statusVerifiedDate": "2023-01",
+    "overallStatus": "COMPLETED",
+    "expandedAccessInfo": {
+     "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+     "date": "2015-06-30",
+     "type": "ACTUAL"
+    },
+    "primaryCompletionDateStruct": {
+     "date": "2020-06-17",
+     "type": "ACTUAL"
+    },
+    "completionDateStruct": {
+     "date": "2021-12-16",
+     "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2014-10-01",
+    "studyFirstSubmitQcDate": "2014-10-01",
+    "studyFirstPostDateStruct": {
+     "date": "2014-10-03",
+     "type": "ESTIMATED"
+    },
+    "resultsFirstSubmitDate": "2021-06-14",
+    "resultsFirstSubmitQcDate": "2021-07-27",
+    "resultsFirstPostDateStruct": {
+     "date": "2021-08-23",
+     "type": "ACTUAL"
+    },
+    "lastUpdateSubmitDate": "2023-01-12",
+    "lastUpdatePostDateStruct": {
+     "date": "2023-02-08",
+     "type": "ACTUAL"
+    }
+   },
+   "sponsorCollaboratorsModule": {
+    "responsibleParty": {
+     "type": "SPONSOR"
+    },
+    "leadSponsor": {
+     "name": "National Institute of Allergy and Infectious Diseases (NIAID)",
+     "class": "NIH"
+    }
+   },
+   "conditionsModule": {
+    "conditions": [
+     "HIV Infections"
+    ]
+   },
+   "designModule": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+     "PHASE1"
+    ],
+    "designInfo": {
+     "allocation": "NON_RANDOMIZED",
+     "interventionModel": "PARALLEL",
+     "primaryPurpose": "PREVENTION",
+     "maskingInfo": {
+      "masking": "NONE"
+     }
+    },
+    "enrollmentInfo": {
+     "count": 83,
+     "type": "ACTUAL"
+    }
+   },
+   "armsInterventionsModule": {
+    "armGroups": [
+     {
+      "label": "Dose Group 1",
+      "type": "EXPERIMENTAL",
+      "description": "Infants in Dose Group 1 received a single VRC01 20 mg/kg injection less than 72 hours after birth.",
+      "interventionNames": [
+       "Biological: VRC01"
+      ]
+     },
+     {
+      "label": "Dose Group 2",
+      "type": "EXPERIMENTAL",
+      "description": "Infants in Dose Group 2 received a single VRC01 40 mg/kg injection less than 72 hours after birth.",
+      "interventionNames": [
+       "Biological: VRC01"
+      ]
+     },
+     {
+      "label": "Dose Group 3",
+      "type": "EXPERIMENTAL",
+      "description": "Infants in Dose Group 3 received a VRC01 40 mg/kg injection less than 5 days after birth. They then received a VRC01 20 mg/kg injection monthly for at least 6 months and no more than 18 months while breastfeeding.",
+      "interventionNames": [
+       "Biological: VRC01"
+      ]
+     },
+     {
+      "label": "Dose Group 4, Cohort 1",
+      "type": "EXPERIMENTAL",
+      "description": "Infants in Cohort 1 received a single VRC01LS injection less than 72 hours after birth. Dose was based on weight: 80 mg for infants weighing less than 4.5 kg and 100 mg for infants weighing 4.5 kg or greater.",
+      "interventionNames": [
+       "Biological: VRC01LS"
+      ]
+     },
+     {
+      "label": "Dose Group 4, Cohort 2",
+      "type": "EXPERIMENTAL",
+      "description": "Infants in Cohort 2 received an initial VRC01LS injection no longer than 5 days after birth. Dose was based on weight: 80 mg for infants weighing less than 4.5 kg and 100 mg for infants weighing 4.5 kg or greater. A second dose of 100 mg VRC01LS was administered at Week 12 if an infant was still breastfeeding.",
+      "interventionNames": [
+       "Biological: VRC01LS"
+      ]
+     },
+     {
+      "label": "Dose Group 5, Cohort 1",
+      "type": "EXPERIMENTAL",
+      "description": "Infants in Cohort 1 received a single VRC07-523LS injection less than 72 hours after birth. Dose was based on weight: 80 mg for infants weighing less than 4.5 kg and 100 mg for infants weighing 4.5 kg or greater.",
+      "interventionNames": [
+       "Biological: VRC07-523LS"
+      ]
+     },
+     {
+      "label": "Dose Group 5, Cohort 2",
+      "type": "EXPERIMENTAL",
+      "description": "Infants in Cohort 2 received an initial VRC07-523LS injection no longer than 5 days after birth. Dose was based on weight: 80 mg for infants weighing less than 4.5 kg and 100 mg for infants weighing 4.5 kg or greater. A second dose of 100 mg VRC07-523LS was administered at Week 12 if an infant was still breastfeeding.",
+      "interventionNames": [
+       "Biological: VRC07-523LS"
+      ]
+     }
+    ],
+    "interventions": [
+     {
+      "type": "BIOLOGICAL",
+      "name": "VRC01",
+      "description": "Administered by subcutaneous injection in the thigh",
+      "armGroupLabels": [
+       "Dose Group 1",
+       "Dose Group 2",
+       "Dose Group 3"
+      ],
+      "otherNames": [
+       "VRC-HIVMAB-060-00-AB",
+       "VRC01 mAb"
+      ]
+     },
+     {
+      "type": "BIOLOGICAL",
+      "name": "VRC01LS",
+      "description": "Administered by subcutaneous injection in the thigh",
+      "armGroupLabels": [
+       "Dose Group 4, Cohort 1",
+       "Dose Group 4, Cohort 2"
+      ],
+      "otherNames": [
+       "VRC-HIVMAB080-00-AB"
+      ]
+     },
+     {
+      "type": "BIOLOGICAL",
+      "name": "VRC07-523LS",
+      "description": "Administered by subcutaneous injection in the thigh",
+      "armGroupLabels": [
+       "Dose Group 5, Cohort 1",
+       "Dose Group 5, Cohort 2"
+      ],
+      "otherNames": [
+       "VRC-HIVMAB075-00-AB"
+      ]
+     }
+    ]
+   }
+  },
+  "derivedSection": {
+   "miscInfoModule": {
+    "versionHolder": "2026-11-02"
+   },
+   "conditionBrowseModule": {
+    "meshes": [
+     {
+      "id": "D015658",
+      "term": "HIV Infections"
+     }
+    ],
+    "ancestors": [
+     {
+      "id": "D000086982",
+      "term": "Blood-Borne Infections"
+     },
+     {
+      "id": "D003141",
+      "term": "Communicable Diseases"
+     },
+     {
+      "id": "D007239",
+      "term": "Infections"
+     },
+     {
+      "id": "D015229",
+      "term": "Sexually Transmitted Diseases, Viral"
+     },
+     {
+      "id": "D012749",
+      "term": "Sexually Transmitted Diseases"
+     },
+     {
+      "id": "D016180",
+      "term": "Lentivirus Infections"
+     },
+     {
+      "id": "D012192",
+      "term": "Retroviridae Infections"
+     },
+     {
+      "id": "D012327",
+      "term": "RNA Virus Infections"
+     },
+     {
+      "id": "D014777",
+      "term": "Virus Diseases"
+     },
+     {
+      "id": "D000091662",
+      "term": "Genital Diseases"
+     },
+     {
+      "id": "D000091642",
+      "term": "Urogenital Diseases"
+     },
+     {
+      "id": "D007153",
+      "term": "Immunologic Deficiency Syndromes"
+     },
+     {
+      "id": "D007154",
+      "term": "Immune System Diseases"
+     }
+    ]
+   }
+  },
+  "hasResults": true
+ },
+ {
+  "protocolSection": {
+   "identificationModule": {
+    "nctId": "NCT00081276",
+    "orgStudyIdInfo": {
+     "id": "NCI-2012-02585"
+    },
+    "secondaryIdInfos": [
+     {
+      "id": "GOG-0126O"
+     },
+     {
+      "id": "U10CA027469",
+      "type": "NIH",
+      "link": "https://reporter.nih.gov/quickSearch/U10CA027469"
+     },
+     {
+      "id": "CDR0000360854",
+      "type": "REGISTRY",
+      "domain": "PDQ (Physician Data Query)"
+     }
+    ],
+    "organization": {
+     "fullName": "National Cancer Institute (NCI)",
+     "class": "NIH"
+    },
+    "briefTitle": "3-AP and Cisplatin in Treating Patients With Recurrent or Persistent Platinum-Resistant Ovarian Epithelial or Primary Peritoneal Cancer",
+    "officialTitle": "A Phase II Evaluation Of Triapine (NCI-Supplied Agent: NSC #663249, IND #68338) In Combination With Cisplatin (Commercially Available: NSC # 119875) In The Treatment Of Recurrent Or Persistent Platinum-Resistant Ovarian Or Primary Peritoneal Carcinoma"
+   },
+   "statusModule": {
+    "statusVerifiedDate": "2013-01",
+    "overallStatus": "COMPLETED",
+    "expandedAccessInfo": {
+     "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+     "date": "2005-07"
+    },
+    "primaryCompletionDateStruct": {
+     "date": "2007-01",
+     "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2004-04-07",
+    "studyFirstSubmitQcDate": "2004-04-07",
+    "studyFirstPostDateStruct": {
+     "date": "2004-04-08",
+     "type": "ESTIMATED"
+    },
+    "lastUpdateSubmitDate": "2013-01-23",
+    "lastUpdatePostDateStruct": {
+     "date": "2013-01-24",
+     "type": "ESTIMATED"
+    }
+   },
+   "sponsorCollaboratorsModule": {
+    "responsibleParty": {
+     "type": "SPONSOR"
+    },
+    "leadSponsor": {
+     "name": "National Cancer Institute (NCI)",
+     "class": "NIH"
+    }
+   },
+   "conditionsModule": {
+    "conditions": [
+     "Primary Peritoneal Cavity Cancer",
+     "Recurrent Ovarian Epithelial Cancer",
+     "Stage III Ovarian Epithelial Cancer",
+     "Stage IV Ovarian Epithelial Cancer"
+    ]
+   },
+   "designModule": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+     "PHASE2"
+    ],
+    "designInfo": {
+     "allocation": "NA",
+     "interventionModel": "SINGLE_GROUP",
+     "primaryPurpose": "TREATMENT",
+     "maskingInfo": {
+      "masking": "NONE"
+     }
+    },
+    "enrollmentInfo": {
+     "count": 48,
+     "type": "ACTUAL"
+    }
+   },
+   "armsInterventionsModule": {
+    "armGroups": [
+     {
+      "label": "Treatment (triapine and cisplatin)",
+      "type": "EXPERIMENTAL",
+      "description": "Patients receive 3-AP IV over 2 hours on days 1-4 and cisplatin IV over 1 hour on days 2 and 3. Courses repeat every 21 days in the absence of disease progression or unacceptable toxicity.",
+      "interventionNames": [
+       "Drug: triapine",
+       "Drug: cisplatin",
+       "Other: laboratory biomarker analysis"
+      ]
+     }
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "triapine",
+      "description": "Given IV",
+      "armGroupLabels": [
+       "Treatment (triapine and cisplatin)"
+      ],
+      "otherNames": [
+       "3-AP",
+       "OCX-191"
+      ]
+     },
+     {
+      "type": "DRUG",
+      "name": "cisplatin",
+      "description": "Given IV",
+      "armGroupLabels": [
+       "Treatment (triapine and cisplatin)"
+      ],
+      "otherNames": [
+       "CACP",
+       "CDDP",
+       "CPDD",
+       "DDP"
+      ]
+     },
+     {
+      "type": "OTHER",
+      "name": "laboratory biomarker analysis",
+      "description": "Correlative studies",
+      "armGroupLabels": [
+       "Treatment (triapine and cisplatin)"
+      ]
+     }
+    ]
+   }
+  },
+  "derivedSection": {
+   "miscInfoModule": {
+    "versionHolder": "2026-11-02"
+   },
+   "conditionBrowseModule": {
+    "meshes": [
+     {
+      "id": "D000077216",
+      "term": "Carcinoma, Ovarian Epithelial"
+     }
+    ],
+    "ancestors": [
+     {
+      "id": "D002277",
+      "term": "Carcinoma"
+     },
+     {
+      "id": "D009375",
+      "term": "Neoplasms, Glandular and Epithelial"
+     },
+     {
+      "id": "D009370",
+      "term": "Neoplasms by Histologic Type"
+     },
+     {
+      "id": "D009369",
+      "term": "Neoplasms"
+     },
+     {
+      "id": "D010051",
+      "term": "Ovarian Neoplasms"
+     },
+     {
+      "id": "D004701",
+      "term": "Endocrine Gland Neoplasms"
+     },
+     {
+      "id": "D009371",
+      "term": "Neoplasms by Site"
+     },
+     {
+      "id": "D010049",
+      "term": "Ovarian Diseases"
+     },
+     {
+      "id": "D000291",
+      "term": "Adnexal Diseases"
+     },
+     {
+      "id": "D005831",
+      "term": "Genital Diseases, Female"
+     },
+     {
+      "id": "D052776",
+      "term": "Female Urogenital Diseases"
+     },
+     {
+      "id": "D005261",
+      "term": "Female Urogenital Diseases and Pregnancy Complications"
+     },
+     {
+      "id": "D000091642",
+      "term": "Urogenital Diseases"
+     },
+     {
+      "id": "D005833",
+      "term": "Genital Neoplasms, Female"
+     },
+     {
+      "id": "D014565",
+      "term": "Urogenital Neoplasms"
+     },
+     {
+      "id": "D000091662",
+      "term": "Genital Diseases"
+     },
+     {
+      "id": "D004700",
+      "term": "Endocrine System Diseases"
+     },
+     {
+      "id": "D006058",
+      "term": "Gonadal Disorders"
+     }
+    ]
+   },
+   "interventionBrowseModule": {
+    "meshes": [
+     {
+      "id": "C078157",
+      "term": "3-aminopyridine-2-carboxaldehyde thiosemicarbazone"
+     },
+     {
+      "id": "D002945",
+      "term": "Cisplatin"
+     }
+    ],
+    "ancestors": [
+     {
+      "id": "D017606",
+      "term": "Chlorine Compounds"
+     },
+     {
+      "id": "D007287",
+      "term": "Inorganic Chemicals"
+     },
+     {
+      "id": "D017672",
+      "term": "Nitrogen Compounds"
+     },
+     {
+      "id": "D017671",
+      "term": "Platinum Compounds"
+     }
+    ]
+   }
+  },
+  "hasResults": false
+ },
+ {
+  "protocolSection": {
+   "identificationModule": {
+    "nctId": "NCT00335998",
+    "orgStudyIdInfo": {
+     "id": "NCI-2012-03126"
+    },
+    "secondaryIdInfos": [
+     {
+      "id": "CASE 1805"
+     },
+     {
+      "id": "U01CA062502",
+      "type": "NIH",
+      "link": "https://reporter.nih.gov/quickSearch/U01CA062502"
+     }
+    ],
+    "organization": {
+     "fullName": "National Cancer Institute (NCI)",
+     "class": "NIH"
+    },
+    "briefTitle": "Phase I Study of Intravenous Triapine (IND # 68338) in Combination With Pelvic Radiation Therapy With or Without Weekly Intravenous Cisplatin Chemotherapy for Locally Advanced Cervical, Vaginal, or Pelvic Gynecologic Malignancies",
+    "officialTitle": "Phase I Study of Intravenous Triapine® (IND #68338) in Combination With Pelvic Radiation Therapy With or Without Weekly Intravenous Cisplatin Chemotherapy for Locally Advanced Cervical, Vaginal, or Pelvic Gynecologic Malignancies."
+   },
+   "statusModule": {
+    "statusVerifiedDate": "2013-01",
+    "overallStatus": "COMPLETED",
+    "expandedAccessInfo": {
+     "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+     "date": "2006-03"
+    },
+    "primaryCompletionDateStruct": {
+     "date": "2008-10",
+     "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2006-06-08",
+    "studyFirstSubmitQcDate": "2006-06-08",
+    "studyFirstPostDateStruct": {
+     "date": "2006-06-12",
+     "type": "ESTIMATED"
+    },
+    "lastUpdateSubmitDate": "2013-01-10",
+    "lastUpdatePostDateStruct": {
+     "date": "2013-01-11",
+     "type": "ESTIMATED"
+    }
+   },
+   "sponsorCollaboratorsModule": {
+    "responsibleParty": {
+     "type": "SPONSOR"
+    },
+    "leadSponsor": {
+     "name": "National Cancer Institute (NCI)",
+     "class": "NIH"
+    }
+   },
+   "conditionsModule": {
+    "conditions": [
+     "Recurrent Cervical Cancer",
+     "Recurrent Ovarian Epithelial Cancer",
+     "Recurrent Vaginal Cancer",
+     "Recurrent Vulvar Cancer",
+     "Stage III Vaginal Cancer",
+     "Stage IIIA Cervical Cancer",
+     "Stage IIIA Ovarian Epithelial Cancer",
+     "Stage IIIA Vulvar Cancer",
+     "Stage IIIB Cervical Cancer",
+     "Stage IIIB Ovarian Epithelial Cancer",
+     "Stage IIIB Vulvar Cancer",
+     "Stage IIIC Ovarian Epithelial Cancer",
+     "Stage IIIC Vulvar Cancer",
+     "Stage IV Ovarian Epithelial Cancer",
+     "Stage IVA Cervical Cancer",
+     "Stage IVA Vaginal Cancer",
+     "Stage IVB Cervical Cancer",
+     "Stage IVB Vaginal Cancer"
+    ]
+   },
+   "designModule": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+     "PHASE1"
+    ],
+    "designInfo": {
+     "allocation": "NA",
+     "interventionModel": "SINGLE_GROUP",
+     "primaryPurpose": "TREATMENT",
+     "maskingInfo": {
+      "masking": "NONE"
+     }
+    },
+    "enrollmentInfo": {
+     "count": 24,
+     "type": "ACTUAL"
+    }
+   },
+   "armsInterventionsModule": {
+    "armGroups": [
+     {
+      "label": "Treatment (triapine)",
+      "type": "EXPERIMENTAL",
+      "description": "Group 1: Patients undergo external-beam pelvic radiotherapy once daily on days 1-5, 8-12, 15-19, 22-26, and 29-33. Patients also receive 3-AP IV over 2 hours on days 1, 3, 5, 8, 10, 12, 15, 17, 19, 22, 24, 26, 29, 31, and 33 and cisplatin IV over 1½ hours on day 2, 9, 16, 23, and 30.\n\nGroup 2: Patients undergo external-beam pelvic radiotherapy and receive 3-AP as in group 1.\n\nIn both groups, patients undergo intracavitary or interstitial brachytherapy at least once weekly for 3-5 weeks during or after external-beam radiotherapy as per standard of care.",
+      "interventionNames": [
+       "Drug: triapine",
+       "Other: laboratory biomarker analysis",
+       "Radiation: external beam radiation therapy",
+       "Radiation: brachytherapy",
+       "Drug: cisplatin",
+       "Other: pharmacological study"
+      ]
+     }
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "triapine",
+      "description": "Given IV",
+      "armGroupLabels": [
+       "Treatment (triapine)"
+      ],
+      "otherNames": [
+       "3-AP",
+       "OCX-191"
+      ]
+     },
+     {
+      "type": "OTHER",
+      "name": "laboratory biomarker analysis",
+      "description": "Correlative studies",
+      "armGroupLabels": [
+       "Treatment (triapine)"
+      ]
+     },
+     {
+      "type": "RADIATION",
+      "name": "external beam radiation therapy",
+      "description": "Undergo external beam radiation therapy",
+      "armGroupLabels": [
+       "Treatment (triapine)"
+      ],
+      "otherNames": [
+       "EBRT"
+      ]
+     },
+     {
+      "type": "RADIATION",
+      "name": "brachytherapy",
+      "description": "Undergo intracavitary or interstitial brachytherapy",
+      "armGroupLabels": [
+       "Treatment (triapine)"
+      ],
+      "otherNames": [
+       "low-LET implant therapy",
+       "radiation brachytherapy",
+       "therapy, low-LET implant"
+      ]
+     },
+     {
+      "type": "DRUG",
+      "name": "cisplatin",
+      "description": "Given IV",
+      "armGroupLabels": [
+       "Treatment (triapine)"
+      ],
+      "otherNames": [
+       "CACP",
+       "CDDP",
+       "CPDD",
+       "DDP"
+      ]
+     },
+     {
+      "type": "OTHER",
+      "name": "pharmacological study",
+      "description": "Correlative studies",
+      "armGroupLabels": [
+       "Treatment (triapine)"
+      ],
+      "otherNames": [
+       "pharmacological studies"
+      ]
+     }
+    ]
+   }
+  },
+  "derivedSection": {
+   "miscInfoModule": {
+    "versionHolder": "2026-11-02"
+   },
+   "conditionBrowseModule": {
+    "meshes": [
+     {
+      "id": "D002583",
+      "term": "Uterine Cervical Neoplasms"
+     },
+     {
+      "id": "D000077216",
+      "term": "Carcinoma, Ovarian Epithelial"
+     },
+     {
+      "id": "D014625",
+      "term": "Vaginal Neoplasms"
+     },
+     {
+      "id": "D014846",
+      "term": "Vulvar Neoplasms"
+     }
+    ],
+    "ancestors": [
+     {
+      "id": "D014594",
+      "term": "Uterine Neoplasms"
+     },
+     {
+      "id": "D005833",
+      "term": "Genital Neoplasms, Female"
+     },
+     {
+      "id": "D014565",
+      "term": "Urogenital Neoplasms"
+     },
+     {
+      "id": "D009371",
+      "term": "Neoplasms by Site"
+     },
+     {
+      "id": "D009369",
+      "term": "Neoplasms"
+     },
+     {
+      "id": "D002577",
+      "term": "Uterine Cervical Diseases"
+     },
+     {
+      "id": "D014591",
+      "term": "Uterine Diseases"
+     },
+     {
+      "id": "D005831",
+      "term": "Genital Diseases, Female"
+     },
+     {
+      "id": "D052776",
+      "term": "Female Urogenital Diseases"
+     },
+     {
+      "id": "D005261",
+      "term": "Female Urogenital Diseases and Pregnancy Complications"
+     },
+     {
+      "id": "D000091642",
+      "term": "Urogenital Diseases"
+     },
+     {
+      "id": "D000091662",
+      "term": "Genital Diseases"
+     },
+     {
+      "id": "D002277",
+      "term": "Carcinoma"
+     },
+     {
+      "id": "D009375",
+      "term": "Neoplasms, Glandular and Epithelial"
+     },
+     {
+      "id": "D009370",
+      "term": "Neoplasms by Histologic Type"
+     },
+     {
+      "id": "D010051",
+      "term": "Ovarian Neoplasms"
+     },
+     {
+      "id": "D004701",
+      "term": "Endocrine Gland Neoplasms"
+     },
+     {
+      "id": "D010049",
+      "term": "Ovarian Diseases"
+     },
+     {
+      "id": "D000291",
+      "term": "Adnexal Diseases"
+     },
+     {
+      "id": "D004700",
+      "term": "Endocrine System Diseases"
+     },
+     {
+      "id": "D006058",
+      "term": "Gonadal Disorders"
+     },
+     {
+      "id": "D014623",
+      "term": "Vaginal Diseases"
+     },
+     {
+      "id": "D014845",
+      "term": "Vulvar Diseases"
+     }
+    ]
+   },
+   "interventionBrowseModule": {
+    "meshes": [
+     {
+      "id": "C078157",
+      "term": "3-aminopyridine-2-carboxaldehyde thiosemicarbazone"
+     },
+     {
+      "id": "D001918",
+      "term": "Brachytherapy"
+     },
+     {
+      "id": "D013812",
+      "term": "Therapeutics"
+     },
+     {
+      "id": "D002945",
+      "term": "Cisplatin"
+     }
+    ],
+    "ancestors": [
+     {
+      "id": "D011878",
+      "term": "Radiotherapy"
+     },
+     {
+      "id": "D017606",
+      "term": "Chlorine Compounds"
+     },
+     {
+      "id": "D007287",
+      "term": "Inorganic Chemicals"
+     },
+     {
+      "id": "D017672",
+      "term": "Nitrogen Compounds"
+     },
+     {
+      "id": "D017671",
+      "term": "Platinum Compounds"
+     }
+    ]
+   }
+  },
+  "hasResults": false
+ },
+ {
+  "protocolSection": {
+   "identificationModule": {
+    "nctId": "NCT00390052",
+    "orgStudyIdInfo": {
+     "id": "NCI-2009-00139"
+    },
+    "secondaryIdInfos": [
+     {
+      "id": "NCI-2009-00139",
+      "type": "REGISTRY",
+      "domain": "CTRP (Clinical Trial Reporting Program)"
+     },
+     {
+      "id": "PHI-52"
+     },
+     {
+      "id": "CDR0000507731"
+     },
+     {
+      "id": "PHI-52",
+      "type": "OTHER",
+      "domain": "City of Hope"
+     },
+     {
+      "id": "7225",
+      "type": "OTHER",
+      "domain": "CTEP"
+     },
+     {
+      "id": "U01CA062505",
+      "type": "NIH",
+      "link": "https://reporter.nih.gov/quickSearch/U01CA062505"
+     }
+    ],
+    "organization": {
+     "fullName": "National Cancer Institute (NCI)",
+     "class": "NIH"
+    },
+    "briefTitle": "3-AP in Treating Patients With Advanced or Metastatic Solid Tumors",
+    "officialTitle": "A Phase I and Pharmacokinetic Study of Oral 3-Aminopyridine-2-Carboxaldehyde Thiosemicarbazone(3-AP,Triapine) in the Treatment of Advanced Solid Tumors"
+   },
+   "statusModule": {
+    "statusVerifiedDate": "2013-12",
+    "overallStatus": "COMPLETED",
+    "expandedAccessInfo": {
+     "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+     "date": "2006-12"
+    },
+    "primaryCompletionDateStruct": {
+     "date": "2011-02",
+     "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2006-10-18",
+    "studyFirstSubmitQcDate": "2006-10-18",
+    "studyFirstPostDateStruct": {
+     "date": "2006-10-19",
+     "type": "ESTIMATED"
+    },
+    "lastUpdateSubmitDate": "2013-12-13",
+    "lastUpdatePostDateStruct": {
+     "date": "2013-12-16",
+     "type": "ESTIMATED"
+    }
+   },
+   "sponsorCollaboratorsModule": {
+    "responsibleParty": {
+     "type": "SPONSOR"
+    },
+    "leadSponsor": {
+     "name": "National Cancer Institute (NCI)",
+     "class": "NIH"
+    }
+   },
+   "conditionsModule": {
+    "conditions": [
+     "Unspecified Adult Solid Tumor, Protocol Specific"
+    ]
+   },
+   "designModule": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+     "PHASE1"
+    ],
+    "designInfo": {
+     "allocation": "NA",
+     "interventionModel": "SINGLE_GROUP",
+     "primaryPurpose": "TREATMENT",
+     "maskingInfo": {
+      "masking": "NONE"
+     }
+    },
+    "enrollmentInfo": {
+     "count": 24,
+     "type": "ACTUAL"
+    }
+   },
+   "armsInterventionsModule": {
+    "armGroups": [
+     {
+      "label": "Arm I",
+      "type": "EXPERIMENTAL",
+      "description": "Patients will receive a 2-hour infusion of 3-AP once in week 1. Beginning in week 2, they will receive 3-AP by mouth twice a day 3 days a week for 3 weeks. Treatment with 3-AP by mouth may repeat every 4 weeks for as long as benefit is shown.",
+      "interventionNames": [
+       "Drug: triapine",
+       "Other: pharmacological study",
+       "Procedure: laboratory biomarker analysis"
+      ]
+     }
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "triapine",
+      "description": "Given IV and orally",
+      "armGroupLabels": [
+       "Arm I"
+      ],
+      "otherNames": [
+       "3-AP",
+       "OCX-191"
+      ]
+     },
+     {
+      "type": "OTHER",
+      "name": "pharmacological study",
+      "description": "correlative study",
+      "armGroupLabels": [
+       "Arm I"
+      ],
+      "otherNames": [
+       "pharmacological studies"
+      ]
+     },
+     {
+      "type": "PROCEDURE",
+      "name": "laboratory biomarker analysis",
+      "description": "Correlative study",
+      "armGroupLabels": [
+       "Arm I"
+      ]
+     }
+    ]
+   }
+  },
+  "derivedSection": {
+   "miscInfoModule": {
+    "versionHolder": "2026-11-02"
+   },
+   "interventionBrowseModule": {
+    "meshes": [
+     {
+      "id": "C078157",
+      "term": "3-aminopyridine-2-carboxaldehyde thiosemicarbazone"
+     }
+    ]
+   }
+  },
+  "hasResults": false
+ }
+]

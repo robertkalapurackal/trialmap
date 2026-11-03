@@ -1,0 +1,206 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_synonyms__molecule_synonym__iexact=VRC-HIVMAB060-00-AB&limit=5&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms&format=json
+  response:
+    body:
+      string: '{"molecules": [], "page_meta": {"limit": 5, "next": null, "offset":
+        0, "previous": null, "total_count": 0}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '107'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:19 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'False'
+      x-chembl-retrieval-time:
+      - '0.15302610397338867'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?pref_name__iexact=VRC-HIVMAB060-00-AB&limit=5&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms&format=json
+  response:
+    body:
+      string: '{"molecules": [], "page_meta": {"limit": 5, "next": null, "offset":
+        0, "previous": null, "total_count": 0}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '107'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:26 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'False'
+      x-chembl-retrieval-time:
+      - '0.7772505283355713'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: name=VRC-HIVMAB060-00-AB
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '24'
+      content-type:
+      - application/x-www-form-urlencoded
+      host:
+      - pubchem.ncbi.nlm.nih.gov
+    method: POST
+    uri: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/synonyms/JSON
+  response:
+    body:
+      string: "{\n  \"Fault\": {\n    \"Code\": \"PUGREST.NotFound\",\n    \"Message\":
+        \"No CID found\",\n    \"Details\": [\n      \"No CID found that matches the
+        given name\"\n    ]\n  }\n}\n"
+    headers:
+      access-control-allow-origin:
+      - '*'
+      alt-svc:
+      - clear
+      cache-control:
+      - private
+      content-length:
+      - '156'
+      content-security-policy:
+      - upgrade-insecure-requests
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:26 GMT
+      expires:
+      - Tue, 03 Nov 2026 10:25:26 GMT
+      ncbi-phid:
+      - 95B778BDAE9A88610000000000000001.m_1
+      ncbi-sid:
+      - 95B778BDAE9A8861_0000SID
+      referrer-policy:
+      - origin-when-cross-origin
+      server:
+      - Apache
+      set-cookie:
+      - ncbi_sid=95B778BDAE9A8861_0000SID; domain=.nih.gov; path=/; expires=Wed, 03
+        Nov 2027 09:25:26 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-throttling-control:
+      - 'Request Count status: Green (1%), Request Time status: Green (0%), Service
+        status: Green (23%)'
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: PUGREST.NotFound
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_synonyms__molecule_synonym__iexact=VRC01&limit=5&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms&format=json
+  response:
+    body:
+      string: '{"molecules": [{"max_phase": "2.0", "molecule_chembl_id": "CHEMBL4650525",
+        "molecule_hierarchy": {"active_chembl_id": "CHEMBL4650525", "molecule_chembl_id":
+        "CHEMBL4650525", "parent_chembl_id": "CHEMBL4650525"}, "molecule_synonyms":
+        [{"molecule_synonym": "Vrc-01", "syn_type": "OTHER", "synonyms": "VRC-01"},
+        {"molecule_synonym": "VRC-01", "syn_type": "RESEARCH_CODE", "synonyms": "VRC-01"},
+        {"molecule_synonym": "Vrc01", "syn_type": "OTHER", "synonyms": "VRC01"}, {"molecule_synonym":
+        "VRC01", "syn_type": "RESEARCH_CODE", "synonyms": "VRC01"}], "molecule_type":
+        "Unknown", "pref_name": "VRC-01"}], "page_meta": {"limit": 5, "next": null,
+        "offset": 0, "previous": null, "total_count": 1}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '689'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:26 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'True'
+      x-chembl-retrieval-time:
+      - '0.017833709716796875'
+    status:
+      code: 200
+      message: OK
+version: 1

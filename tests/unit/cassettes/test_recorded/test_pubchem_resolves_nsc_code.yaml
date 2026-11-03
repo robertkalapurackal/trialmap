@@ -1,0 +1,205 @@
+interactions:
+- request:
+    body: name=NSC+740
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '12'
+      content-type:
+      - application/x-www-form-urlencoded
+      host:
+      - pubchem.ncbi.nlm.nih.gov
+    method: POST
+    uri: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/synonyms/JSON
+  response:
+    body:
+      string: "{\n  \"InformationList\": {\n    \"Information\": [\n      {\n        \"CID\":
+        126941,\n        \"Synonym\": [\n          \"methotrexate\",\n          \"59-05-2\",\n
+        \         \"Rheumatrex\",\n          \"Amethopterin\",\n          \"Metatrexan\",\n
+        \         \"Hdmtx\",\n          \"Methylaminopterinum\",\n          \"Methotrexatum\",\n
+        \         \"Metotrexato\",\n          \"Rasuvo\",\n          \"Emtexate\",\n
+        \         \"L-Amethopterin\",\n          \"Amethopterine\",\n          \"NSC-740\",\n
+        \         \"Maxtrex\",\n          \"Farmitrexat\",\n          \"Medsatrexate\",\n
+        \         \"Methoblastin\",\n          \"Methotextrate\",\n          \"Methotrexat\",\n
+        \         \"Brimexate\",\n          \"Emthexat\",\n          \"Emthexate\",\n
+        \         \"Fauldexato\",\n          \"Lantarel\",\n          \"Lumexon\",\n
+        \         \"Metrotex\",\n          \"Novatrex\",\n          \"Otrexup\",\n
+        \         \"Tremetex\",\n          \"Trexeron\",\n          \"Trixilem\",\n
+        \         \"Texate\",\n          \"Metex\",\n          \"Antifolan\",\n          \"CL-14377\",\n
+        \         \"NCI-C04671\",\n          \"JYLAMVO\",\n          \"EMT 25,299\",\n
+        \         \"DTXSID4020822\",\n          \"NSC 740\",\n          \"CL 14377\",\n
+        \         \"YL5FZ2Y5U1\",\n          \"R 9985\",\n          \"REDITREX\",\n
+        \         \"NSC740\",\n          \"CHEBI:44185\",\n          \"ADX-2191\",\n
+        \         \"(2S)-2-[[4-[(2,4-diaminopteridin-6-yl)methyl-methylamino]benzoyl]amino]pentanedioic
+        acid\",\n          \"WR-19039\",\n          \"4-amino-N(10)-methylpteroylglutamic
+        acid\",\n          \"DTXCID80822\",\n          \"R-9985\",\n          \"N-[4-[[(2,4-diamino-6-pteridinyl)methyl]methylamino]benzoyl]-L-glutamic
+        acid\",\n          \"Kyselina N-(p-((2,4-diamino-6-pteridinylmethyl)methylamino)benzoyl)-L-glutamova\",\n
+        \         \"Glutamic acid, N-(p-(((2,4-diamino-6-pteridinyl)methyl)methylamino)benzoyl)-,
+        L-\",\n          \"L-Glutamic acid, N-(4-(((2,4-diamino-6-pteridinyl)methyl)methylamino)benzoyl)-\",\n
+        \         \"4-Amino-N10-methylpteroylglutamic acid\",\n          \"Ebetrex\",\n
+        \         \"Metoject\",\n          \"Zlatal\",\n          \"Emtexate pf\",\n
+        \         \"Emtexate high-pot\",\n          \"(2S)-2-((4-((2,4-diaminopteridin-6-yl)methyl-methylamino)benzoyl)amino)pentanedioic
+        acid\",\n          \"N-(4-(((2,4-diamino-6-pteridinyl)methyl)methylamino)benzoyl)-L-glutamic
+        acid\",\n          \"Hydrate, Methotrexate\",\n          \"OTREXUP PFS\",\n
+        \         \"RefChem:6017\",\n          \"Metex 6013\",\n          \"Dicesium
+        Salt Methotrexate\",\n          \"Methotrexate Methylaminopterin\",\n          \"L01BA01\",\n
+        \         \"L04AX03\",\n          \"GLUTAMIC ACID, N-(P-(((2,4-DIAMINO-6-PTERIDINYL)METHYL)METHYLAMINO)BENZOYL)-,
+        L-(+)-\",\n          \"4-Amino-4-deoxy-10-methylpteroyl-L-glutamic Acid\",\n
+        \         \"4-AMINO-4-DEOXY-N(SUP 10)-METHYLPTEROYLGLUTAMATE\",\n          \"4-AMINO-4-DEOXY-N(SUP
+        10)-METHYLPTEROYLGLUTAMIC ACID\",\n          \"N-(4-((2,4-Diaminopteridin-6-ylmethyl)(methyl)amino)benzoyl)-L-glutamic
+        acid\",\n          \"200-413-8\",\n          \"Ledertrexate\",\n          \"Methylaminopterin\",\n
+        \         \"(S)-2-(4-(((2,4-Diaminopteridin-6-yl)methyl)(methyl)amino)benzamido)pentanedioic
+        acid\",\n          \"MTX\",\n          \"Methotrexat-Ebewe\",\n          \"Mexate\",\n
+        \         \"4-Amino-10-methylfolic acid\",\n          \"N-Bismethylpteroylglutamic
+        acid\",\n          \"C20H22N8O5\",\n          \"Xatmep\",\n          \"133073-73-1\",\n
+        \         \"MFCD00064370\",\n          \"CHEMBL34259\",\n          \"TCMDC-125858\",\n
+        \         \"A-Methopterin\",\n          \"(2S)-2-[(4-{[(2,4-diaminopteridin-6-yl)methyl](methyl)amino}phenyl)formamido]pentanedioic
+        acid\",\n          \"N-[(4-{[(2,4-diaminopteridin-6-yl)methyl](methyl)amino}phenyl)carbonyl]-L-glutamic
+        acid\",\n          \"NCGC00025060-04\",\n          \"A-Methpterin\",\n          \"Amethopterin
+        L-\",\n          \"Folex-Pfs\",\n          \"Methotrexate, L-\",\n          \"Methotrexate
+        (hydrate)\",\n          \"X 133\",\n          \"Metotressato [DCIT]\",\n          \"Metotressato\",\n
+        \         \"Metolate\",\n          \"MLS001401431\",\n          \"Methotrexatum
+        [INN-Latin]\",\n          \"Metotrexato [INN-Spanish]\",\n          \"[3H]methotrexate\",\n
+        \         \"N-(4-{[(2,4-diaminopteridin-6-yl)methyl](methyl)amino}benzoyl)-L-glutamic
+        acid\",\n          \"SMR000112001\",\n          \"[3H]-methotrexate\",\n          \"folic
+        acid antagonist\",\n          \"CCRIS 1109\",\n          \"L-METHOTREXATE\",\n
+        \         \"4-Aminomethylpteroylglutamic acid\",\n          \"HSDB 3123\",\n
+        \         \"L-(+)-N-(p-(((2,4-Diamino-6-pteridinyl)methyl)methylamino)benzoyl)glutamic
+        acid\",\n          \"N-(p-(((2,4-Diamino-6-pteridinyl)methyl)methylamino)benzoyl)-L-(+)-glutamic
+        acid\",\n          \"SR-01000075682\",\n          \"(+)-4-Amino-10-methylfolic
+        acid\",\n          \"SMR000449324\",\n          \"EINECS 200-413-8\",\n          \"Methotrexate
+        (1.0mg/mL in Methanol with 0.1N NaOH)\",\n          \"UNII-YL5FZ2Y5U1\",\n
+        \         \"Nordimet\",\n          \"AI3-25299\",\n          \"Methotrexate
+        RS\",\n          \"Extexate;\",\n          \"Maxtrex;\",\n          \"Intradose-MTX\",\n
+        \         \"Mexate;\",\n          \"4-Amino-N(sup 10)-methylpteroylglutamic
+        acid\",\n          \"Methotrexate CRS\",\n          \"Methylaminopterin;\",\n
+        \         \"1dhi\",\n          \"1dhj\",\n          \"2drc\",\n          \"4ocx\",\n
+        \         \"(2S)-2-[[4-[(2,4-diaminopteridin-6-yl)methyl-methyl-amino]benzoyl]amino]pentanedioic
+        acid\",\n          \"CAS-59-05-2\",\n          \"MPI-2505\",\n          \"Prestwick_322\",\n
+        \         \"Otrexup (TN)\",\n          \"Xatmep (TN)\",\n          \"An-PDN\",\n
+        \         \"CL14377\",\n          \"Kyselina 4-amino-N(sup 10)-methylpteroylglutamova
+        [Czech]\",\n          \"Methylaminopterin; MTX\",\n          \"Methotrexate
+        [USAN:USP:INN:BAN:JAN]\",\n          \"Spectrum_001836\",\n          \"Tocris-1230\",\n
+        \         \"4kn0\",\n          \"Methotrexate (Standard)\",\n          \"Prestwick0_000135\",\n
+        \         \"Prestwick1_000135\",\n          \"Prestwick2_000135\",\n          \"Spectrum2_001077\",\n
+        \         \"Spectrum3_000497\",\n          \"Spectrum4_000616\",\n          \"Spectrum5_000958\",\n
+        \         \"METHOTREXATE [MI]\",\n          \"N-(p-(((2,4-Diamino-6-pteridyl)methyl)methylamino)benzoyl)glutamic
+        acid\",\n          \"METHOTREXATE [INN]\",\n          \"METHOTREXATE [JAN]\",\n
+        \         \"Epitope ID:230085\",\n          \"METHOTREXATE [HSDB]\",\n          \"METHOTREXATE
+        [IARC]\",\n          \"METHOTREXATE [USAN]\",\n          \"N-(4-(((2,4-Diamino-6-pteridinyl)methyl)methylamino)benzoyl)-L-glutamicacid\",\n
+        \         \"NCIMech_000767\",\n          \"SCHEMBL3711\",\n          \"Kyselina
+        N-(p-((2,4-diamino-6-pteridinylmethyl)methylamino)benzoyl)-L-glutamova [Czech]\",\n
+        \         \"METHOTREXATE [VANDF]\",\n          \"BIDD:PXR0175\",\n          \"Lopac0_000020\",\n
+        \         \"KBioGR_001172\",\n          \"KBioSS_002341\",\n          \"METHOTREXATE
+        [MART.]\",\n          \"Kyselina 4-amino-N(sup 10)-methylpteroylglutamova\",\n
+        \         \"METHOTREXATEFORINJECTION\",\n          \"MLS000049968\",\n          \"MLS002154208\",\n
+        \         \"DivK1c_000114\",\n          \"METHOTREXATE [USP-RS]\",\n          \"METHOTREXATE
+        [WHO-DD]\",\n          \"METHOTREXATE [WHO-IP]\",\n          \"SPBio_001094\",\n
+        \         \"SPBio_002149\",\n          \"4-Amino-N10-methylfolic acid\",\n
+        \         \"Amethopterin (hydrate); CL14377 (hydrate); WR19039 (hydrate)\",\n
+        \         \"cid_126941\",\n          \"cid_165528\",\n          \"GTPL4674\",\n
+        \         \"GTPL4815\",\n          \"orb1224554\",\n          \"orb1308506\",\n
+        \         \"orb3141220\",\n          \"SCHEMBL12421860\",\n          \"SCHEMBL23111732\",\n
+        \         \"SCHEMBL29349432\",\n          \"SCHEMBL35245321\",\n          \"BDBM18050\",\n
+        \         \"BDBM66082\",\n          \"HMS500F16\",\n          \"KBio1_000114\",\n
+        \         \"KBio2_002338\",\n          \"KBio2_004906\",\n          \"KBio2_007474\",\n
+        \         \"KBio3_001493\",\n          \"Methotrexate (JP19/USP/INN)\",\n
+        \         \"g301\",\n          \"NINDS_000114\",\n          \"Bio1_000486\",\n
+        \         \"Bio1_000975\",\n          \"Bio1_001464\",\n          \"GLXC-06696\",\n
+        \         \"HMS1568K12\",\n          \"HMS2095K12\",\n          \"HMS2233O18\",\n
+        \         \"HMS3260C21\",\n          \"HMS3414L09\",\n          \"HMS3678L07\",\n
+        \         \"HMS3712K12\",\n          \"METHOTREXATE [ORANGE BOOK]\",\n          \"METHOTREXATE
+        [EP MONOGRAPH]\",\n          \"METHOTREXATE [USP IMPURITY]\",\n          \"APC-2002\",\n
+        \         \"MPI-5004\",\n          \"MSK10330\",\n          \"METHOTREXATE
+        [USP MONOGRAPH]\",\n          \"Tox21_110944\",\n          \"Tox21_300269\",\n
+        \         \"Tox21_500020\",\n          \"CCG-35800\",\n          \"EBC-12158\",\n
+        \         \"EMT-25299\",\n          \"HY-14519R\",\n          \"METHOTREXATUM
+        [WHO-IP LATIN]\",\n          \"STL535338\",\n          \"(4-(((2,4-diaminopteridin-6-yl)methyl)(methyl)amino)benzoyl)-L-glutamic
+        acid\",\n          \"AKOS016340329\",\n          \"Tox21_110944_1\",\n          \"CS-1732\",\n
+        \         \"DB00563\",\n          \"KS-5093\",\n          \"LP00020\",\n          \"SDCCGSBI-0050009.P003\",\n
+        \         \"IDI1_000114\",\n          \"Methotrexate for peak identification
+        CRS\",\n          \"SMP2_000020\",\n          \"NCGC00025060-01\",\n          \"NCGC00025060-02\",\n
+        \         \"NCGC00025060-03\",\n          \"NCGC00025060-05\",\n          \"NCGC00025060-06\",\n
+        \         \"NCGC00025060-07\",\n          \"NCGC00025060-08\",\n          \"NCGC00025060-09\",\n
+        \         \"NCGC00025060-10\",\n          \"NCGC00025060-11\",\n          \"NCGC00025060-12\",\n
+        \         \"NCGC00025060-13\",\n          \"NCGC00025060-15\",\n          \"NCGC00025060-16\",\n
+        \         \"NCGC00025060-18\",\n          \"NCGC00254216-01\",\n          \"NCGC00260705-01\",\n
+        \         \"HY-14519\",\n          \"EU-0100020\",\n          \"G-301\",\n
+        \         \"NS00098764\",\n          \"SW198601-3\",\n          \"Methotrexate
+        1.0 mg/ml in Dimethyl Sulfoxide\",\n          \"C01937\",\n          \"D00142\",\n
+        \         \"EN300-119523\",\n          \"F036492\",\n          \"Q422232\",\n
+        \         \"SR-01000597411\",\n          \"W-60383\",\n          \"SR-01000075682-1\",\n
+        \         \"SR-01000075682-2\",\n          \"SR-01000075682-6\",\n          \"SR-01000597411-1\",\n
+        \         \"BRD-K59456551-001-09-3\",\n          \"BRD-K59456551-001-11-9\",\n
+        \         \"BRD-K59456551-001-19-2\",\n          \"BRD-K59456551-001-20-0\",\n
+        \         \"BRD-K59456551-001-22-6\",\n          \"Methotrexate (1 mg/mL in
+        Methanol with 0.1N NaOH)\",\n          \"WLN: T66 BN DN GN JNJ CZ EZ H1N1&R
+        DVMYVQ2VQ\",\n          \"Z1521553982\",\n          \"Methotrexate, European
+        Pharmacopoeia (EP) Reference Standard\",\n          \"Methotrexate, United
+        States Pharmacopeia (USP) Reference Standard\",\n          \"Glutamic acid,4-diamino-6-pteridinyl)methyl]
+        methylamino]benzoyl]-, L-(+)-\",\n          \"L-Glutamic acid,4-diamino-6-pteridinyl)methyl]-
+        methylamino]benzoyl]-\",\n          \"L-Glutamic acid, N-[4-[[(2,4-diamino-6-pteridinyl)methyl]methylamino]benzoyl]-
+        (9CI)\",\n          \"Methotrexate for peak identification, European Pharmacopoeia
+        (EP) Reference Standard\",\n          \"Methotrexate for system suitability,
+        European Pharmacopoeia (EP) Reference Standard\",\n          \"METHOTREXATE(N-(4-(((2,4-DIAMINO-6-PTERIDINYL)METHYLAMINO)BENZOYL)-L-GLUTAMICACID)\",\n
+        \         \"Methotrexate, Pharmaceutical Secondary Standard; Certified Reference
+        Material\",\n          \"N-[4-[[(2,4-Diamino-6-pteridinyl)methyl] methylamino]benzoyl]-L-glutamic
+        acid\",\n          \"(2S)-2-((4-(((2,4-DIAMINOPTERIDIN-6-YL)METHYL)(METHYL)AMINO)BENZOYL)AMINO)PENTANEDIOIC
+        ACID\",\n          \"(2S)-2-[[[4-[(2,4-diamino-6-pteridinyl)methyl-methylamino]phenyl]-oxomethyl]amino]pentanedioic
+        acid;hydrate\",\n          \"(2S)-2-[[4-[(2,4-diaminopteridin-6-yl)methyl-methyl-amino]benzoyl]amino]glutaric
+        acid;hydrate\",\n          \"(2S)-2-[[4-[[2,4-bis(azanyl)pteridin-6-yl]methyl-methyl-amino]phenyl]carbonylamino]pentanedioic
+        acid;hydrate\",\n          \"102613-64-9\",\n          \"Glutamic acid, N-[p-[[(2,4-diamino-6-pteridinyl)methyl]methylamino]benzoyl]-,
+        L-(+)- (8CI)\",\n          \"sodium 4-[[4-[(2,4-diaminopteridin-6-yl)methyl-methyl-amino]benzoyl]am
+        ino]-5-hydroxy-5-oxo-pentanoate\"\n        ]\n      }\n    ]\n  }\n}\n"
+    headers:
+      access-control-allow-origin:
+      - '*'
+      alt-svc:
+      - clear
+      cache-control:
+      - private
+      content-length:
+      - '11461'
+      content-security-policy:
+      - upgrade-insecure-requests
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:16 GMT
+      expires:
+      - Tue, 03 Nov 2026 10:25:16 GMT
+      ncbi-phid:
+      - 95B769C0AE9A87C10000000000000001.m_1
+      ncbi-sid:
+      - 95B769C0AE9A87C1_0000SID
+      referrer-policy:
+      - origin-when-cross-origin
+      server:
+      - Apache
+      set-cookie:
+      - ncbi_sid=95B769C0AE9A87C1_0000SID; domain=.nih.gov; path=/; expires=Wed, 03
+        Nov 2027 09:25:16 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-throttling-control:
+      - 'Request Count status: Green (0%), Request Time status: Green (0%), Service
+        status: Green (33%)'
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

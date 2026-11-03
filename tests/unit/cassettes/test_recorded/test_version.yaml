@@ -1,0 +1,53 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/version
+  response:
+    body:
+      string: "{\n  \"apiVersion\" : \"2.0.5\",\n  \"dataTimestamp\" : \"2026-11-02T10:00:05\"\n}"
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '71'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:27 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      set-cookie:
+      - ncbi_sid=38F41F50268EE2F1_597ESID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '5'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

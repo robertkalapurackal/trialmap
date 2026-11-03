@@ -1,0 +1,66 @@
+name: Upstream checks
+
+# Weekly: (1) has the ClinicalTrials.gov OpenAPI spec changed? (2) do the live API tests still
+# pass (resolvers returning what we expect)? Opens an issue instead of failing silently.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  spec-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compare live spec with the pinned copy
+        id: diff
+        run: |
+          curl -sSf --retry 3 https://clinicaltrials.gov/api/oas/v2 -o /tmp/live.yaml
+          if diff -u spec/ctgov-oas-v2.yaml /tmp/live.yaml > /tmp/spec.diff; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            grep -m1 'version:' /tmp/live.yaml | tee /tmp/version.txt
+          fi
+      - name: Open an issue
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create spec-drift --color FBCA04 --force
+          if gh issue list --label spec-drift --state open --json number --jq '.[0].number' | grep -q .; then
+            echo "an open spec-drift issue already exists"; exit 0
+          fi
+          {
+            echo "The live ClinicalTrials.gov OpenAPI spec differs from \`spec/ctgov-oas-v2.yaml\` ($(cat /tmp/version.txt))."
+            echo
+            echo "Update steps are in CONTRIBUTING.md. Diff (truncated):"
+            echo '```diff'
+            head -c 60000 /tmp/spec.diff
+            echo '```'
+          } > /tmp/body.md
+          gh issue create --title "ClinicalTrials.gov API spec changed" --label spec-drift --body-file /tmp/body.md
+
+  live-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest -m live --live
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create upstream --color D93F0B --force
+          if gh issue list --label upstream --state open --json number --jq '.[0].number' | grep -q .; then
+            exit 0
+          fi
+          gh issue create --title "Live API tests failing" --label upstream \
+            --body "Weekly live tests failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"

@@ -1,0 +1,8 @@
+trialmap
+Copyright 2026 The trialmap authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+trialmap does not include any third-party datasets. At run time it queries public services
+(ClinicalTrials.gov, ChEMBL, PubChem, NCI EVS); data obtained from them remains subject to
+each provider's own terms. In particular, ChEMBL data is licensed under CC BY-SA 3.0.

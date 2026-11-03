@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies?query.spons=%22Texas+A%26M+University%22&filter.overallStatus=COMPLETED&fields=NCTId%7CLeadSponsorName&format=json&pageSize=3&countTotal=true
+  response:
+    body:
+      string: '{"totalCount":127,"studies":[
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT03878667"},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Texas
+        A&M University"}}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02566434"},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Texas
+        A&M University"}}}},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT05601414"},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Yale
+        University"}}}}
+
+        ],"nextPageToken":"ZVJ76sWHmqU2wRk2CJf6_LLvwtOWKd8od7KrgP4elT6VuvE"}'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '533'
+      content-type:
+      - application/json
+      date:
+      - Tue, 03 Nov 2026 09:25:28 GMT
+      etag:
+      - '"174f08d/0.34.1/mvz38ayw-gzip"'
+      server:
+      - istio-envoy
+      set-cookie:
+      - ncbi_sid=A8AAB8D0F98407C6_B9A1SID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '11'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1
