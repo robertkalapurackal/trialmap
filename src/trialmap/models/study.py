@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Typed, read-only views over the parts of a study record that most people use.
 
 Every model keeps the JSON it was built from in ``.raw`` so nothing is lost: reach for

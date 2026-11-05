@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """trialmap — ClinicalTrials.gov v2 API client, drug-code → asset resolution, company pipelines.
 
 Quick start::

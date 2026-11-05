@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Drug-code → asset resolution.
 
 >>> from trialmap.assets import AssetResolver                       # doctest: +SKIP

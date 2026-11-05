@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Chain resolvers, cache their answers, and map interventions to assets."""
 
 from __future__ import annotations

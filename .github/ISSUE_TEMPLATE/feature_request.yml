@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a new resolver, endpoint, output format, or workflow
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature requests with a concrete use case (a drug code you can't resolve, an API endpoint not yet covered) move fastest.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the research or engineering task you're trying to do.
+      placeholder: "I need to cross-reference resolved assets with FDA approval status to filter for approved drugs only."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would the API or CLI look like?
+      render: python
+      placeholder: |
+        # e.g. a new resolver, a new field on Resolution, or a new CLI flag
+        resolution.fda_approved  # True / False / None
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways you've tried to solve this, or other libraries that partially cover it.
+
+  - type: dropdown
+    id: willing_to_pr
+    attributes:
+      label: Would you like to implement this?
+      options:
+        - "Yes — happy to open a PR"
+        - "Maybe — with some guidance"
+        - "No — filing for awareness"

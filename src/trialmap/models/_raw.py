@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """TypedDicts for the raw JSON returned by the ClinicalTrials.gov v2 API.
 
 Every key is optional (``total=False``): the API omits empty fields, and the

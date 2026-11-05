@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Group trials into a pipeline: company → asset → trials."""
 
 from __future__ import annotations

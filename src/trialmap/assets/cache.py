@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Lookup caches. The default is SQLite in the user cache dir, e.g.
 ``~/Library/Caches/trialmap/resolutions.sqlite3`` (macOS) or ``~/.cache/trialmap/...`` (Linux).
 

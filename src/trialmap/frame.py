@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Flatten studies into rows (plain dicts) or a pandas DataFrame.
 
 The default is one row per study, with list fields joined by ``sep``. Use ``explode`` to get

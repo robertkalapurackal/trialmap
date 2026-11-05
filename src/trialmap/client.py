@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Client for the ClinicalTrials.gov v2 REST API (https://clinicaltrials.gov/data-api/api)."""
 
 from __future__ import annotations

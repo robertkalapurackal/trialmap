@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Shared HTTP plumbing: an httpx client with timeouts, retries, backoff and rate limiting."""
 
 from __future__ import annotations
