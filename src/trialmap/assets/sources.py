@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Built-in resolvers: ChEMBL, PubChem, NCI Thesaurus (EVS) and a user-supplied mapping.
 
 Data-source terms (see README): ChEMBL is CC BY-SA 3.0 (attribution + share-alike when you

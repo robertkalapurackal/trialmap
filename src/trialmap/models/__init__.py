@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Study models: typed dataclass views (:mod:`.study`) and raw-JSON TypedDicts (:mod:`._raw`)."""
 
 from ._raw import (

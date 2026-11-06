@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Command-line interface: ``trialmap trials | resolve | cache``.
 
 Writes CSV or JSON with the standard library only (pandas is not needed).
