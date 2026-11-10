@@ -1,0 +1,50 @@
+"""Real-world evidence for drugs, from free public sources.
+
+Example::
+
+    from trialmap.rwe import RweCollector
+
+    with RweCollector() as rwe:
+        profile = rwe.collect("methotrexate")
+    profile.get("fda_approvals").metrics["first_approval"]   # '1959-08-10'
+    profile.to_row()                                         # one flat dict, for CSV
+
+Sources: ClinicalTrials.gov observational studies, FDA approvals and labels (openFDA), FAERS
+adverse-event reports (openFDA) and PubMed publication counts. Adverse-event reports are
+signals, not rates: see :mod:`trialmap.rwe.sources`.
+"""
+
+from .base import Evidence, EvidenceSource, Scalar
+from .cache import (
+    EvidenceCache,
+    MemoryEvidenceCache,
+    SQLiteEvidenceCache,
+    default_rwe_cache_path,
+)
+from .collector import PipelineRwe, RweCollector, RweProfile, pipeline_rwe
+from .sources import (
+    RWE_FILTER,
+    CtgovObservationalSource,
+    FdaAdverseEventsSource,
+    FdaApprovalsSource,
+    PubMedSource,
+)
+
+__all__ = [
+    "RWE_FILTER",
+    "CtgovObservationalSource",
+    "Evidence",
+    "EvidenceCache",
+    "EvidenceSource",
+    "FdaAdverseEventsSource",
+    "FdaApprovalsSource",
+    "MemoryEvidenceCache",
+    "PipelineRwe",
+    "PubMedSource",
+    "RweCollector",
+    "RweProfile",
+    "SQLiteEvidenceCache",
+    "Scalar",
+    "default_rwe_cache_path",
+    "pipeline_rwe",
+]

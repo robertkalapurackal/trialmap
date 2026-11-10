@@ -17,6 +17,7 @@ import httpx
 import pytest
 
 from trialmap import CTGovClient
+from trialmap._http import RateLimiter
 
 DATA = Path(__file__).parent / "data"
 
@@ -38,9 +39,21 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 def vcr_config() -> dict[str, Any]:
     return {
         "filter_headers": ["user-agent", "cookie", "set-cookie"],
+        "filter_query_parameters": ["api_key", "email"],
         "match_on": ["method", "scheme", "host", "path", "query", "body"],
         "decode_compressed_response": True,
     }
+
+
+@pytest.fixture(autouse=True)
+def _no_rate_limit_on_replay(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Replayed cassettes need no politeness delay; clients the CLI builds still have one.
+    (Recording keeps the limits, so re-recording stays polite to the APIs.)"""
+    mode = request.config.getoption("--record-mode", default=None) or "none"
+    if request.node.get_closest_marker("vcr") and mode == "none":
+        monkeypatch.setattr(RateLimiter, "acquire", lambda self: None)
 
 
 @pytest.fixture

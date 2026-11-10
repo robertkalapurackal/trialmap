@@ -1,0 +1,998 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/drugsfda.json?limit=100&search=openfda.generic_name%3A%22bevacizumab%22&skip=0
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-11-09\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 100,\n      \"total\": 7\n    }\n  },\n  \"results\":
+        [\n    {\n      \"submissions\": [\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"11\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20230217\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"BIOEQUIV\",\n          \"submission_class_code_description\":
+        \"Bioequivalence\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"73576\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761028s011lbl.pdf\",\n
+        \             \"date\": \"20230221\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"ORIG\",\n          \"submission_number\": \"1\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20170914\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"TYPE 5\",\n          \"submission_class_code_description\":
+        \"Type 5 - New Formulation or New Manufacturer\",\n          \"application_docs\":
+        [\n            {\n              \"id\": \"49729\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/761028s000lbl.pdf\",\n
+        \             \"date\": \"20170914\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"49732\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/761028Orig1s000ltr.pdf\",\n
+        \             \"date\": \"20170914\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"55957\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/nda/2017/761028Orig1s000TOC.html\",\n
+        \             \"date\": \"20181016\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"8\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20211115\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"69316\",\n              \"url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/761028Orig1s008ltr.pdf\",\n
+        \             \"date\": \"20211116\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"69325\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761028s008lbl.pdf\",\n
+        \             \"date\": \"20211116\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"6\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20210419\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"67125\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761028s006lbl.pdf\",\n
+        \             \"date\": \"20210420\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"67136\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/761028Orig1s006ltr.pdf\",\n
+        \             \"date\": \"20210422\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"4\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20190624\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"59168\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/761028Orig1s004ltr.pdf\",\n
+        \             \"date\": \"20190625\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"59180\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761028s004lbl.pdf\",\n
+        \             \"date\": \"20190627\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"BLA761028\",\n      \"sponsor_name\": \"AMGEN INC\",\n      \"openfda\":
+        {\n        \"application_number\": [\n          \"BLA761028\"\n        ],\n
+        \       \"brand_name\": [\n          \"MVASI\"\n        ],\n        \"generic_name\":
+        [\n          \"BEVACIZUMAB-AWWB\"\n        ],\n        \"manufacturer_name\":
+        [\n          \"Amgen, Inc\"\n        ],\n        \"product_ndc\": [\n          \"55513-206\",\n
+        \         \"55513-207\"\n        ],\n        \"product_type\": [\n          \"HUMAN
+        PRESCRIPTION DRUG\"\n        ],\n        \"route\": [\n          \"INTRAVENOUS\"\n
+        \       ],\n        \"substance_name\": [\n          \"BEVACIZUMAB\"\n        ],\n
+        \       \"rxcui\": [\n          \"2046140\",\n          \"2046145\",\n          \"2046148\",\n
+        \         \"2046149\"\n        ],\n        \"spl_id\": [\n          \"ea079b8e-24b7-4e03-8340-8078f30f6d98\"\n
+        \       ],\n        \"spl_set_id\": [\n          \"0a562b4e-67ce-4bab-852c-d9ee71e55fb8\"\n
+        \       ],\n        \"package_ndc\": [\n          \"55513-206-01\",\n          \"55513-206-21\",\n
+        \         \"55513-207-01\",\n          \"55513-207-21\"\n        ],\n        \"nui\":
+        [\n          \"N0000193543\",\n          \"N0000178291\",\n          \"N0000193542\"\n
+        \       ],\n        \"pharm_class_epc\": [\n          \"Vascular Endothelial
+        Growth Factor Inhibitor [EPC]\"\n        ],\n        \"pharm_class_moa\":
+        [\n          \"Vascular Endothelial Growth Factor-directed Antibody Interactions
+        [MoA]\",\n          \"Vascular Endothelial Growth Factor Inhibitors [MoA]\"\n
+        \       ],\n        \"unii\": [\n          \"2S9ZZM9Q9V\"\n        ]\n      },\n
+        \     \"products\": [\n        {\n          \"product_number\": \"002\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"MVASI\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-AWWB\",\n              \"strength\": \"400MG/16ML (25MG/ML)\"\n
+        \           }\n          ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        },\n        {\n          \"product_number\": \"001\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"MVASI\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-AWWB\",\n              \"strength\": \"100MG/4ML (25MG/ML)\"\n
+        \           }\n          ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        }\n      ]\n    },\n    {\n      \"submissions\":
+        [\n        {\n          \"submission_type\": \"SUPPL\",\n          \"submission_number\":
+        \"6\",\n          \"submission_status\": \"AP\",\n          \"submission_status_date\":
+        \"20210209\",\n          \"review_priority\": \"STANDARD\",\n          \"submission_class_code\":
+        \"LABELING\",\n          \"submission_class_code_description\": \"Labeling\",\n
+        \         \"application_docs\": [\n            {\n              \"id\": \"66221\",\n
+        \             \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761099s006lbl.pdf\",\n
+        \             \"date\": \"20210216\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"4\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20210209\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"66172\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/761099Orig1s004ltr.pdf\",\n
+        \             \"date\": \"20210210\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"66222\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761099s004lbl.pdf\",\n
+        \             \"date\": \"20210216\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"12\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20240828\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"79505\",\n              \"url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761099Orig1s012ltr.pdf\",\n
+        \             \"date\": \"20240829\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"79506\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761099Orig1s012lbl.pdf\",\n
+        \             \"date\": \"20240829\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"10\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20230217\",\n          \"review_priority\":
+        \"UNKNOWN\",\n          \"submission_class_code\": \"BIOEQUIV\",\n          \"submission_class_code_description\":
+        \"Bioequivalence\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"73553\",\n              \"url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/761099Orig1s010ltr.pdf\",\n
+        \             \"date\": \"20230217\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"73586\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761099s010lbl.pdf\",\n
+        \             \"date\": \"20230222\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"ORIG\",\n          \"submission_number\": \"1\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20190627\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"TYPE 5\",\n          \"submission_class_code_description\":
+        \"Type 5 - New Formulation or New Manufacturer\",\n          \"application_docs\":
+        [\n            {\n              \"id\": \"59190\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761099s000lbl.pdf\",\n
+        \             \"date\": \"20190628\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"59196\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/761099Orig1s000ltr.pdf\",\n
+        \             \"date\": \"20190628\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"59703\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/761099Orig1s000TOC.html\",\n
+        \             \"date\": \"20190814\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"BLA761099\",\n      \"sponsor_name\": \"PFIZER INC\",\n      \"openfda\":
+        {\n        \"application_number\": [\n          \"BLA761099\"\n        ],\n
+        \       \"brand_name\": [\n          \"ZIRABEV\"\n        ],\n        \"generic_name\":
+        [\n          \"BEVACIZUMAB-BVZR\"\n        ],\n        \"manufacturer_name\":
+        [\n          \"Pfizer Laboratories Div Pfizer Inc\"\n        ],\n        \"product_ndc\":
+        [\n          \"0069-0315\",\n          \"0069-0342\"\n        ],\n        \"product_type\":
+        [\n          \"HUMAN PRESCRIPTION DRUG\"\n        ],\n        \"route\": [\n
+        \         \"INTRAVENOUS\"\n        ],\n        \"substance_name\": [\n          \"BEVACIZUMAB\"\n
+        \       ],\n        \"rxcui\": [\n          \"2268039\",\n          \"2268044\",\n
+        \         \"2268047\",\n          \"2268048\"\n        ],\n        \"spl_id\":
+        [\n          \"8f385b9e-2699-46a0-8c5f-ec1d86cd609d\"\n        ],\n        \"spl_set_id\":
+        [\n          \"aa27acbd-d117-4350-aeee-17bc2e2c0ca4\"\n        ],\n        \"package_ndc\":
+        [\n          \"0069-0315-01\",\n          \"0069-0342-01\"\n        ],\n        \"nui\":
+        [\n          \"N0000193543\",\n          \"N0000178291\",\n          \"N0000193542\"\n
+        \       ],\n        \"pharm_class_epc\": [\n          \"Vascular Endothelial
+        Growth Factor Inhibitor [EPC]\"\n        ],\n        \"pharm_class_moa\":
+        [\n          \"Vascular Endothelial Growth Factor-directed Antibody Interactions
+        [MoA]\",\n          \"Vascular Endothelial Growth Factor Inhibitors [MoA]\"\n
+        \       ],\n        \"unii\": [\n          \"2S9ZZM9Q9V\"\n        ]\n      },\n
+        \     \"products\": [\n        {\n          \"product_number\": \"002\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"ZIRABEV\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-BVZR\",\n              \"strength\": \"400MG/16ML\"\n            }\n
+        \         ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        },\n        {\n          \"product_number\": \"001\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"ZIRABEV\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-BVZR\",\n              \"strength\": \"100MG/4ML\"\n            }\n
+        \         ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        }\n      ]\n    },\n    {\n      \"submissions\":
+        [\n        {\n          \"submission_type\": \"ORIG\",\n          \"submission_number\":
+        \"1\",\n          \"submission_status\": \"AP\",\n          \"submission_status_date\":
+        \"20250409\",\n          \"review_priority\": \"STANDARD\",\n          \"submission_class_code\":
+        \"TYPE 5\",\n          \"submission_class_code_description\": \"Type 5 - New
+        Formulation or New Manufacturer\",\n          \"application_docs\": [\n            {\n
+        \             \"id\": \"81927\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761175Orig1s000ltr.pdf\",\n
+        \             \"date\": \"20250416\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"82014\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761175s000lbl.pdf\",\n
+        \             \"date\": \"20250425\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"86826\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/761175Orig1s000TOC.html\",\n
+        \             \"date\": \"20260807\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"BLA761175\",\n      \"sponsor_name\": \"BIOCON BIOLOGICS INC\",\n      \"openfda\":
+        {\n        \"application_number\": [\n          \"BLA761175\"\n        ],\n
+        \       \"brand_name\": [\n          \"JOBEVNE\"\n        ],\n        \"generic_name\":
+        [\n          \"BEVACIZUMAB-NWGD\"\n        ],\n        \"manufacturer_name\":
+        [\n          \"Biocon Biologics Inc.\"\n        ],\n        \"product_ndc\":
+        [\n          \"83257-009\",\n          \"83257-010\"\n        ],\n        \"product_type\":
+        [\n          \"HUMAN PRESCRIPTION DRUG\"\n        ],\n        \"route\": [\n
+        \         \"INTRAVASCULAR\"\n        ],\n        \"substance_name\": [\n          \"BEVACIZUMAB\"\n
+        \       ],\n        \"rxcui\": [\n          \"2712048\",\n          \"2712055\",\n
+        \         \"2712057\",\n          \"2712058\"\n        ],\n        \"spl_id\":
+        [\n          \"2644fd0e-5b94-9120-bdb1-e275d982b249\"\n        ],\n        \"spl_set_id\":
+        [\n          \"70ab1de6-fb68-aee4-a6cb-f9a0f146687f\"\n        ],\n        \"package_ndc\":
+        [\n          \"83257-009-11\",\n          \"83257-010-11\"\n        ],\n        \"nui\":
+        [\n          \"N0000193543\",\n          \"N0000178291\",\n          \"N0000193542\"\n
+        \       ],\n        \"pharm_class_epc\": [\n          \"Vascular Endothelial
+        Growth Factor Inhibitor [EPC]\"\n        ],\n        \"pharm_class_moa\":
+        [\n          \"Vascular Endothelial Growth Factor-directed Antibody Interactions
+        [MoA]\",\n          \"Vascular Endothelial Growth Factor Inhibitors [MoA]\"\n
+        \       ],\n        \"unii\": [\n          \"2S9ZZM9Q9V\"\n        ]\n      },\n
+        \     \"products\": [\n        {\n          \"product_number\": \"001\",\n
+        \         \"reference_drug\": \"TBD\",\n          \"brand_name\": \"JOBEVNE\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-NWGD\",\n              \"strength\": \"100MG/4ML\"\n            }\n
+        \         ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        },\n        {\n          \"product_number\": \"002\",\n
+        \         \"reference_drug\": \"TBD\",\n          \"brand_name\": \"JOBEVNE\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-NWGD\",\n              \"strength\": \"400MG/16ML\"\n            }\n
+        \         ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        }\n      ]\n    },\n    {\n      \"submissions\":
+        [\n        {\n          \"submission_type\": \"ORIG\",\n          \"submission_number\":
+        \"1\",\n          \"submission_status\": \"AP\",\n          \"submission_status_date\":
+        \"20220413\",\n          \"review_priority\": \"STANDARD\",\n          \"submission_class_code\":
+        \"TYPE 5\",\n          \"submission_class_code_description\": \"Type 5 - New
+        Formulation or New Manufacturer\",\n          \"application_docs\": [\n            {\n
+        \             \"id\": \"70759\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761231s000lbl.pdf\",\n
+        \             \"date\": \"20220413\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"70768\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/761231Orig1s000ltr.pdf\",\n
+        \             \"date\": \"20220415\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"71036\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/761231Orig1s000TOC.html\",\n
+        \             \"date\": \"20220511\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"BLA761231\",\n      \"sponsor_name\": \"AMNEAL PHARMS LLC\",\n      \"openfda\":
+        {\n        \"application_number\": [\n          \"BLA761231\"\n        ],\n
+        \       \"brand_name\": [\n          \"ALYMSYS\"\n        ],\n        \"generic_name\":
+        [\n          \"BEVACIZUMAB-MALY\"\n        ],\n        \"manufacturer_name\":
+        [\n          \"Amneal Pharmaceuticals LLC\",\n          \"Valorum Biologics,
+        LLC\"\n        ],\n        \"product_ndc\": [\n          \"70121-1754\",\n
+        \         \"70121-1755\",\n          \"85006-1754\",\n          \"85006-1755\"\n
+        \       ],\n        \"product_type\": [\n          \"HUMAN PRESCRIPTION DRUG\"\n
+        \       ],\n        \"route\": [\n          \"INTRAVENOUS\"\n        ],\n
+        \       \"substance_name\": [\n          \"BEVACIZUMAB\",\n          \"BEVACIZUMAB-MALY\"\n
+        \       ],\n        \"rxcui\": [\n          \"2599043\",\n          \"2599049\",\n
+        \         \"2599051\",\n          \"2599052\"\n        ],\n        \"spl_id\":
+        [\n          \"ca8057b2-9aec-43bc-8525-cf8091433c71\",\n          \"25c471d4-a4c1-4f99-8848-c49ce5b0000a\"\n
+        \       ],\n        \"spl_set_id\": [\n          \"6b4040a2-a5c5-4ff0-ab45-935d7e49cf78\",\n
+        \         \"42b4f96e-1f70-2126-e063-6294a90a93e3\"\n        ],\n        \"package_ndc\":
+        [\n          \"70121-1754-7\",\n          \"70121-1754-1\",\n          \"70121-1755-7\",\n
+        \         \"70121-1755-1\",\n          \"85006-1754-1\",\n          \"85006-1755-1\"\n
+        \       ],\n        \"nui\": [\n          \"N0000193543\",\n          \"N0000178291\",\n
+        \         \"N0000193542\"\n        ],\n        \"pharm_class_epc\": [\n          \"Vascular
+        Endothelial Growth Factor Inhibitor [EPC]\"\n        ],\n        \"pharm_class_moa\":
+        [\n          \"Vascular Endothelial Growth Factor-directed Antibody Interactions
+        [MoA]\",\n          \"Vascular Endothelial Growth Factor Inhibitors [MoA]\"\n
+        \       ],\n        \"unii\": [\n          \"2S9ZZM9Q9V\"\n        ]\n      },\n
+        \     \"products\": [\n        {\n          \"product_number\": \"002\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"ALYMSYS\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-MALY\",\n              \"strength\": \"400MG/16ML(25MG/ML\"\n
+        \           }\n          ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        },\n        {\n          \"product_number\": \"001\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"ALYMSYS\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-MALY\",\n              \"strength\": \"100MG/4ML(25MG/ML\"\n
+        \           }\n          ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        }\n      ]\n    },\n    {\n      \"submissions\":
+        [\n        {\n          \"submission_type\": \"ORIG\",\n          \"submission_number\":
+        \"1\",\n          \"submission_status\": \"AP\",\n          \"submission_status_date\":
+        \"20220927\",\n          \"review_priority\": \"STANDARD\",\n          \"submission_class_code\":
+        \"UNKNOWN\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"72167\",\n              \"url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761268Orig1s000Correctedlbl.pdf\",\n
+        \             \"date\": \"20220928\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"72170\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/761268Orig1s000Correctedltr.pdf\",\n
+        \             \"date\": \"20220929\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"72872\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/761268Orig1s000TOC.html\",\n
+        \             \"date\": \"20221213\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"BLA761268\",\n      \"sponsor_name\": \"CELLTRION\",\n      \"openfda\":
+        {\n        \"application_number\": [\n          \"BLA761268\"\n        ],\n
+        \       \"brand_name\": [\n          \"VEGZELMA\"\n        ],\n        \"generic_name\":
+        [\n          \"BEVACIZUMAB-ADCD\"\n        ],\n        \"manufacturer_name\":
+        [\n          \"CELLTRION USA, Inc.\"\n        ],\n        \"product_ndc\":
+        [\n          \"72606-011\",\n          \"72606-012\"\n        ],\n        \"product_type\":
+        [\n          \"HUMAN PRESCRIPTION DRUG\"\n        ],\n        \"route\": [\n
+        \         \"INTRAVENOUS\"\n        ],\n        \"substance_name\": [\n          \"BEVACIZUMAB\"\n
+        \       ],\n        \"rxcui\": [\n          \"2627650\",\n          \"2627656\",\n
+        \         \"2627658\",\n          \"2627659\"\n        ],\n        \"spl_id\":
+        [\n          \"598b7687-6daa-2ce7-e063-6394a90ab429\"\n        ],\n        \"spl_set_id\":
+        [\n          \"4cdcccda-7b9a-49d0-ac50-f4605a3c0ebe\"\n        ],\n        \"package_ndc\":
+        [\n          \"72606-011-01\",\n          \"72606-011-10\",\n          \"72606-012-01\",\n
+        \         \"72606-012-10\"\n        ],\n        \"nui\": [\n          \"N0000193543\",\n
+        \         \"N0000178291\",\n          \"N0000193542\"\n        ],\n        \"pharm_class_epc\":
+        [\n          \"Vascular Endothelial Growth Factor Inhibitor [EPC]\"\n        ],\n
+        \       \"pharm_class_moa\": [\n          \"Vascular Endothelial Growth Factor-directed
+        Antibody Interactions [MoA]\",\n          \"Vascular Endothelial Growth Factor
+        Inhibitors [MoA]\"\n        ],\n        \"unii\": [\n          \"2S9ZZM9Q9V\"\n
+        \       ]\n      },\n      \"products\": [\n        {\n          \"product_number\":
+        \"002\",\n          \"reference_drug\": \"No\",\n          \"brand_name\":
+        \"VEGZELMA\",\n          \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-ADCD\",\n              \"strength\": \"400MG/16ML(25MG/ML)\"\n
+        \           }\n          ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        },\n        {\n          \"product_number\": \"001\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"VEGZELMA\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-ADCD\",\n              \"strength\": \"100MG/4ML(25MG/ML)\"\n
+        \           }\n          ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"INJECTABLE\",\n          \"route\": \"INJECTION\",\n          \"marketing_status\":
+        \"Prescription\"\n        }\n      ]\n    },\n    {\n      \"submissions\":
+        [\n        {\n          \"submission_type\": \"ORIG\",\n          \"submission_number\":
+        \"1\",\n          \"submission_status\": \"AP\",\n          \"submission_status_date\":
+        \"20260724\",\n          \"review_priority\": \"STANDARD\",\n          \"submission_class_code\":
+        \"TYPE 1/4\",\n          \"submission_class_code_description\": \"Type 1 -
+        New Molecular Entity and Type 4 - New Combination\",\n          \"application_docs\":
+        [\n            {\n              \"id\": \"86709\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761320s000lbl.pdf\",\n
+        \             \"date\": \"20260727\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"86721\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761320Orig1s000ltr.pdf\",\n
+        \             \"date\": \"20260728\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"87017\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/761320Orig1s000TOC.html\",\n
+        \             \"date\": \"20260824\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"BLA761320\",\n      \"sponsor_name\": \"OUTLOOK THERAPEUTICS, INC.\",\n
+        \     \"openfda\": {\n        \"application_number\": [\n          \"BLA761320\"\n
+        \       ],\n        \"brand_name\": [\n          \"LYTENAVA\"\n        ],\n
+        \       \"generic_name\": [\n          \"BEVACIZUMAB-VIKG\"\n        ],\n
+        \       \"manufacturer_name\": [\n          \"Outlook Therapeutics, Inc.\"\n
+        \       ],\n        \"product_ndc\": [\n          \"82491-025\"\n        ],\n
+        \       \"product_type\": [\n          \"HUMAN PRESCRIPTION DRUG\"\n        ],\n
+        \       \"route\": [\n          \"INTRAVITREAL\"\n        ],\n        \"substance_name\":
+        [\n          \"BEVACIZUMAB\"\n        ],\n        \"rxcui\": [\n          \"2749110\",\n
+        \         \"2749117\"\n        ],\n        \"spl_id\": [\n          \"c397a7ca-1508-46af-ae5b-48956181d281\"\n
+        \       ],\n        \"spl_set_id\": [\n          \"7f9a3014-b3d4-4943-a83a-92a77d8f947c\"\n
+        \       ],\n        \"package_ndc\": [\n          \"82491-025-10\"\n        ],\n
+        \       \"nui\": [\n          \"N0000193543\",\n          \"N0000178291\",\n
+        \         \"N0000193542\"\n        ],\n        \"pharm_class_epc\": [\n          \"Vascular
+        Endothelial Growth Factor Inhibitor [EPC]\"\n        ],\n        \"pharm_class_moa\":
+        [\n          \"Vascular Endothelial Growth Factor-directed Antibody Interactions
+        [MoA]\",\n          \"Vascular Endothelial Growth Factor Inhibitors [MoA]\"\n
+        \       ],\n        \"unii\": [\n          \"2S9ZZM9Q9V\"\n        ]\n      },\n
+        \     \"products\": [\n        {\n          \"product_number\": \"001\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"LYTENAVA\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB-VIKG\",\n              \"strength\": \"1.25MG (0.05ML of 25MG/ML\"\n
+        \           }\n          ],\n          \"reference_standard\": \"No\",\n          \"dosage_form\":
+        \"VIAL\",\n          \"route\": \"SINGLE-DOSE\",\n          \"marketing_status\":
+        \"Prescription\"\n        }\n      ]\n    },\n    {\n      \"submissions\":
+        [\n        {\n          \"submission_type\": \"SUPPL\",\n          \"submission_number\":
+        \"301\",\n          \"submission_status\": \"AP\",\n          \"submission_status_date\":
+        \"20140814\",\n          \"review_priority\": \"PRIORITY\",\n          \"submission_class_code\":
+        \"EFFICACY\",\n          \"submission_class_code_description\": \"Efficacy\",\n
+        \         \"application_docs\": [\n            {\n              \"id\": \"44791\",\n
+        \             \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/125085Orig1s301SumR.pdf\",\n
+        \             \"date\": \"20140819\",\n              \"type\": \"Summary Review\"\n
+        \           },\n            {\n              \"id\": \"18780\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/125085s301lbl.pdf\",\n
+        \             \"date\": \"20140814\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31823\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/125085Orig1s301ltr.pdf\",\n
+        \             \"date\": \"20140815\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"131\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20070920\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39824\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/125085s131lbl.pdf\",\n
+        \             \"date\": \"20070926\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"265\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20121120\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9597\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/125085Orig1s265ltr.pdf\",\n
+        \             \"date\": \"20121123\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"18777\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/125085s265lbl.pdf\",\n
+        \             \"date\": \"20121128\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"204\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20101228\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"31818\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/125085s204ltr.pdf\",\n
+        \             \"date\": \"20110110\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"82\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20060921\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39822\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/125085s082LBL.pdf\",\n
+        \             \"date\": \"20060925\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"9590\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/125085s082LTR.pdf\",\n
+        \             \"date\": \"20060925\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"168\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20090731\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"submission_property_type\": [\n            {\n
+        \             \"code\": \"Orphan\"\n            }\n          ],\n          \"application_docs\":
+        [\n            {\n              \"id\": \"39826\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/125085s0168lbl.pdf\",\n
+        \             \"date\": \"20090804\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31816\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/125085s0168ltr.pdf\",\n
+        \             \"date\": \"20090806\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"263\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20130123\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39828\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2013/125085s263lbl.pdf\",\n
+        \             \"date\": \"20130124\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31819\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2013/125085Orig1s263ltr.pdf\",\n
+        \             \"date\": \"20130125\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"74\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20060620\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"43303\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/bla/2006/125085_0074_avastin.pdf\",\n
+        \             \"date\": \"20060620\",\n              \"type\": \"Review\"\n
+        \           },\n            {\n              \"id\": \"18773\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/0125085s074lbl.pdf\",\n
+        \             \"date\": \"20060621\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31813\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/125085s074LTR.pdf\",\n
+        \             \"date\": \"20060627\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"336\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20201009\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"64895\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/125085Orig1s336ltr.pdf\",\n
+        \             \"date\": \"20201014\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"64905\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/125085s336lbl.pdf\",\n
+        \             \"date\": \"20201014\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"239\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20121026\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39827\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/125085s239lbl.pdf\",\n
+        \             \"date\": \"20121026\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"9595\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/125085Orig1s239ltr.pdf\",\n
+        \             \"date\": \"20121029\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"334\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20200930\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"64784\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/125085Orig1s334ltr.pdf\",\n
+        \             \"date\": \"20201001\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"64807\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/125085s334lbl.pdf\",\n
+        \             \"date\": \"20201002\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"340\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20220918\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"72106\",\n              \"url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/125085Orig1s340ltr.pdf\",\n
+        \             \"date\": \"20220919\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"72113\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/125085s340lbl.pdf\",\n
+        \             \"date\": \"20220920\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"332\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20200529\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"submission_property_type\": [\n            {\n
+        \             \"code\": \"Orphan\"\n            }\n          ],\n          \"application_docs\":
+        [\n            {\n              \"id\": \"63354\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/125085s332lbl.pdf\",\n
+        \             \"date\": \"20200529\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"63379\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/125085Orig1s332ltr.pdf\",\n
+        \             \"date\": \"20200602\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"74718\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/125085Orig1s332.pdf\",\n
+        \             \"date\": \"20230711\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"229\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20111221\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\"\n        },\n        {\n          \"submission_type\": \"SUPPL\",\n
+        \         \"submission_number\": \"324\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20180430\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"53984\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/125085s324lbl.pdf\",\n
+        \             \"date\": \"20180502\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"53995\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/125085Orig1s324ltr.pdf\",\n
+        \             \"date\": \"20180503\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"235\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20111221\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\"\n        },\n        {\n          \"submission_type\": \"SUPPL\",\n
+        \         \"submission_number\": \"241\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20111220\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9596\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/125085s0241ltr.pdf\",\n
+        \             \"date\": \"20111227\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"308\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20150507\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39830\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/125085s308lbl.pdf\",\n
+        \             \"date\": \"20150508\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31824\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/125085Orig1s308ltr.pdf\",\n
+        \             \"date\": \"20150511\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"225\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20110930\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9593\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/125085s225ltr.pdf\",\n
+        \             \"date\": \"20111004\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"18775\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2011/125085s225lbl.pdf\",\n
+        \             \"date\": \"20110930\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"312\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20151201\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9600\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/125085Orig1s312ltr.pdf\",\n
+        \             \"date\": \"20151202\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"18782\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/125085s312lbl.pdf\",\n
+        \             \"date\": \"20151202\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"310\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20150929\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39831\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/125085s310lbl.pdf\",\n
+        \             \"date\": \"20151007\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"9599\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/125085Orig1s310ltr.pdf\",\n
+        \             \"date\": \"20151001\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"85\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20061011\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39823\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/125085s085lbl.pdf\",\n
+        \             \"date\": \"20061023\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"22781\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/bla/2006/125085_0085_avastin.pdf\",\n
+        \             \"date\": \"20061011\",\n              \"type\": \"Review\"\n
+        \           },\n            {\n              \"id\": \"31814\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/125085s085ltr.pdf\",\n
+        \             \"date\": \"20061023\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"ORIG\",\n          \"submission_number\": \"1\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20040226\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"TYPE 1\",\n          \"submission_class_code_description\":
+        \"Type 1 - New Molecular Entity\",\n          \"submission_property_type\":
+        [\n            {\n              \"code\": \"Orphan\"\n            }\n          ],\n
+        \         \"application_docs\": [\n            {\n              \"id\": \"44427\",\n
+        \             \"url\": \"http://www.fda.gov/Drugs/DrugSafety/PostmarketDrugSafetyInformationforPatientsandProviders/ucm193900.htm\",\n
+        \             \"date\": \"20091211\",\n              \"type\": \"Other Important
+        Information from FDA\"\n            },\n            {\n              \"id\":
+        \"18771\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2004/125085lbl.pdf\",\n
+        \             \"date\": \"20040227\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"22780\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/STN-125085_Avastin.html\",\n
+        \             \"date\": \"20050128\",\n              \"type\": \"Review\"\n
+        \           },\n            {\n              \"id\": \"31811\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/125085ltr.pdf\",\n
+        \             \"date\": \"20040227\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"91\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20080222\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9591\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2008/125085s091ltr.pdf\",\n
+        \             \"date\": \"20080227\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"22782\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/nda/2008/125085_s091_avastin.pdf\",\n
+        \             \"date\": \"20110215\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"169\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20090505\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"submission_property_type\": [\n            {\n
+        \             \"code\": \"Orphan\"\n            }\n          ],\n          \"application_docs\":
+        [\n            {\n              \"id\": \"18774\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/125085s0169lbl.pdf\",\n
+        \             \"date\": \"20090505\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31817\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/125085s0169ltr.pdf\",\n
+        \             \"date\": \"20090513\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"337\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20201209\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"65554\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/125085s337lbl.pdf\",\n
+        \             \"date\": \"20201209\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"65606\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/125085Orig1s337ltr.pdf\",\n
+        \             \"date\": \"20201217\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"67\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20060418\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"18772\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/125085s067LBL.pdf\",\n
+        \             \"date\": \"20060421\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31812\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/125085s067LTR.pdf\",\n
+        \             \"date\": \"20060421\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"329\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20190403\",\n          \"review_priority\":
+        \"N/A\",\n          \"submission_class_code\": \"MANUF (CMC)\",\n          \"submission_class_code_description\":
+        \"Manufacturing (CMC)\",\n          \"application_docs\": [\n            {\n
+        \             \"id\": \"58656\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/125085Orig1s329ltr.pdf\",\n
+        \             \"date\": \"20190513\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"10\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20041222\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\"\n        },\n        {\n          \"submission_type\": \"SUPPL\",\n
+        \         \"submission_number\": \"238\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20120503\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9594\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/125085s0238ltr.pdf\",\n
+        \             \"date\": \"20120508\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"18776\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/125085s0238lbl.pdf\",\n
+        \             \"date\": \"20120507\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"319\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20171205\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"submission_property_type\": [\n            {\n
+        \             \"code\": \"Orphan\"\n            }\n          ],\n          \"application_docs\":
+        [\n            {\n              \"id\": \"50626\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/125085s319ltr.pdf\",\n
+        \             \"date\": \"20171207\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"50627\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/125085s319lbl.pdf\",\n
+        \             \"date\": \"20171207\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"71473\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/125085Orig1s319.pdf\",\n
+        \             \"date\": \"20220628\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"163\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20081104\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\"\n        },\n        {\n          \"submission_type\": \"SUPPL\",\n
+        \         \"submission_number\": \"297\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20140830\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39829\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/125085s297lbl.pdf\",\n
+        \             \"date\": \"20140903\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31822\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/125085Orig1s297ltr.pdf\",\n
+        \             \"date\": \"20140903\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"317\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20161206\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"submission_property_type\": [\n            {\n
+        \             \"code\": \"Orphan\"\n            }\n          ],\n          \"application_docs\":
+        [\n            {\n              \"id\": \"46088\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/125085s317lbl.pdf\",\n
+        \             \"date\": \"20161208\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"46099\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/125085Orig1s317ltr.pdf\",\n
+        \             \"date\": \"20161208\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"331\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20190620\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"59148\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/125085s331lbl.pdf\",\n
+        \             \"date\": \"20190621\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"59156\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/125085Orig1s331ltr.pdf\",\n
+        \             \"date\": \"20190621\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"69508\",\n              \"url\":
+        \"https://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/125085Orig1s331.pdf\",\n
+        \             \"date\": \"20211207\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"323\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20180613\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"submission_property_type\": [\n            {\n
+        \             \"code\": \"Orphan\"\n            }\n          ],\n          \"application_docs\":
+        [\n            {\n              \"id\": \"54544\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/125085s323lbl.pdf\",\n
+        \             \"date\": \"20180613\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"54603\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/125085Orig1s323ltr.pdf\",\n
+        \             \"date\": \"20180614\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"45\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20050929\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39821\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/125085s45lbl.pdf\",\n
+        \             \"date\": \"20050930\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"9589\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/125085s0045ltr.pdf\",\n
+        \             \"date\": \"20051020\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"145\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20080310\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"39825\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2008/125085s145lbl.pdf\",\n
+        \             \"date\": \"20080327\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31815\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2008/125085s0145ltr.pdf\",\n
+        \             \"date\": \"20080328\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"285\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20131216\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"18779\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2013/125085s285lbl.pdf\",\n
+        \             \"date\": \"20131217\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31821\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2013/125085Orig1s285ltr.pdf\",\n
+        \             \"date\": \"20131217\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"305\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20141114\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9598\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/125085Orig1s305ltr.pdf\",\n
+        \             \"date\": \"20141117\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"18781\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/125085s305lbl.pdf\",\n
+        \             \"date\": \"20141114\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"208\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20110208\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"9592\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/125085s208ltr.pdf\",\n
+        \             \"date\": \"20110215\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"267\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20130326\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"18778\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2013/125085s267lbl.pdf\",\n
+        \             \"date\": \"20130401\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"31820\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2013/125085Orig1s267ltr.pdf\",\n
+        \             \"date\": \"20130328\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"BLA125085\",\n      \"sponsor_name\": \"GENENTECH\",\n      \"openfda\":
+        {\n        \"application_number\": [\n          \"BLA125085\"\n        ],\n
+        \       \"brand_name\": [\n          \"AVASTIN\"\n        ],\n        \"generic_name\":
+        [\n          \"BEVACIZUMAB\"\n        ],\n        \"manufacturer_name\": [\n
+        \         \"Genentech, Inc.\"\n        ],\n        \"product_ndc\": [\n          \"50242-060\",\n
+        \         \"50242-061\"\n        ],\n        \"product_type\": [\n          \"HUMAN
+        PRESCRIPTION DRUG\"\n        ],\n        \"route\": [\n          \"INTRAVENOUS\"\n
+        \       ],\n        \"substance_name\": [\n          \"BEVACIZUMAB\"\n        ],\n
+        \       \"rxcui\": [\n          \"1657066\",\n          \"1657068\",\n          \"1657073\",\n
+        \         \"1657074\"\n        ],\n        \"spl_id\": [\n          \"8debebf6-af94-4ba7-8d67-c801f4ea27eb\"\n
+        \       ],\n        \"spl_set_id\": [\n          \"939b5d1f-9fb2-4499-80ef-0607aa6b114e\"\n
+        \       ],\n        \"package_ndc\": [\n          \"50242-060-01\",\n          \"50242-060-10\",\n
+        \         \"50242-061-01\",\n          \"50242-061-10\"\n        ],\n        \"nui\":
+        [\n          \"N0000193543\",\n          \"N0000178291\",\n          \"N0000193542\"\n
+        \       ],\n        \"pharm_class_epc\": [\n          \"Vascular Endothelial
+        Growth Factor Inhibitor [EPC]\"\n        ],\n        \"pharm_class_moa\":
+        [\n          \"Vascular Endothelial Growth Factor-directed Antibody Interactions
+        [MoA]\",\n          \"Vascular Endothelial Growth Factor Inhibitors [MoA]\"\n
+        \       ],\n        \"unii\": [\n          \"2S9ZZM9Q9V\"\n        ]\n      },\n
+        \     \"products\": [\n        {\n          \"product_number\": \"001\",\n
+        \         \"reference_drug\": \"No\",\n          \"brand_name\": \"AVASTIN\",\n
+        \         \"active_ingredients\": [\n            {\n              \"name\":
+        \"BEVACIZUMAB\",\n              \"strength\": \"100MG\"\n            }\n          ],\n
+        \         \"dosage_form\": \"VIAL\",\n          \"route\": \"INTRAVENOUS\",\n
+        \         \"marketing_status\": \"Prescription\"\n        },\n        {\n
+        \         \"product_number\": \"002\",\n          \"reference_drug\": \"No\",\n
+        \         \"brand_name\": \"AVASTIN\",\n          \"active_ingredients\":
+        [\n            {\n              \"name\": \"BEVACIZUMAB\",\n              \"strength\":
+        \"400MG\"\n            }\n          ],\n          \"dosage_form\": \"VIAL\",\n
+        \         \"route\": \"INTRAVENOUS\",\n          \"marketing_status\": \"Prescription\"\n
+        \       }\n      ]\n    }\n  ]\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '63851'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:49 GMT
+      etag:
+      - W/"f96b-hLoOWWE57rOrNOqFs43YaXCMa+Y"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo702ugec93oh7t6cg
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 964be4a1-197b-456c-4384-5d21e8047cb5
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/label.json?limit=0&search=openfda.generic_name%3A%22bevacizumab%22
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-11-09\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 0,\n      \"total\": 8\n    }\n  },\n  \"results\": []\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '523'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:49 GMT
+      etag:
+      - W/"20b-cYSz2JhOX2sFz9p3UzDmlT8Mpi8"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo705fl5ft5520c6r0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 11b86db3-6e60-4970-6de8-0f26fa4b9c69
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/label.json?limit=0&search=openfda.generic_name%3A%22bevacizumab%22+AND+_exists_%3Aboxed_warning
+  response:
+    body:
+      string: "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"No
+        matches found!\"\n  }\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '80'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:49 GMT
+      etag:
+      - W/"50-Gov3eVBQAYPDbwMSq8YtHKLjrHw"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo7086da91d368dnh0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 9441f04f-5a45-42ed-5526-b94aaf07f527
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: Not Found
+version: 1

@@ -32,3 +32,8 @@ class RateLimitedError(APIError):
 class ResolverError(TrialmapError):
     """A drug resolver failed transiently (network, 5xx). The lookup is retried next time,
     and never cached as a miss."""
+
+
+class EvidenceError(TrialmapError):
+    """A real-world-evidence source failed transiently (network, 5xx, rate limit). Never
+    cached; the next collection tries again."""

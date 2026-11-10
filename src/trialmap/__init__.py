@@ -1,4 +1,5 @@
-"""trialmap — ClinicalTrials.gov v2 API client, drug-code → asset resolution, company pipelines.
+"""trialmap — ClinicalTrials.gov v2 API client, drug-code → asset resolution, company pipelines,
+real-world evidence.
 
 Quick start::
 
@@ -11,7 +12,7 @@ Quick start::
             print(study.nct_id, study.phases, study.brief_title)
 
 See :mod:`trialmap.assets`, :mod:`trialmap.companies` and :mod:`trialmap.pipeline` for the
-asset-mapping workflows.
+asset-mapping workflows, and :mod:`trialmap.rwe` for real-world evidence.
 """
 
 from __future__ import annotations

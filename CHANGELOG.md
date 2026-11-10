@@ -27,4 +27,12 @@ All notable changes to this project are documented here. The format follows
   - a SQLite cache where errors are never cached.
 - **Company workflows:** `trials_for_companies` (with aliases and lead/collaborator roles),
   `companies_for_keywords`, and `build_pipeline` (company × asset).
-- **CLI:** `trialmap trials | resolve | cache`, writing CSV or JSON.
+- **Real-world evidence (`trialmap.rwe`):**
+  - four public sources: ClinicalTrials.gov observational studies and registries, FDA
+    approvals and boxed warnings (openFDA Drugs@FDA and labels), FAERS adverse-event reports
+    (openFDA), and PubMed real-world-evidence publication counts;
+  - `RweCollector` runs them per drug with a 30-day SQLite cache (errors never cached), and
+    `pipeline_rwe` adds the results to every company × asset row;
+  - pluggable: any object with `name` and `fetch()` is a source (e.g. licensed in-house data).
+- **CLI:** `trialmap trials | resolve | rwe | cache`, writing CSV or JSON; `trials --rwe` adds
+  an `<out>_rwe` file.

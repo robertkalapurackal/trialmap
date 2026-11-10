@@ -16,7 +16,7 @@ class Resolution:
     Attributes:
         asset_name: preferred name, e.g. ``"methotrexate"`` (INN where the source has one).
         source: resolver that produced it (``"chembl"``, ``"pubchem"``, ``"nci_evs"``...).
-        source_id: identifier in that source (``CHEMBL2364648``, ``CID162462321``, ``C150390``),
+        source_id: identifier in that source (``CHEMBL34259``, ``CID126941``, ``C2242``),
             for attribution and follow-up.
         url: human-readable page for ``source_id``.
         molecule_type: e.g. ``"Antibody"``, ``"Small molecule"`` (ChEMBL only).
