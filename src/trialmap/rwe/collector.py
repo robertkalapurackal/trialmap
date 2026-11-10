@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Collect evidence for drugs from several sources, and join it onto a pipeline."""
 
 from __future__ import annotations

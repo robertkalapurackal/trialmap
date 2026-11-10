@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """The resolver interface: implement :class:`Resolver` to plug in your own source."""
 
 from __future__ import annotations

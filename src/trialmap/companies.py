@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Company-centred workflows: a company's trials, or the companies behind a topic.
 
 ``query.spons`` searches lead sponsors *and* collaborators, but it is a token match: a search

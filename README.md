@@ -1,5 +1,10 @@
 # trialmap
 
+[![CI](https://github.com/robertkalapurackal/trialmap/actions/workflows/ci.yml/badge.svg)](https://github.com/robertkalapurackal/trialmap/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/trialmap)](https://pypi.org/project/trialmap/)
+[![Python ≥ 3.10](https://img.shields.io/pypi/pyversions/trialmap)](https://pypi.org/project/trialmap/)
+[![License: Apache-2.0](https://img.shields.io/pypi/l/trialmap)](LICENSE)
+
 A typed Python client for the **ClinicalTrials.gov v2 API**. It also turns the drug codes in trial
 records (`NSC 740`, `10-1074`, `VRC-HIVMAB060-00-AB`) into **named assets** (methotrexate,
 zinlirvimab, VRC01), groups a sponsor's trials into a **pipeline** (company → asset → trials),

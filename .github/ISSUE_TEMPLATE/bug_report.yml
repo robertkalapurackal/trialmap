@@ -1,0 +1,67 @@
+name: Bug report
+description: Something resolves wrongly, an API call fails, or behaviour is unexpected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug. The most useful reports include a **specific NCT ID or drug code** that demonstrates the issue.
+
+  - type: input
+    id: version
+    attributes:
+      label: trialmap version
+      placeholder: "e.g. 0.1.0 — run: python -c \"import trialmap; print(trialmap.__version__)\""
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Bug category
+      options:
+        - Drug name / asset resolution (wrong name, missed code, wrong source)
+        - ClinicalTrials.gov API client (search, pagination, model parsing)
+        - Company pipeline (wrong sponsor match, missing trial)
+        - Cache (stale result, error not evicted)
+        - CLI (command fails, wrong output file)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What name, result, or behaviour did you expect?
+      placeholder: "Should resolve to 'zinlirvimab' via ChEMBL CHEMBL4297679"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What did trialmap actually return or do?
+      placeholder: "Returns UNRESOLVED / resolves to wrong name / raises an exception"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The shortest Python snippet or CLI command that shows the problem.
+      render: python
+      placeholder: |
+        from trialmap.assets import AssetResolver
+        with AssetResolver() as r:
+            print(r.resolve("VRC-HIVMAB060-00-AB").asset_name)
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Python version, OS, relevant stack trace, or anything else that helps.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Built-in real-world-evidence sources. All are free, public and need no account.
 
 =========================  ==============================================  ===================

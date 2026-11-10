@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Cleaning intervention names into lookup candidates.
 
 Registry intervention names mix the drug with dose, route, formulation and arm labels:

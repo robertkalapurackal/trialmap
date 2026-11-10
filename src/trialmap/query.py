@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Search parameters for ``GET /studies``, as typed Python values.
 
 Each ``query.*``, ``filter.*``, ``postFilter.*`` (and a few other) API parameters map to a

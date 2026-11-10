@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """The evidence model and the source interface: implement :class:`EvidenceSource` to add one."""
 
 from __future__ import annotations

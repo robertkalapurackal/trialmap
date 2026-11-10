@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Real-world evidence for drugs, from free public sources.
 
 Example::

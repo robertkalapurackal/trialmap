@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Evidence caches. The default is SQLite next to the resolution cache, e.g.
 ``~/Library/Caches/trialmap/rwe.sqlite3`` (macOS) or ``~/.cache/trialmap/rwe.sqlite3`` (Linux).
 
