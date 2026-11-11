@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Command-line interface: ``trialmap trials | resolve | cache``.
+"""Command-line interface: ``trialmap trials | resolve | rwe | cache``.
 
 Writes CSV or JSON with the standard library only (pandas is not needed).
 """
@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import logging
+import os
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -30,6 +31,17 @@ from .client import CTGovClient
 from .companies import Company, companies_for_keywords, trials_for_companies
 from .exceptions import TrialmapError
 from .pipeline import build_pipeline
+from .rwe import (
+    CtgovObservationalSource,
+    EvidenceSource,
+    FdaAdverseEventsSource,
+    FdaApprovalsSource,
+    PubMedSource,
+    RweCollector,
+    SQLiteEvidenceCache,
+    default_rwe_cache_path,
+    pipeline_rwe,
+)
 
 log = logging.getLogger("trialmap")
 
@@ -45,7 +57,11 @@ examples:
   trialmap trials --companies-file companies.txt --format json
   trialmap trials --keywords '"Atopic Dermatitis" OR Eczema' --field cond --max-studies 500
   trialmap resolve "NSC 740" 10-1074 triapine
+  trialmap rwe methotrexate bevacizumab
+  trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
   trialmap cache info
+
+API keys (optional, raise rate limits): OPENFDA_API_KEY, NCBI_API_KEY environment variables.
 
 companies file: one company per line; aliases after "|", e.g.
   NIAID | National Institute of Allergy and Infectious Diseases | Vaccine Research Center
@@ -97,10 +113,47 @@ def _add_resolver_options(p: argparse.ArgumentParser) -> None:
     g.add_argument("--no-cache", action="store_true", help="don't use the on-disk lookup cache")
 
 
+RWE_SOURCES = {
+    "ctgov": CtgovObservationalSource,
+    "fda": FdaApprovalsSource,
+    "faers": FdaAdverseEventsSource,
+    "pubmed": PubMedSource,
+}
+
+
+def make_collector(args: argparse.Namespace) -> RweCollector:
+    sources: list[EvidenceSource] = []
+    for name in (n.strip() for n in args.rwe_sources.split(",")):
+        if name == "ctgov":
+            sources.append(CtgovObservationalSource(user_agent=args.user_agent))
+        elif name in ("fda", "faers"):
+            key = os.environ.get("OPENFDA_API_KEY") or None
+            sources.append(RWE_SOURCES[name](user_agent=args.user_agent, api_key=key))
+        elif name == "pubmed":
+            key = os.environ.get("NCBI_API_KEY") or None
+            sources.append(PubMedSource(user_agent=args.user_agent, api_key=key))
+        else:
+            raise SystemExit(f"unknown RWE source {name!r}; choose from {', '.join(RWE_SOURCES)}")
+    return RweCollector(sources, cache=not args.no_cache)
+
+
+def _add_rwe_options(p: argparse.ArgumentParser, *, with_no_cache: bool) -> None:
+    g = p.add_argument_group("real-world evidence")
+    g.add_argument(
+        "--rwe-sources",
+        default=",".join(RWE_SOURCES),
+        help="comma-separated (ctgov, fda, faers, pubmed). Default: %(default)s",
+    )
+    if with_no_cache:
+        g.add_argument("--no-cache", action="store_true", help="don't use the on-disk cache")
+
+
 # ---------------------------------------------------------------- commands
 
 
 def cmd_trials(args: argparse.Namespace) -> int:
+    if args.rwe and args.no_resolve:
+        raise SystemExit("--rwe needs drug names: drop --no-resolve")
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with CTGovClient(user_agent=args.user_agent) as ct:
@@ -147,6 +200,14 @@ def cmd_trials(args: argparse.Namespace) -> int:
         f"{len(pipeline.assets)} company x asset rows -> {assets_path}",
         file=sys.stderr,
     )
+    if args.rwe:
+        with make_collector(args) as collector:
+            result = pipeline_rwe(pipeline, collector)
+        rwe_path = Path(f"{out}_rwe.{ext}")
+        write_rows(list(result.rows), rwe_path, ext)
+        failed = sum(bool(p.errors) for p in result.profiles)
+        note = f" ({failed} with source errors)" if failed else ""
+        print(f"{len(result.profiles)} assets with RWE{note} -> {rwe_path}", file=sys.stderr)
     return 0
 
 
@@ -178,20 +239,60 @@ def cmd_resolve(args: argparse.Namespace) -> int:
     return 0 if all(m.resolved for m in matches) else 2
 
 
+def cmd_rwe(args: argparse.Namespace) -> int:
+    with make_collector(args) as collector:
+        profiles = collector.collect_many(args.names)
+    if args.json:
+        payload = [
+            {
+                "drug": p.drug,
+                "evidence": [e.to_dict() for e in p.evidence],
+                "errors": list(p.errors),
+            }
+            for p in profiles
+        ]
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+    else:
+        for p in profiles:
+            print(p.drug)
+            for e in p.evidence:
+                metrics = "  ".join(
+                    f"{k}={v}" for k, v in e.metrics.items() if not isinstance(v, str) or v
+                )
+                print(f"  {e.source}: {metrics}")
+            for name in p.errors:
+                print(f"  {name}: ERROR (not cached; try again later)")
+    return 2 if any(p.errors for p in profiles) else 0
+
+
 def cmd_cache(args: argparse.Namespace) -> int:
-    path = default_cache_path()
-    if not path.exists():
-        print(f"{path}: no cache yet")
-        return 0
-    cache = SQLiteCache(path)
-    try:
-        if args.action == "clear":
-            print(f"removed {cache.clear(args.resolver)} entries from {path}")
+    clear = args.action == "clear"
+    if not (clear and args.source):
+        path = default_cache_path()
+        if not path.exists():
+            print(f"{path}: no cache yet")
         else:
-            info = cache.info()
-            print(f"{path}\n  hits: {info['hits']}\n  misses: {info['misses']}")
-    finally:
-        cache.close()
+            with SQLiteCache(path) as cache:
+                if clear:
+                    print(f"removed {cache.clear(args.resolver)} entries from {path}")
+                else:
+                    info = cache.info()
+                    print(f"{path}\n  hits: {info['hits']}\n  misses: {info['misses']}")
+    if not (clear and args.resolver):
+        rwe_path = default_rwe_cache_path()
+        if not rwe_path.exists():
+            print(f"{rwe_path}: no cache yet")
+        else:
+            with SQLiteEvidenceCache(rwe_path) as rwe_cache:
+                if clear:
+                    print(f"removed {rwe_cache.clear(args.source)} entries from {rwe_path}")
+                else:
+                    counts = rwe_cache.info()
+                    print(rwe_path)
+                    for source, n in counts.items():
+                        print(f"  {source}: {n}")
+                    if not counts:
+                        print("  (empty)")
     return 0
 
 
@@ -237,7 +338,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-resolve", action="store_true", help="skip drug → asset lookups")
     p.add_argument("--format", choices=["csv", "json"], default="csv")
     p.add_argument("--out", default="trialmap", help="output prefix (default: %(default)s)")
+    p.add_argument(
+        "--rwe", action="store_true", help="also write <out>_rwe: real-world evidence per asset"
+    )
     _add_resolver_options(p)
+    _add_rwe_options(p, with_no_cache=False)
     p.set_defaults(func=cmd_trials)
 
     p = sub.add_parser("resolve", help="resolve drug codes/names to assets")
@@ -246,9 +351,21 @@ def build_parser() -> argparse.ArgumentParser:
     _add_resolver_options(p)
     p.set_defaults(func=cmd_resolve)
 
-    p = sub.add_parser("cache", help="inspect or clear the lookup cache")
+    p = sub.add_parser(
+        "rwe",
+        help="real-world evidence for drug names",
+        epilog="Counts are signals to review, not rates: FAERS counts reports, not patients.",
+    )
+    p.add_argument("names", nargs="+", metavar="DRUG", help="drug names, e.g. methotrexate")
+    p.add_argument("--json", action="store_true", help="print JSON, with the detail items")
+    _add_rwe_options(p, with_no_cache=True)
+    p.set_defaults(func=cmd_rwe)
+
+    p = sub.add_parser("cache", help="inspect or clear the lookup caches (drug names, RWE)")
     p.add_argument("action", choices=["info", "clear"])
-    p.add_argument("--resolver", help="with clear: only this resolver's entries")
+    clear_one = p.add_mutually_exclusive_group()
+    clear_one.add_argument("--resolver", help="with clear: only this resolver's entries")
+    clear_one.add_argument("--source", help="with clear: only this RWE source's entries")
     p.set_defaults(func=cmd_cache)
     return parser
 

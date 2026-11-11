@@ -28,10 +28,13 @@ $ uv run python tools/gen_from_spec.py --check
 
   ```console
   $ uv run pytest tests/unit/test_recorded.py -k <test> --record-mode=rewrite
+  $ uv run pytest tests/unit/test_rwe_recorded.py -k <test> --record-mode=rewrite
   ```
 
-  Keep cassettes small: use `fields=`, a small `page_size` and `max_studies`. The User-Agent
-  is scrubbed automatically. Commit the YAML.
+  Keep cassettes small: use `fields=`, a small `page_size` and `max_studies`, and `limit=0`
+  for openFDA counts. The User-Agent, `api_key` and `email` are scrubbed automatically. If a
+  recording caught a transient 429/5xx (check the `code:` lines), record it again: replaying
+  it would repeat the retry delays. Commit the YAML.
 - `@pytest.mark.live` tests hit the real APIs and only run with `--live`. A weekly CI job runs
   them.
 - New name-cleaning rules need a case in `tests/unit/test_names.py`. Real strings from registry

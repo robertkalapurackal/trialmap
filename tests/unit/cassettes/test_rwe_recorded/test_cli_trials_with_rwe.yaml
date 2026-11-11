@@ -1,0 +1,647 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - clinicaltrials.gov
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies?fields=protocolSection.identificationModule%7CprotocolSection.statusModule%7CprotocolSection.sponsorCollaboratorsModule%7CprotocolSection.conditionsModule%7CprotocolSection.designModule%7CprotocolSection.armsInterventionsModule%7CderivedSection.conditionBrowseModule%7CderivedSection.interventionBrowseModule%7ChasResults&format=json&pageSize=3&query.spons=%22National+Cancer+Institute+%28NCI%29%22
+  response:
+    body:
+      string: '{"studies":[
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT02271711","orgStudyIdInfo":{"id":"2013-0765"},"secondaryIdInfos":[{"id":"NCI-2014-02677","type":"REGISTRY","domain":"CTRP
+        (Clinical Trial Reporting Program)"},{"id":"2013-0765","type":"OTHER","domain":"M
+        D Anderson Cancer Center"},{"id":"P30CA016672","type":"NIH","link":"https://reporter.nih.gov/quickSearch/P30CA016672"}],"organization":{"fullName":"M.D.
+        Anderson Cancer Center","class":"OTHER"},"briefTitle":"Expanded Natural Killer
+        Cell Infusion in Treating Younger Patients With Recurrent/Refractory Brain
+        Tumors","officialTitle":"Phase I Study of Intraventricular Infusions of Autologous
+        Ex Vivo-Expanded NK Cells in Children With Recurrent/Refractory Malignant
+        Posterior Fossa Tumors of the Central Nervous System. NOAH''s (New Opportunity,
+        Advancing Hope) Protocol"},"statusModule":{"statusVerifiedDate":"2020-08","overallStatus":"COMPLETED","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"2015-03-17","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2020-08-28","type":"ACTUAL"},"completionDateStruct":{"date":"2020-08-28","type":"ACTUAL"},"studyFirstSubmitDate":"2014-10-17","studyFirstSubmitQcDate":"2014-10-20","studyFirstPostDateStruct":{"date":"2014-10-22","type":"ESTIMATED"},"lastUpdateSubmitDate":"2020-08-31","lastUpdatePostDateStruct":{"date":"2020-09-02","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"SPONSOR"},"leadSponsor":{"name":"M.D.
+        Anderson Cancer Center","class":"OTHER"},"collaborators":[{"name":"National
+        Cancer Institute (NCI)","class":"NIH"}]},"conditionsModule":{"conditions":["Recurrent
+        Childhood Medulloblastoma","Recurrent Ependymoma","Recurrent Medulloblastoma"]},"designModule":{"studyType":"INTERVENTIONAL","phases":["PHASE1"],"designInfo":{"allocation":"NA","interventionModel":"SINGLE_GROUP","primaryPurpose":"TREATMENT","maskingInfo":{"masking":"NONE"}},"enrollmentInfo":{"count":12,"type":"ACTUAL"}},"armsInterventionsModule":{"armGroups":[{"label":"Treatment
+        (autologous ex vivo-expanded NK cells)","type":"EXPERIMENTAL","description":"Patients
+        receive autologous expanded NK cells IV into the ventricle over 3 minutes
+        once weekly on weeks 1-3. Treatment repeats every 4 weeks for up to 3 courses
+        in the absence of disease progression or unacceptable toxicity. Patients experiencing
+        disease progression may continue treatment at the discretion of the treating
+        physician if pseudo-progression or benefit of slowed progression is suspected.","interventionNames":["Other:
+        Laboratory Biomarker Analysis","Biological: Natural Killer Cell Therapy"]}],"interventions":[{"type":"OTHER","name":"Laboratory
+        Biomarker Analysis","description":"Correlative studies","armGroupLabels":["Treatment
+        (autologous ex vivo-expanded NK cells)"]},{"type":"BIOLOGICAL","name":"Natural
+        Killer Cell Therapy","description":"Given autologous ex-vivo expanded NK cells
+        IV","armGroupLabels":["Treatment (autologous ex vivo-expanded NK cells)"]}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D008527","term":"Medulloblastoma"},{"id":"D004806","term":"Ependymoma"}],"ancestors":[{"id":"D005910","term":"Glioma"},{"id":"D018302","term":"Neoplasms,
+        Neuroepithelial"},{"id":"D017599","term":"Neuroectodermal Tumors"},{"id":"D009373","term":"Neoplasms,
+        Germ Cell and Embryonal"},{"id":"D009370","term":"Neoplasms by Histologic
+        Type"},{"id":"D009369","term":"Neoplasms"},{"id":"D018242","term":"Neuroectodermal
+        Tumors, Primitive"},{"id":"D009375","term":"Neoplasms, Glandular and Epithelial"},{"id":"D009380","term":"Neoplasms,
+        Nerve Tissue"}]}},"hasResults":false},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT00262834","orgStudyIdInfo":{"id":"NCI-2009-00098"},"secondaryIdInfos":[{"id":"NCI-2009-00098","type":"REGISTRY","domain":"CTRP
+        (Clinical Trial Reporting Program)"},{"id":"CDR0000445404","type":"OTHER","domain":"Clinical
+        Data Repository (CT.gov)"},{"id":"SKCCC J0504","type":"OTHER","domain":"Johns
+        Hopkins University/Sidney Kimmel Cancer Center"},{"id":"6914","type":"OTHER","domain":"CTEP"},{"id":"U01CA070095","type":"NIH","link":"https://reporter.nih.gov/quickSearch/U01CA070095"},{"id":"P30CA006973","type":"NIH","link":"https://reporter.nih.gov/quickSearch/P30CA006973"}],"organization":{"fullName":"National
+        Cancer Institute (NCI)","class":"NIH"},"briefTitle":"Vorinostat in Treating
+        Women Who Are Undergoing Surgery For Newly Diagnosed Stage I -III Breast Cancer","officialTitle":"A
+        Pilot Study Evaluating Surrogates of Response to Short Term Oral Suberoylanilide
+        Hydroxamic Acid (SAHA) in Women With Newly Diagnosed Breast Cancer"},"statusModule":{"statusVerifiedDate":"2020-02","overallStatus":"COMPLETED","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"2005-10"},"primaryCompletionDateStruct":{"date":"2008-10","type":"ACTUAL"},"completionDateStruct":{"date":"2013-05","type":"ACTUAL"},"studyFirstSubmitDate":"2005-12-06","studyFirstSubmitQcDate":"2005-12-06","studyFirstPostDateStruct":{"date":"2005-12-07","type":"ESTIMATED"},"resultsFirstSubmitDate":"2013-07-10","resultsFirstSubmitQcDate":"2014-08-28","resultsFirstPostDateStruct":{"date":"2014-09-08","type":"ESTIMATED"},"lastUpdateSubmitDate":"2020-02-07","lastUpdatePostDateStruct":{"date":"2020-02-19","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"SPONSOR"},"leadSponsor":{"name":"National
+        Cancer Institute (NCI)","class":"NIH"}},"conditionsModule":{"conditions":["Breast
+        Cancer","Stage I Breast Cancer","Stage II Breast Cancer","Stage III Breast
+        Cancer"]},"designModule":{"studyType":"INTERVENTIONAL","phases":["PHASE2"],"designInfo":{"allocation":"NA","interventionModel":"SINGLE_GROUP","interventionModelDescription":"Patients
+        receive oral vorinostat twice daily on days -3 to 0. Approximately 2 hours
+        after the final dose of vorinostat, patients undergo conventional surgical
+        resection of the tumor on day 0. After completion of study treatment, patients
+        are followed for 30 days.","primaryPurpose":"TREATMENT","maskingInfo":{"masking":"NONE"}},"enrollmentInfo":{"count":54,"type":"ACTUAL"}},"armsInterventionsModule":{"armGroups":[{"label":"Arm
+        I","type":"EXPERIMENTAL","description":"Patients receive oral vorinostat twice
+        daily on days -3 to 0. Approximately 2 hours after the final dose of vorinostat,
+        patients undergo conventional surgery of the tumor on day 0. After completion
+        of study treatment, patients are followed for 30 days.","interventionNames":["Drug:
+        vorinostat","Other: conventional surgery"]}],"interventions":[{"type":"DRUG","name":"vorinostat","description":"Given
+        orally, conventional surgery to follow.","armGroupLabels":["Arm I"],"otherNames":["L-001079038","SAHA","suberoylanilide
+        hydroxamic acid","Zolinza"]},{"type":"OTHER","name":"conventional surgery","description":"Undergo
+        conventional surgery","armGroupLabels":["Arm I"],"otherNames":["surgery, conventional"]}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D001943","term":"Breast
+        Neoplasms"}],"ancestors":[{"id":"D009371","term":"Neoplasms by Site"},{"id":"D009369","term":"Neoplasms"},{"id":"D001941","term":"Breast
+        Diseases"},{"id":"D012871","term":"Skin Diseases"},{"id":"D017437","term":"Skin
+        and Connective Tissue Diseases"}]},"interventionBrowseModule":{"meshes":[{"id":"D000077337","term":"Vorinostat"},{"id":"D013514","term":"Surgical
+        Procedures, Operative"},{"id":"D003226","term":"Congresses as Topic"}],"ancestors":[{"id":"D000813","term":"Anilides"},{"id":"D000577","term":"Amides"},{"id":"D009930","term":"Organic
+        Chemicals"},{"id":"D000814","term":"Aniline Compounds"},{"id":"D000588","term":"Amines"},{"id":"D006877","term":"Hydroxamic
+        Acids"},{"id":"D006898","term":"Hydroxylamines"},{"id":"D006880","term":"Hydroxy
+        Acids"},{"id":"D002264","term":"Carboxylic Acids"},{"id":"D009938","term":"Organizations"},{"id":"D004472","term":"Health
+        Care Economics and Organizations"}]}},"hasResults":true},
+
+        {"protocolSection":{"identificationModule":{"nctId":"NCT00103363","orgStudyIdInfo":{"id":"92-0392"},"secondaryIdInfos":[{"id":"UCHSC-92-392","type":"OTHER","domain":"University
+        of Colorado Multiple Institutional Review Board"}],"organization":{"fullName":"University
+        of Colorado, Denver","class":"OTHER"},"briefTitle":"Sputum Cytology in Screening
+        Heavy Smokers For Lung Cancer","officialTitle":"Lung Cancer Screening and
+        Tissue Procurement"},"statusModule":{"statusVerifiedDate":"2014-05","overallStatus":"COMPLETED","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"1993-02"},"primaryCompletionDateStruct":{"date":"1994-02","type":"ACTUAL"},"completionDateStruct":{"date":"1994-02","type":"ACTUAL"},"studyFirstSubmitDate":"2005-02-07","studyFirstSubmitQcDate":"2005-02-07","studyFirstPostDateStruct":{"date":"2005-02-08","type":"ESTIMATED"},"lastUpdateSubmitDate":"2014-05-05","lastUpdatePostDateStruct":{"date":"2014-05-07","type":"ESTIMATED"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"SPONSOR"},"leadSponsor":{"name":"University
+        of Colorado, Denver","class":"OTHER"},"collaborators":[{"name":"National Cancer
+        Institute (NCI)","class":"NIH"}]},"conditionsModule":{"conditions":["Lung
+        Cancer"],"keywords":["non-small cell lung cancer","small cell lung cancer"]},"designModule":{"studyType":"INTERVENTIONAL","phases":["PHASE2"],"designInfo":{"primaryPurpose":"SCREENING"},"enrollmentInfo":{"count":3270,"type":"ACTUAL"}},"armsInterventionsModule":{"interventions":[{"type":"OTHER","name":"cytology
+        specimen collection procedure"},{"type":"OTHER","name":"physiologic testing"},{"type":"PROCEDURE","name":"annual
+        screening"},{"type":"PROCEDURE","name":"study of high risk factors"}]}},"derivedSection":{"conditionBrowseModule":{"meshes":[{"id":"D008175","term":"Lung
+        Neoplasms"},{"id":"D002289","term":"Carcinoma, Non-Small-Cell Lung"},{"id":"D055752","term":"Small
+        Cell Lung Carcinoma"}],"ancestors":[{"id":"D012142","term":"Respiratory Tract
+        Neoplasms"},{"id":"D013899","term":"Thoracic Neoplasms"},{"id":"D009371","term":"Neoplasms
+        by Site"},{"id":"D009369","term":"Neoplasms"},{"id":"D008171","term":"Lung
+        Diseases"},{"id":"D012140","term":"Respiratory Tract Diseases"},{"id":"D002283","term":"Carcinoma,
+        Bronchogenic"},{"id":"D001984","term":"Bronchial Neoplasms"}]}},"hasResults":false}
+
+        ],"nextPageToken":"ZVNj7o2Elu8o3lpyXdC5577umpOQJJxobfCp"}'
+    headers:
+      alt-svc:
+      - clear
+      content-length:
+      - '10314'
+      content-type:
+      - application/json
+      date:
+      - Tue, 10 Nov 2026 15:26:43 GMT
+      etag:
+      - '"0/0.34.1/mwair4aw-gzip"'
+      server:
+      - istio-envoy
+      set-cookie:
+      - ncbi_sid=5812B42BB3B592A0_0FDASID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-envoy-upstream-service-time:
+      - '15'
+      x-frame-options:
+      - SAMEORIGIN
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?format=json&limit=5&molecule_synonyms__molecule_synonym__iexact=Natural+Killer+Cell+Therapy&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms
+  response:
+    body:
+      string: '{"molecules": [], "page_meta": {"limit": 5, "next": null, "offset":
+        0, "previous": null, "total_count": 0}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '107'
+      content-type:
+      - application/json
+      date:
+      - Tue, 10 Nov 2026 15:26:45 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'False'
+      x-chembl-retrieval-time:
+      - '0.11585593223571777'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?format=json&limit=5&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms&pref_name__iexact=Natural+Killer+Cell+Therapy
+  response:
+    body:
+      string: '{"molecules": [], "page_meta": {"limit": 5, "next": null, "offset":
+        0, "previous": null, "total_count": 0}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '107'
+      content-type:
+      - application/json
+      date:
+      - Tue, 10 Nov 2026 15:26:46 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'False'
+      x-chembl-retrieval-time:
+      - '0.7535510063171387'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: name=Natural+Killer+Cell+Therapy
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '32'
+      content-type:
+      - application/x-www-form-urlencoded
+      host:
+      - pubchem.ncbi.nlm.nih.gov
+    method: POST
+    uri: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/synonyms/JSON
+  response:
+    body:
+      string: "{\n  \"Fault\": {\n    \"Code\": \"PUGREST.NotFound\",\n    \"Message\":
+        \"No CID found\",\n    \"Details\": [\n      \"No CID found that matches the
+        given name\"\n    ]\n  }\n}\n"
+    headers:
+      access-control-allow-origin:
+      - '*'
+      alt-svc:
+      - clear
+      cache-control:
+      - private
+      content-length:
+      - '156'
+      content-security-policy:
+      - upgrade-insecure-requests
+      content-type:
+      - application/json
+      date:
+      - Tue, 10 Nov 2026 15:26:48 GMT
+      expires:
+      - Tue, 10 Nov 2026 16:26:48 GMT
+      ncbi-phid:
+      - 95B7C114AF337B810000000000000001.m_1
+      ncbi-sid:
+      - 95B7C114AF337B81_0000SID
+      referrer-policy:
+      - origin-when-cross-origin
+      server:
+      - Apache
+      set-cookie:
+      - ncbi_sid=95B7C114AF337B81_0000SID; domain=.nih.gov; path=/; expires=Wed, 10
+        Nov 2027 15:26:48 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      via:
+      - 1.1 google
+      x-throttling-control:
+      - 'Request Count status: Green (0%), Request Time status: Green (0%), Service
+        status: Yellow (70%)'
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: PUGREST.NotFound
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.ebi.ac.uk
+    method: GET
+    uri: https://www.ebi.ac.uk/chembl/api/data/molecule.json?format=json&limit=5&molecule_synonyms__molecule_synonym__iexact=vorinostat&only=molecule_chembl_id%2Cpref_name%2Cmax_phase%2Cmolecule_type%2Cmolecule_hierarchy%2Cmolecule_synonyms
+  response:
+    body:
+      string: '{"molecules": [{"max_phase": "4.0", "molecule_chembl_id": "CHEMBL98",
+        "molecule_hierarchy": {"active_chembl_id": "CHEMBL98", "molecule_chembl_id":
+        "CHEMBL98", "parent_chembl_id": "CHEMBL98"}, "molecule_synonyms": [{"molecule_synonym":
+        "MK-0683", "syn_type": "RESEARCH_CODE", "synonyms": "MK-0683"}, {"molecule_synonym":
+        "MK0683", "syn_type": "RESEARCH_CODE", "synonyms": "MK0683"}, {"molecule_synonym":
+        "NSC-701852", "syn_type": "RESEARCH_CODE", "synonyms": "NSC-701852"}, {"molecule_synonym":
+        "NSC-748799", "syn_type": "RESEARCH_CODE", "synonyms": "NSC-748799"}, {"molecule_synonym":
+        "NSC-759852", "syn_type": "RESEARCH_CODE", "synonyms": "NSC-759852"}, {"molecule_synonym":
+        "Suberoylanilide hydroxamic acid", "syn_type": "OTHER", "synonyms": "SUBEROYLANILIDE
+        HYDROXAMIC ACID"}, {"molecule_synonym": "Vorinostat", "syn_type": "ATC", "synonyms":
+        "VORINOSTAT"}, {"molecule_synonym": "Vorinostat", "syn_type": "FDA", "synonyms":
+        "VORINOSTAT"}, {"molecule_synonym": "Vorinostat", "syn_type": "INN", "synonyms":
+        "VORINOSTAT"}, {"molecule_synonym": "Vorinostat", "syn_type": "JAN", "synonyms":
+        "VORINOSTAT"}, {"molecule_synonym": "Vorinostat", "syn_type": "MERCK_INDEX",
+        "synonyms": "VORINOSTAT"}, {"molecule_synonym": "Vorinostat", "syn_type":
+        "OTHER", "synonyms": "VORINOSTAT"}, {"molecule_synonym": "Vorinostat", "syn_type":
+        "USAN", "synonyms": "VORINOSTAT"}, {"molecule_synonym": "Zolinza", "syn_type":
+        "TRADE_NAME", "synonyms": "ZOLINZA"}], "molecule_type": "Small molecule",
+        "pref_name": "VORINOSTAT"}], "page_meta": {"limit": 5, "next": null, "offset":
+        0, "previous": null, "total_count": 1}}'
+    headers:
+      cache-control:
+      - max-age=30000000, s-maxage=30000000
+      connection:
+      - Keep-Alive
+      content-disposition:
+      - inline
+      content-length:
+      - '1594'
+      content-type:
+      - application/json
+      date:
+      - Tue, 10 Nov 2026 15:26:53 GMT
+      server:
+      - gunicorn/20.0.4
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      vary:
+      - Accept, Origin
+      x-chembl-in-cache:
+      - 'True'
+      x-chembl-retrieval-time:
+      - '0.0182187557220459'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/drugsfda.json?limit=100&search=openfda.generic_name%3A%22vorinostat%22&skip=0
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-11-09\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 100,\n      \"total\": 1\n    }\n  },\n  \"results\":
+        [\n    {\n      \"submissions\": [\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"8\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20151217\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"6610\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/021991Orig1s008ltr.pdf\",\n
+        \             \"date\": \"20151222\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"6\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20130424\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\"\n        },\n        {\n          \"submission_type\": \"SUPPL\",\n
+        \         \"submission_number\": \"4\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20090923\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"EFFICACY\",\n          \"submission_class_code_description\":
+        \"Efficacy\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"28994\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/021991s004ltr.pdf\",\n
+        \             \"date\": \"20091110\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"38013\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021991s004lbl.pdf\",\n
+        \             \"date\": \"20091001\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"2\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20111114\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"38012\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2011/021991s002lbl.pdf\",\n
+        \             \"date\": \"20111115\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"28993\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/021991s002ltr.pdf\",\n
+        \             \"date\": \"20111117\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"9\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20181211\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"submission_property_type\": [\n            {\n
+        \             \"code\": \"Orphan\"\n            }\n          ],\n          \"application_docs\":
+        [\n            {\n              \"id\": \"56711\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021991s009lbl.pdf\",\n
+        \             \"date\": \"20181212\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"56842\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/021991Orig1s009ltr.pdf\",\n
+        \             \"date\": \"20181220\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"7\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20151007\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"MANUF (CMC)\",\n          \"submission_class_code_description\":
+        \"Manufacturing (CMC)\"\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"5\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20110610\",\n          \"review_priority\":
+        \"UNKNOWN\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"6609\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/019558s053plus15othersltr.pdf\",\n
+        \             \"date\": \"20110617\",\n              \"type\": \"Letter\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"SUPPL\",\n          \"submission_number\": \"1\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20080722\",\n          \"review_priority\":
+        \"STANDARD\",\n          \"submission_class_code\": \"LABELING\",\n          \"submission_class_code_description\":
+        \"Labeling\",\n          \"application_docs\": [\n            {\n              \"id\":
+        \"6608\",\n              \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2008/021991s001ltr.pdf\",\n
+        \             \"date\": \"20080724\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"16704\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2008/021991s001lbl.pdf\",\n
+        \             \"date\": \"20080723\",\n              \"type\": \"Label\"\n
+        \           }\n          ]\n        },\n        {\n          \"submission_type\":
+        \"ORIG\",\n          \"submission_number\": \"1\",\n          \"submission_status\":
+        \"AP\",\n          \"submission_status_date\": \"20061006\",\n          \"review_priority\":
+        \"PRIORITY\",\n          \"submission_class_code\": \"TYPE 1\",\n          \"submission_class_code_description\":
+        \"Type 1 - New Molecular Entity\",\n          \"submission_property_type\":
+        [\n            {\n              \"code\": \"Orphan\"\n            }\n          ],\n
+        \         \"application_docs\": [\n            {\n              \"id\": \"6607\",\n
+        \             \"url\": \"http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/021991s000ltr.pdf\",\n
+        \             \"date\": \"20061013\",\n              \"type\": \"Letter\"\n
+        \           },\n            {\n              \"id\": \"16703\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/021991lbl.pdf\",\n
+        \             \"date\": \"20061011\",\n              \"type\": \"Label\"\n
+        \           },\n            {\n              \"id\": \"21897\",\n              \"url\":
+        \"http://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021991s000_ZolinzaTOC.html\",\n
+        \             \"date\": \"20061120\",\n              \"type\": \"Review\"\n
+        \           }\n          ]\n        }\n      ],\n      \"application_number\":
+        \"NDA021991\",\n      \"sponsor_name\": \"MSD SUB MERCK\",\n      \"openfda\":
+        {\n        \"application_number\": [\n          \"NDA021991\"\n        ],\n
+        \       \"brand_name\": [\n          \"ZOLINZA\"\n        ],\n        \"generic_name\":
+        [\n          \"VORINOSTAT\"\n        ],\n        \"manufacturer_name\": [\n
+        \         \"Merck Sharp & Dohme LLC\"\n        ],\n        \"product_ndc\":
+        [\n          \"0006-0568\"\n        ],\n        \"product_type\": [\n          \"HUMAN
+        PRESCRIPTION DRUG\"\n        ],\n        \"route\": [\n          \"ORAL\"\n
+        \       ],\n        \"substance_name\": [\n          \"VORINOSTAT\"\n        ],\n
+        \       \"rxcui\": [\n          \"668579\",\n          \"668606\"\n        ],\n
+        \       \"spl_id\": [\n          \"27d99e44-bbc6-445d-b08b-e32fd8702dc3\"\n
+        \       ],\n        \"spl_set_id\": [\n          \"cd86ee78-2781-468b-930c-3c4677bcc092\"\n
+        \       ],\n        \"package_ndc\": [\n          \"0006-0568-40\"\n        ],\n
+        \       \"nui\": [\n          \"N0000175588\",\n          \"N0000175071\"\n
+        \       ],\n        \"pharm_class_epc\": [\n          \"Histone Deacetylase
+        Inhibitor [EPC]\"\n        ],\n        \"pharm_class_moa\": [\n          \"Histone
+        Deacetylase Inhibitors [MoA]\"\n        ],\n        \"unii\": [\n          \"58IFB293JI\"\n
+        \       ]\n      },\n      \"products\": [\n        {\n          \"product_number\":
+        \"001\",\n          \"reference_drug\": \"Yes\",\n          \"brand_name\":
+        \"ZOLINZA\",\n          \"active_ingredients\": [\n            {\n              \"name\":
+        \"VORINOSTAT\",\n              \"strength\": \"100MG\"\n            }\n          ],\n
+        \         \"reference_standard\": \"Yes\",\n          \"dosage_form\": \"CAPSULE\",\n
+        \         \"route\": \"ORAL\",\n          \"marketing_status\": \"Prescription\"\n
+        \       }\n      ]\n    }\n  ]\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '8648'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:26:54 GMT
+      etag:
+      - W/"21c8-867Gor6abN0dgS1nNL4/XKk1FFk"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo8rvtkpnt6e4jf030
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 829e391c-62db-46d5-5ac9-2f6f6b731b70
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/label.json?limit=0&search=openfda.generic_name%3A%22vorinostat%22
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-11-09\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 0,\n      \"total\": 1\n    }\n  },\n  \"results\": []\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '523'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:26:54 GMT
+      etag:
+      - W/"20b-6bx4zuluujfhb/n0K2fkfV1VpnU"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo8s2esftmuu447oo0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 11c1c49b-922b-470b-6a16-4a2617fdaf86
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/label.json?limit=0&search=openfda.generic_name%3A%22vorinostat%22+AND+_exists_%3Aboxed_warning
+  response:
+    body:
+      string: "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"No
+        matches found!\"\n  }\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '80'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:26:55 GMT
+      etag:
+      - W/"50-Gov3eVBQAYPDbwMSq8YtHKLjrHw"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo8s53tocj6ov2ifd0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 97d7db4c-b439-49a3-6f81-17aba84b70d5
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: Not Found
+version: 1

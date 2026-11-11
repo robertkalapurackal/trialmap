@@ -1,0 +1,257 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/drugsfda.json?limit=100&search=openfda.generic_name%3A%22triapine%22&skip=0
+  response:
+    body:
+      string: "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"No
+        matches found!\"\n  }\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '80'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:56 GMT
+      etag:
+      - W/"50-Gov3eVBQAYPDbwMSq8YtHKLjrHw"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo71urt741rnbdjug0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 330d1225-0fb1-4d0b-7c0f-61d576ec62fb
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/label.json?limit=0&search=openfda.generic_name%3A%22triapine%22
+  response:
+    body:
+      string: "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"No
+        matches found!\"\n  }\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '80'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:57 GMT
+      etag:
+      - W/"50-Gov3eVBQAYPDbwMSq8YtHKLjrHw"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo7217t0fhrt9195q0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 097e1ceb-a49c-4375-5d6d-2a78e7d2e269
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - eutils.ncbi.nlm.nih.gov
+    method: GET
+    uri: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmax=0&retmode=json&sort=pub_date&term=%22triapine%22%5Btiab%5D&tool=trialmap
+  response:
+    body:
+      string: '{"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"161","retmax":"0","retstart":"0","idlist":[],"translationset":[],"querytranslation":"\"triapine\"[Title/Abstract]"}}
+
+        '
+    headers:
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - X-RateLimit-Limit,X-RateLimit-Remaining
+      alt-svc:
+      - clear
+      cache-control:
+      - private
+      content-length:
+      - '188'
+      content-security-policy:
+      - upgrade-insecure-requests
+      content-type:
+      - application/json; charset=UTF-8
+      date:
+      - Tue, 10 Nov 2026 15:22:56 GMT
+      ncbi-phid:
+      - 1D3264F6FC44E5A500003BE81EC8611A.1.1.m_1
+      ncbi-sid:
+      - 86C259AC974AC0F2_89DCSID
+      referrer-policy:
+      - origin-when-cross-origin
+      server:
+      - Finatra
+      set-cookie:
+      - ncbi_sid=86C259AC974AC0F2_89DCSID; domain=.nih.gov; path=/; expires=Wed, 10
+        Nov 2027 15:22:57 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      via:
+      - 1.1 google
+      x-ratelimit-limit:
+      - '3'
+      x-ratelimit-remaining:
+      - '2'
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - eutils.ncbi.nlm.nih.gov
+    method: GET
+    uri: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmax=5&retmode=json&sort=pub_date&term=%22triapine%22%5Btiab%5D+AND+%28%22observational+study%22%5Bpt%5D+OR+%22real-world%22%5Btiab%5D+OR+%22real+world%22%5Btiab%5D+OR+registry%5Btiab%5D+OR+%22retrospective+cohort%22%5Btiab%5D+OR+%22claims+data%22%5Btiab%5D+OR+%22electronic+health+records%22%5Btiab%5D%29&tool=trialmap
+  response:
+    body:
+      string: '{"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"0","retmax":"0","retstart":"0","idlist":[],"translationset":[],"querytranslation":"\"triapine\"[Title/Abstract]
+        AND (\"observational study\"[Publication Type] OR \"real-world\"[Title/Abstract]
+        OR \"real-world\"[Title/Abstract] OR \"registry\"[Title/Abstract] OR \"retrospective
+        cohort\"[Title/Abstract] OR \"claims data\"[Title/Abstract] OR \"electronic
+        health records\"[Title/Abstract])","warninglist":{"phrasesignored":[],"quotedphrasesnotfound":[],"outputmessages":["No
+        items found."]}}}
+
+        '
+    headers:
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - X-RateLimit-Limit,X-RateLimit-Remaining
+      alt-svc:
+      - clear
+      cache-control:
+      - private
+      content-length:
+      - '562'
+      content-security-policy:
+      - upgrade-insecure-requests
+      content-type:
+      - application/json; charset=UTF-8
+      date:
+      - Tue, 10 Nov 2026 15:22:57 GMT
+      ncbi-phid:
+      - 1D3264F6FC44E5A5000033E81F78FFD7.1.1.m_1
+      ncbi-sid:
+      - 86C259AC974AC0F2_89DCSID
+      referrer-policy:
+      - origin-when-cross-origin
+      server:
+      - Finatra
+      set-cookie:
+      - ncbi_sid=86C259AC974AC0F2_89DCSID; domain=.nih.gov; path=/; expires=Wed, 10
+        Nov 2027 15:22:58 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      via:
+      - 1.1 google
+      x-ratelimit-limit:
+      - '3'
+      x-ratelimit-remaining:
+      - '1'
+      x-ua-compatible:
+      - IE=Edge
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

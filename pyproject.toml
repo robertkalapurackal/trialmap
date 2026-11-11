@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "trialmap"
 dynamic = ["version"]
-description = "Typed ClinicalTrials.gov v2 API client, plus drug-code → asset resolution and company pipeline mapping."
+description = "Typed ClinicalTrials.gov v2 API client, plus drug-code → asset resolution, company pipeline mapping and public real-world evidence."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

@@ -7,7 +7,9 @@
 
 A typed Python client for the **ClinicalTrials.gov v2 API**. It also turns the drug codes in trial
 records (`NSC 740`, `10-1074`, `VRC-HIVMAB060-00-AB`) into **named assets** (methotrexate,
-zinlirvimab, VRC01) and groups a sponsor's trials into a **pipeline**: company → asset → trials.
+zinlirvimab, VRC01), groups a sponsor's trials into a **pipeline** (company → asset → trials),
+and adds **real-world evidence** from public sources (FDA approvals, adverse-event reports,
+observational studies, PubMed).
 
 ```console
 $ pip install trialmap              # core: httpx + platformdirs
@@ -27,6 +29,7 @@ ClinicalTrials.gov retired its classic API in 2024. Existing wrappers leave gaps
 | Encoding | search text pasted into the URL ("Texas A&M University" breaks) | parameters are URL-encoded by httpx |
 | Nested data | flattened CSV | typed models + raw JSON; DataFrames can be exploded per intervention/sponsor |
 | Drug → asset | — | ChEMBL → PubChem (+ NCI EVS, your own lists) with caching |
+| Real-world evidence | — | openFDA approvals + FAERS, observational studies, PubMed counts |
 
 ## Quick start: the API client
 
@@ -204,6 +207,66 @@ returned trial is filtered again, sponsor by sponsor:
 Only the record sections the pipeline needs are fetched (`PIPELINE_FIELDS`), which keeps pages
 small.
 
+## Real-world evidence
+
+`trialmap.rwe` adds what is known about a drug after (or outside) its trials, from free public
+sources. No account is needed.
+
+```python
+from trialmap.rwe import RweCollector, pipeline_rwe
+
+with RweCollector() as rwe:  # all four sources; 30-day on-disk cache
+    profile = rwe.collect("methotrexate")
+    profile.get("fda_approvals").metrics  # approved_us, first_approval, n_bla, boxed_warning…
+    profile.get("fda_adverse_events").items  # top reported reactions with counts
+    profile.to_row()  # one flat dict: fda_approvals_n_nda, pubmed_n_rwe, …
+
+    # every company × asset row of a pipeline, with RWE columns added
+    result = pipeline_rwe(pipeline, rwe)
+    result.to_frame()
+```
+
+| Source | `name` | Metrics |
+|---|---|---|
+| `CtgovObservationalSource` | `ctgov_observational` | observational studies, patient registries, active studies, total reported enrollment, latest start |
+| `FdaApprovalsSource` | `fda_approvals` | approved in the US, NDA / BLA / ANDA counts, first and latest original approval, marketed, labels, boxed warning |
+| `FdaAdverseEventsSource` | `fda_adverse_events` | FAERS reports, serious, deaths, top 10 reactions |
+| `PubMedSource` | `pubmed` | articles mentioning the drug, those that are observational / real-world (`RWE_FILTER`), share |
+
+**How to read the numbers:**
+- **FAERS counts reports, not patients or rates.** Widely used drugs collect more reports, and
+  a report counts for every drug the patient took, including ones that were only concomitant.
+  Treat the counts as signals to review, not risk estimates.
+- **Only marketed drugs have much real-world data.** An early-phase asset usually shows zeros,
+  which is a real answer, not an error.
+- **Matching is by name.** Use resolved asset names (INNs): FDA and PubMed don't know research
+  codes. `pipeline_rwe` skips unresolved assets for this reason (`include_unresolved=True`
+  overrides it).
+- **The data is mostly US-centric** (FDA).
+
+A source that fails (network, rate limit) is listed in `profile.errors` and retried next time,
+and the other sources still run. Optional free API keys raise the rate limits:
+`FdaApprovalsSource(api_key=...)` for [openFDA](https://open.fda.gov/apis/authentication/) and
+`PubMedSource(api_key=...)` for [NCBI](https://www.ncbi.nlm.nih.gov/books/NBK25497/).
+The CLI reads them from `OPENFDA_API_KEY` and `NCBI_API_KEY`.
+
+**Your own source** is anything with a `name` and a `fetch()` method returning an `Evidence`.
+That is how licensed data (claims, EHR, registries) can be added without being shipped here:
+
+```python
+from trialmap.rwe import Evidence, RweCollector
+
+
+class InHouseClaims:
+    name = "claims"
+
+    def fetch(self, drug: str) -> Evidence:
+        return Evidence(self.name, drug, {"n_patients": MY_DB.count_patients(drug)})
+
+
+rwe = RweCollector([InHouseClaims()])
+```
+
 ## Command line
 
 ```console
@@ -214,6 +277,8 @@ $ trialmap resolve "NSC 740" 10-1074 triapine
 NSC 740         -> methotrexate [pubchem CID126941]
 10-1074         -> zinlirvimab  [chembl CHEMBL4297679; Antibody, max phase 2]
 triapine        -> triapine     [chembl CHEMBL231616; Small molecule, max phase 3]
+$ trialmap rwe methotrexate bevacizumab --rwe-sources fda,faers
+$ trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
 $ trialmap cache info
 ```
 
@@ -221,6 +286,9 @@ $ trialmap cache info
 - `<out>_trials.csv`: one row per (trial, company, role).
 - `<out>_drugs.csv`: intervention → asset.
 - `<out>_assets.csv`: the company × asset pipeline.
+
+With `--rwe` it also writes `<out>_rwe.csv`: each resolved asset row with its real-world
+evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`).
 
 A companies file has one company per line, with aliases after `|`:
 
@@ -271,9 +339,14 @@ governed by each provider's terms:
 | [ChEMBL](https://chembl.gitbook.io/chembl-interface-documentation/about) (EMBL-EBI) | antibody/code → name | **CC BY-SA 3.0.** Attribute ChEMBL. Data derived from it that you *redistribute* must be shared under the same licence. |
 | [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/programmatic-access) (NCBI) | small-molecule/peptide synonyms | NCBI usage policy: keep to ≤ 5 requests/second (the default here). Individual depositors' records may carry their own terms. |
 | [NCI Thesaurus / EVS](https://evs.nci.nih.gov/) (NCI) | optional resolver | NCIt is published under CC BY 4.0. Attribute NCI. |
+| [openFDA](https://open.fda.gov/terms/) (U.S. FDA) | approvals, labels, FAERS adverse events | Public domain (see the [openFDA licence](https://open.fda.gov/license/)). The data is unvalidated: don't use it for medical decisions, and don't imply FDA endorsement. ≤ 240 requests/minute without a key. |
+| [PubMed / E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25497/) (NCBI) | RWE publication counts | NCBI usage policy: ≤ 3 requests/second without a key (10 with one). Only counts and PMIDs are read; article text belongs to its publishers. |
 
 **DrugBank** is not used, and must not be bundled with this package: its licence forbids
 redistribution. If you have a DrugBank licence, wrap your own copy in a custom resolver.
+
+**CMS Medicare Part D** (prescribing and spending) is public data, but data.cms.gov refuses
+automated clients, so it is not a built-in source.
 
 ## Development
 

@@ -1,0 +1,277 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/event.json?limit=0&search=patient.drug.openfda.generic_name%3A%22methotrexate%22
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-10-28\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 0,\n      \"total\": 494382\n    }\n  },\n  \"results\":
+        []\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '528'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:52 GMT
+      etag:
+      - W/"210-qijTkcivub8mMlcQRJotq/xnmHo"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo70s68gpl1dbllh50
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - f22d775a-60f9-47f6-6c53-e91fa917d789
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/event.json?limit=0&search=patient.drug.openfda.generic_name%3A%22methotrexate%22+AND+serious%3A1
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-10-28\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 0,\n      \"total\": 360195\n    }\n  },\n  \"results\":
+        []\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '528'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:52 GMT
+      etag:
+      - W/"210-RSSdJN7TAzwgt16xK25aiGqledk"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo70uskhphb1hbfpj0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - 430f5bfb-b45f-4f1e-530f-522c94ccf73d
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/event.json?limit=0&search=patient.drug.openfda.generic_name%3A%22methotrexate%22+AND+seriousnessdeath%3A1
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-10-28\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 0,\n      \"total\": 38386\n    }\n  },\n  \"results\":
+        []\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '1'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '527'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:53 GMT
+      etag:
+      - W/"20f-Q+DRkWOl6F520mvXgNKO1EhHtLE"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo711fusdefcm2mfs0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - c3082d9d-0a70-4f2d-5983-ec85ff211e2d
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.fda.gov
+    method: GET
+    uri: https://api.fda.gov/drug/event.json?count=patient.reaction.reactionmeddrapt.exact&limit=5&search=patient.drug.openfda.generic_name%3A%22methotrexate%22
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-10-28\"\n  },\n  \"results\": [\n    {\n      \"term\":
+        \"DRUG INEFFECTIVE\",\n      \"count\": 93628\n    },\n    {\n      \"term\":
+        \"RHEUMATOID ARTHRITIS\",\n      \"count\": 43139\n    },\n    {\n      \"term\":
+        \"ARTHRALGIA\",\n      \"count\": 41149\n    },\n    {\n      \"term\": \"OFF
+        LABEL USE\",\n      \"count\": 40789\n    },\n    {\n      \"term\": \"PAIN\",\n
+        \     \"count\": 40057\n    }\n  ]\n}"
+    headers:
+      access-control-allow-credentials:
+      - 'true'
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '0'
+      cache-control:
+      - no-cache, no-store, must-revalidate
+      connection:
+      - keep-alive
+      content-length:
+      - '772'
+      content-security-policy:
+      - default-src 'none'
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Tue, 10 Nov 2026 15:22:53 GMT
+      etag:
+      - W/"304-A/zCoyBj52rzCObbi21TgxQ0rL4"
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      x-api-umbrella-request-id:
+      - d1oo7147ua4bp6ltv4q0
+      x-cache:
+      - MISS
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - deny
+      x-vcap-request-id:
+      - be1f4a3f-85f1-4bd3-5717-9f1bcef6045d
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -10,6 +10,7 @@ import pytest
 
 from trialmap import CTGovClient
 from trialmap.assets import AssetResolver
+from trialmap.rwe import RweCollector
 
 pytestmark = [pytest.mark.live, pytest.mark.block_network(allowed_hosts=[".*"])]
 
@@ -28,3 +29,12 @@ def test_known_codes_resolve() -> None:
 def test_spons_query_with_ampersand() -> None:
     with CTGovClient() as ct:
         assert ct.count_studies(query_spons='"Texas A&M University"') > 100
+
+
+def test_rwe_sources_answer() -> None:
+    with RweCollector(cache=False) as rwe:
+        profile = rwe.collect("methotrexate")
+    assert profile.errors == ()
+    approvals = profile.get("fda_approvals")
+    assert approvals is not None
+    assert approvals.metrics["approved_us"] is True
