@@ -77,7 +77,7 @@ jobs:
           uv pip install --python /tmp/wheeltest dist/*.whl
           /tmp/wheeltest/bin/python -c "import trialmap, trialmap.assets; print(trialmap.__version__)"
           /tmp/wheeltest/bin/trialmap --help > /dev/null
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
