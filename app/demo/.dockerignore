@@ -1,0 +1,15 @@
+# NOTE: This file is NOT read by Docker/Podman for this build — the .dockerignore
+# that actually applies is at the repo root (build context is set to "..").
+# This file is kept as a local reference only.
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+.env
+.env.*
+*.key
+*.p12
+# corp-ca.pem is intentionally NOT excluded: it must be copied into the image.

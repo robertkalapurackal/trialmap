@@ -1,0 +1,30 @@
+# Keep the Docker build context lean.
+# This file must live at the repo root because the build context is the repo root.
+
+.git/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+
+# Secrets — never send private keys into the build context
+*.key
+*.p12
+# corp-ca.pem is intentionally NOT excluded — it must be copied into the image.
+# Keep no private keys in that file; it should contain only public CA certs.
+
+# IDE
+.idea/
+.vscode/
+
+# Node (if any tooling is added later)
+node_modules/

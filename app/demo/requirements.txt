@@ -1,0 +1,7 @@
+# Demo app dependencies — trialmap itself is installed separately (see Dockerfile).
+# For local dev outside Docker:
+#   pip install -e ../../.[pandas]
+#   pip install -r requirements.txt
+#   streamlit run app.py
+streamlit>=1.40.0
+plotly>=5.24.0
