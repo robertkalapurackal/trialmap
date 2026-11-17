@@ -1,0 +1,40 @@
+# Run the trialmap demo app locally.
+#
+# STANDARD NETWORK:
+#   podman compose -f app/docker-compose.yml up --build
+#
+# CORPORATE NETWORK (Netskope, Zscaler, etc. SSL inspection):
+#   # One-time cert setup:
+#   security find-certificate -a -p /Library/Keychains/System.keychain \
+#     > app/demo/corp-ca.pem
+#   # Then every time:
+#   podman compose -f app/docker-compose.yml up --build
+#
+# Then open http://localhost:8501
+
+services:
+  demo:
+    build:
+      context: ..
+      dockerfile: app/demo/Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persist the drug-resolution SQLite cache between restarts.
+      # Mounted into the non-root user's home so the container can write it.
+      - trialmap-cache:/home/trialmap/.cache/trialmap
+      # Persist the demo's own history database.
+      - demo-db:/data
+    environment:
+      - DEMO_DB_PATH=/data/demo.db
+      # Point Python's ssl module and httpx to the system CA bundle
+      # so runtime API calls honour the same CA cert injected at build time.
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+      - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      # Uncomment to raise API rate limits (free keys):
+      # - OPENFDA_API_KEY=your_key_here   # https://open.fda.gov/apis/authentication/
+      # - NCBI_API_KEY=your_key_here      # https://www.ncbi.nlm.nih.gov/account/
+
+volumes:
+  trialmap-cache:
+  demo-db:

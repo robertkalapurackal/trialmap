@@ -20,6 +20,16 @@ keywords = [
     "chembl",
     "pubchem",
     "pharma",
+    "real-world-evidence",
+    "rwe",
+    "drug-discovery",
+    "bioinformatics",
+    "fda",
+    "openfda",
+    "pharmacovigilance",
+    "pipeline-mapping",
+    "clinical-research",
+    "drug-development",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -51,8 +61,10 @@ trialmap = "trialmap.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/robertkalapurackal/trialmap"
+Documentation = "https://github.com/robertkalapurackal/trialmap#readme"
 Issues = "https://github.com/robertkalapurackal/trialmap/issues"
 Changelog = "https://github.com/robertkalapurackal/trialmap/blob/main/CHANGELOG.md"
+"Source Code" = "https://github.com/robertkalapurackal/trialmap"
 
 [dependency-groups]
 dev = [

@@ -4,6 +4,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/trialmap)](https://pypi.org/project/trialmap/)
 [![Python ≥ 3.10](https://img.shields.io/pypi/pyversions/trialmap)](https://pypi.org/project/trialmap/)
 [![License: Apache-2.0](https://img.shields.io/pypi/l/trialmap)](LICENSE)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/robertkalapurackal/trialmap/badge)](https://securityscorecards.dev/viewer/?uri=github.com/robertkalapurackal/trialmap)
 
 A typed Python client for the **ClinicalTrials.gov v2 API**. It also turns the drug codes in trial
 records (`NSC 740`, `10-1074`, `VRC-HIVMAB060-00-AB`) into **named assets** (methotrexate,
@@ -17,6 +18,14 @@ $ pip install "trialmap[pandas]"    # + DataFrame output
 ```
 
 Requires Python ≥ 3.10.
+
+## Use cases
+
+- **Competitive intelligence** — Pull Phase 2/3 trials for a set of sponsors, resolve every drug code to a canonical INN, and produce a company × asset pipeline table. Runs in minutes against the live ClinicalTrials.gov API; no scraping, no manual pagination.
+- **Systematic review** — Iterate over every recruiting trial for a condition with a single `iter_studies()` call. Add FDA approval status, FAERS adverse-event signal counts and PubMed publication totals for each drug in the same script.
+- **Pharmacovigilance screening** — Pull FAERS report counts, FDA approval dates and observational study counts for a drug list in one call per drug, with results cached on disk between runs.
+- **Internal pipeline enrichment** — Register proprietary compound codes via `MappingResolver`; trialmap resolves those first, then falls through to ChEMBL/PubChem for everything else. Plug in claims, EHR or registry data via a custom `RweSource`.
+- **No-code researcher interface** — The bundled [Streamlit demo app](app/demo/) lets non-programmers search trials, resolve drugs, build pipelines and pull real-world evidence from a browser. Run it locally with one Docker command.
 
 ## Why
 
@@ -347,6 +356,18 @@ redistribution. If you have a DrugBank licence, wrap your own copy in a custom r
 
 **CMS Medicare Part D** (prescribing and spending) is public data, but data.cms.gov refuses
 automated clients, so it is not a built-in source.
+
+## Demo app
+
+A four-page Streamlit app ships in [`app/demo/`](app/demo/). It runs the SDK live against the public APIs — no installation, no Python required from the researcher's side.
+
+```bash
+# Standard network:
+docker compose -f app/docker-compose.yml up --build
+# Then open http://localhost:8501
+```
+
+Pages: **Search Trials** · **Resolve Drugs** · **Company Pipeline** · **Real-World Evidence**
 
 ## Development
 
