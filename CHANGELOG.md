@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-17
+
 ### Added
 - **ClinicalTrials.gov v2 client (`CTGovClient`)** for all 9 endpoints in API spec 2.0.5:
   - studies search, single study, metadata, search areas, enums, the three stats endpoints,
@@ -36,3 +38,6 @@ All notable changes to this project are documented here. The format follows
   - pluggable: any object with `name` and `fetch()` is a source (e.g. licensed in-house data).
 - **CLI:** `trialmap trials | resolve | rwe | cache`, writing CSV or JSON; `trials --rwe` adds
   an `<out>_rwe` file.
+
+[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/robertkalapurackal/trialmap/releases/tag/v0.1.0
