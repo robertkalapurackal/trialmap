@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """trialmap demo — landing page and navigation hub."""
+
 from __future__ import annotations
 
 import streamlit as st
@@ -95,7 +96,10 @@ def home() -> None:
 
     # ── quick start ───────────────────────────────────────────────────────────
     st.markdown("### Get started")
-    st.info("Pick a page from the **sidebar** to run a live query against the public ClinicalTrials.gov API.")
+    st.info(
+        "Pick a page from the **sidebar** to run a live query against the public "
+        "ClinicalTrials.gov API."
+    )
 
     col_l, col_r = st.columns(2)
     with col_l:
@@ -137,11 +141,13 @@ with CTGovClient() as ct:
     )
 
 
-pg = st.navigation([
-    st.Page(home, title="Home", icon="🗺️"),
-    st.Page("pages/1_Search_Trials.py", title="Search Trials", icon="🔍"),
-    st.Page("pages/2_Resolve_Drugs.py", title="Resolve Drugs", icon="💊"),
-    st.Page("pages/3_Company_Pipeline.py", title="Company Pipeline", icon="🏭"),
-    st.Page("pages/4_Real_World_Evidence.py", title="Real-World Evidence", icon="📊"),
-])
+pg = st.navigation(
+    [
+        st.Page(home, title="Home", icon="🗺️"),
+        st.Page("pages/1_Search_Trials.py", title="Search Trials", icon="🔍"),
+        st.Page("pages/2_Resolve_Drugs.py", title="Resolve Drugs", icon="💊"),
+        st.Page("pages/3_Company_Pipeline.py", title="Company Pipeline", icon="🏭"),
+        st.Page("pages/4_Real_World_Evidence.py", title="Real-World Evidence", icon="📊"),
+    ]
+)
 pg.run()

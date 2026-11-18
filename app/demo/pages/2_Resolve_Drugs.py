@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Resolve drug names and codes to canonical INNs."""
+
 from __future__ import annotations
 
 import sys
@@ -11,18 +12,15 @@ import io
 import time
 
 import streamlit as st
+from utils.db import connect, record
 
 from trialmap.assets import AssetResolver, ChemblResolver, NciEvsResolver, PubChemResolver
 from trialmap.exceptions import TrialmapError
 
-from utils.db import connect, record
-
 st.set_page_config(page_title="Resolve Drugs · trialmap", page_icon="💊", layout="wide")
 
 st.title("💊 Resolve Drugs")
-st.caption(
-    "Map drug codes and study arm names to canonical INNs via ChEMBL → PubChem → NCI EVS."
-)
+st.caption("Map drug codes and study arm names to canonical INNs via ChEMBL → PubChem → NCI EVS.")
 
 # ── inputs ────────────────────────────────────────────────────────────────────
 with st.sidebar:

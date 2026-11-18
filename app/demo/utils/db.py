@@ -4,6 +4,7 @@
 Records every search so researchers can review what they looked up.
 Path is controlled by the DEMO_DB_PATH env var (default: ~/.local/share/trialmap/demo.db).
 """
+
 from __future__ import annotations
 
 import json

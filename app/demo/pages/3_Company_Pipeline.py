@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Build a company × asset pipeline from ClinicalTrials.gov trial data."""
+
 from __future__ import annotations
 
 import sys
@@ -11,6 +12,7 @@ import io
 import time
 
 import streamlit as st
+from utils.db import connect, record
 
 from trialmap import CTGovClient
 from trialmap.assets import AssetResolver, ChemblResolver, PubChemResolver
@@ -18,13 +20,12 @@ from trialmap.companies import Company, trials_for_companies
 from trialmap.exceptions import TrialmapError
 from trialmap.pipeline import build_pipeline
 
-from utils.db import connect, record
-
 st.set_page_config(page_title="Company Pipeline · trialmap", page_icon="🏭", layout="wide")
 
 st.title("🏭 Company Pipeline")
 st.caption(
-    "Enter sponsor names to build a company × drug asset pipeline from live ClinicalTrials.gov data."
+    "Enter sponsor names to build a company × drug asset pipeline from live "
+    "ClinicalTrials.gov data."
 )
 
 # ── inputs ────────────────────────────────────────────────────────────────────
@@ -33,8 +34,7 @@ with st.sidebar:
     resolve_drugs = st.checkbox("Resolve drug names (ChEMBL → PubChem)", value=True)
     max_studies = st.slider("Max studies per company", 10, 500, 200, 10)
     st.caption(
-        "One company per line. Add aliases after `|`, e.g.\n"
-        "`NIAID | National Institute of Allergy`"
+        "One company per line. Add aliases after `|`, e.g.\n`NIAID | National Institute of Allergy`"
     )
 
 companies_input = st.text_area(
@@ -51,7 +51,9 @@ run_btn = st.button("Build Pipeline", type="primary")
 if run_btn:
     lines: list[str] = []
     if companies_input.strip():
-        lines += [ln for ln in companies_input.splitlines() if ln.strip() and not ln.startswith("#")]
+        lines += [
+            ln for ln in companies_input.splitlines() if ln.strip() and not ln.startswith("#")
+        ]
     if uploaded is not None:
         lines += [
             ln
@@ -90,7 +92,10 @@ if run_btn:
 
             elapsed = int((time.monotonic() - t0) * 1000)
             _status.update(
-                label=f"Pipeline ready — {len(pipeline.assets)} assets, {len(rows)} trials ({elapsed / 1000:.0f} s)",
+                label=(
+                    f"Pipeline ready — {len(pipeline.assets)} assets, {len(rows)} trials "
+                    f"({elapsed / 1000:.0f} s)"
+                ),
                 state="complete",
                 expanded=False,
             )
@@ -191,5 +196,7 @@ if "pipeline" in st.session_state:
             labels={"assets": "Drug assets", "company": ""},
             color_discrete_sequence=["#1A6FA8"],
         )
-        fig.update_layout(margin=dict(l=0, r=0, t=20, b=0), height=max(250, len(company_counts) * 32))
+        fig.update_layout(
+            margin={"l": 0, "r": 0, "t": 20, "b": 0}, height=max(250, len(company_counts) * 32)
+        )
         st.plotly_chart(fig, width="stretch")
