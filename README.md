@@ -3,7 +3,7 @@
 [![CI](https://github.com/robertkalapurackal/trialmap/actions/workflows/ci.yml/badge.svg)](https://github.com/robertkalapurackal/trialmap/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/trialmap)](https://pypi.org/project/trialmap/)
 [![Python ≥ 3.10](https://img.shields.io/pypi/pyversions/trialmap)](https://pypi.org/project/trialmap/)
-[![License: Apache-2.0](https://img.shields.io/pypi/l/trialmap)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/pypi/l/trialmap)](https://github.com/robertkalapurackal/trialmap/blob/main/LICENSE)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/robertkalapurackal/trialmap/badge)](https://securityscorecards.dev/viewer/?uri=github.com/robertkalapurackal/trialmap)
 
 A typed Python client for the **ClinicalTrials.gov v2 API**. It also turns the drug codes in trial
@@ -25,7 +25,7 @@ Requires Python ≥ 3.10.
 - **Systematic review** — Iterate over every recruiting trial for a condition with a single `iter_studies()` call. Add FDA approval status, FAERS adverse-event signal counts and PubMed publication totals for each drug in the same script.
 - **Pharmacovigilance screening** — Pull FAERS report counts, FDA approval dates and observational study counts for a drug list in one call per drug, with results cached on disk between runs.
 - **Internal pipeline enrichment** — Register proprietary compound codes via `MappingResolver`; trialmap resolves those first, then falls through to ChEMBL/PubChem for everything else. Plug in claims, EHR or registry data via a custom `RweSource`.
-- **No-code researcher interface** — The bundled [Streamlit demo app](app/demo/) lets non-programmers search trials, resolve drugs, build pipelines and pull real-world evidence from a browser. Run it locally with one Docker command.
+- **No-code researcher interface** — The bundled [Streamlit demo app](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo) lets non-programmers search trials, resolve drugs, build pipelines and pull real-world evidence from a browser. Run it locally with one Docker command.
 
 ## Why
 
@@ -359,7 +359,7 @@ automated clients, so it is not a built-in source.
 
 ## Demo app
 
-A four-page Streamlit app ships in [`app/demo/`](app/demo/). It runs the SDK live against the public APIs — no installation, no Python required from the researcher's side.
+A four-page Streamlit app ships in [`app/demo/`](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo). It runs the SDK live against the public APIs — no installation, no Python required from the researcher's side.
 
 ```bash
 # Standard network:
@@ -371,7 +371,7 @@ Pages: **Search Trials** · **Resolve Drugs** · **Company Pipeline** · **Real-
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
+See [CONTRIBUTING.md](https://github.com/robertkalapurackal/trialmap/blob/main/CONTRIBUTING.md). In short:
 
 ```console
 $ uv sync
@@ -382,4 +382,4 @@ $ uv run ruff check . && uv run mypy
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache-2.0. See [LICENSE](https://github.com/robertkalapurackal/trialmap/blob/main/LICENSE) and [NOTICE](https://github.com/robertkalapurackal/trialmap/blob/main/NOTICE).
