@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Search ClinicalTrials.gov by condition, sponsor or keyword."""
+
 from __future__ import annotations
 
 import sys
@@ -11,12 +12,11 @@ import io
 import time
 
 import streamlit as st
+from utils.db import connect, record
 
 from trialmap import CTGovClient, Status, to_frame
 from trialmap.enums import Phase
 from trialmap.exceptions import TrialmapError
-
-from utils.db import connect, record
 
 st.set_page_config(page_title="Search Trials · trialmap", page_icon="🔍", layout="wide")
 
@@ -132,8 +132,15 @@ if "trials_df" in st.session_state:
 
     # Key columns to show first
     priority = [
-        "nct_id", "overall_status", "phases", "brief_title",
-        "conditions", "interventions", "sponsor", "start_date", "primary_completion_date",
+        "nct_id",
+        "overall_status",
+        "phases",
+        "brief_title",
+        "conditions",
+        "interventions",
+        "sponsor",
+        "start_date",
+        "primary_completion_date",
     ]
     cols = [c for c in priority if c in df.columns] + [
         c for c in df.columns if c not in priority and c != "nct_link"
@@ -176,7 +183,11 @@ if "trials_df" in st.session_state:
             st.dataframe(status_counts.rename("count").reset_index(), hide_index=True)
 
     if "phases" in df.columns:
-        phase_counts = df["phases"].explode().value_counts() if df["phases"].apply(isinstance, args=(list,)).any() else df["phases"].value_counts()
+        phase_counts = (
+            df["phases"].explode().value_counts()
+            if df["phases"].apply(isinstance, args=(list,)).any()
+            else df["phases"].value_counts()
+        )
         with col2:
             st.markdown("**By phase**")
             st.dataframe(phase_counts.rename("count").reset_index(), hide_index=True)
@@ -184,4 +195,6 @@ if "trials_df" in st.session_state:
     if "sponsor" in df.columns:
         with col3:
             st.markdown("**Top sponsors**")
-            st.dataframe(df["sponsor"].value_counts().head(10).rename("count").reset_index(), hide_index=True)
+            st.dataframe(
+                df["sponsor"].value_counts().head(10).rename("count").reset_index(), hide_index=True
+            )

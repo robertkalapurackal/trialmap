@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Real-world evidence: FDA approvals, FAERS adverse events, PubMed counts."""
+
 from __future__ import annotations
 
 import sys
@@ -12,15 +13,12 @@ import os
 import time
 
 import streamlit as st
+from utils.db import connect, record
 
 from trialmap.exceptions import TrialmapError
 from trialmap.rwe import RweCollector
 
-from utils.db import connect, record
-
-st.set_page_config(
-    page_title="Real-World Evidence · trialmap", page_icon="📊", layout="wide"
-)
+st.set_page_config(page_title="Real-World Evidence · trialmap", page_icon="📊", layout="wide")
 
 st.title("📊 Real-World Evidence")
 st.caption(
@@ -43,10 +41,14 @@ with st.sidebar:
         default=["FDA Approvals", "FAERS Adverse Events", "PubMed", "CTGov Observational"],
     )
     use_cache = st.checkbox("Use disk cache", value=True)
-    openfda_key = st.text_input("OpenFDA API key (optional)", type="password",
-                                placeholder="Raises rate limits from 240 → 1000 req/min")
-    ncbi_key = st.text_input("NCBI API key (optional)", type="password",
-                             placeholder="Raises PubMed rate limits")
+    openfda_key = st.text_input(
+        "OpenFDA API key (optional)",
+        type="password",
+        placeholder="Raises rate limits from 240 → 1000 req/min",
+    )
+    ncbi_key = st.text_input(
+        "NCBI API key (optional)", type="password", placeholder="Raises PubMed rate limits"
+    )
 
 drug_input = st.text_area(
     "Drug names (one per line — use INN where possible)",
@@ -81,10 +83,8 @@ if fetch_btn:
         "FAERS Adverse Events": lambda: FdaAdverseEventsSource(
             api_key=openfda_key or os.environ.get("OPENFDA_API_KEY") or None
         ),
-        "PubMed": lambda: PubMedSource(
-            api_key=ncbi_key or os.environ.get("NCBI_API_KEY") or None
-        ),
-        "CTGov Observational": lambda: CtgovObservationalSource(),
+        "PubMed": lambda: PubMedSource(api_key=ncbi_key or os.environ.get("NCBI_API_KEY") or None),
+        "CTGov Observational": CtgovObservationalSource,
     }
     sources = [_src_map[s]() for s in sources_sel]
 
@@ -171,7 +171,7 @@ if "rwe_profiles" in st.session_state:
                         color_discrete_sequence=["#D9534F"],
                         labels={"count": "Reports", "reaction": ""},
                     )
-                    fig.update_layout(margin=dict(l=0, r=0, t=10, b=0), height=350)
+                    fig.update_layout(margin={"l": 0, "r": 0, "t": 10, "b": 0}, height=350)
                     st.plotly_chart(fig, width="stretch")
 
         # ── raw metrics table ─────────────────────────────────────────────────
