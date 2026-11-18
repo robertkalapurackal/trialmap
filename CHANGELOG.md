@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-18
+
+### Changed
+- Package metadata: more PyPI keywords, plus "Documentation" and "Source Code" project links.
+- README: new "Use cases" and "Demo app" sections, and an OpenSSF Scorecard badge.
+
 ## [0.1.0] - 2026-11-17
 
 ### Added
@@ -39,5 +45,6 @@ All notable changes to this project are documented here. The format follows
 - **CLI:** `trialmap trials | resolve | rwe | cache`, writing CSV or JSON; `trials --rwe` adds
   an `<out>_rwe` file.
 
-[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/robertkalapurackal/trialmap/releases/tag/v0.1.0
