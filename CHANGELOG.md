@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- README: links to the demo app, LICENSE, NOTICE and CONTRIBUTING.md now use full GitHub URLs,
+  so they work on PyPI.
+
 ## [0.1.1] - 2026-11-18
 
 ### Changed
