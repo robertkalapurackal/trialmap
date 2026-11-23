@@ -13,3 +13,5 @@ src/trialmap/_version.py
 /trialmap_*.csv
 /trialmap_*.json
 .idea/
+# Local CA cert for SSL-intercepting proxies — never commit
+app/demo/corp-ca.pem
