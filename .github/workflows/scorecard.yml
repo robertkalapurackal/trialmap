@@ -24,7 +24,9 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: true
+          # publish_results requires the repo to be public on GitHub.com.
+          # Set to true once the repo is made public.
+          publish_results: false
       - uses: actions/upload-artifact@v7
         with:
           name: sarif-results

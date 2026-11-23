@@ -1,20 +1,19 @@
 # Pin to an explicit Debian release so the base never silently changes.
 FROM python:3.12-slim-bookworm
 
-# ── Corporate SSL proxy fix ───────────────────────────────────────────────────
-# If your network uses SSL inspection (Netskope, Zscaler, etc.), populate
-# app/demo/corp-ca.pem with your corporate CA cert bundle ONCE:
+# ── SSL proxy fix (optional) ──────────────────────────────────────────────────
+# Standard networks: nothing to do, leave CA_CERT unset.
+# Networks with an SSL-intercepting proxy: export your CA bundle once and
+# set CA_CERT in your shell before running podman/docker compose:
 #
-#   macOS Keychain:
-#     security find-certificate -a -p /Library/Keychains/System.keychain \
-#       > app/demo/corp-ca.pem
+#   export CA_CERT=$(security find-certificate -a -p /Library/Keychains/System.keychain)
+#   podman compose -f app/docker-compose.yml up --build
 #
-# Leave the file empty (or don't change it) on a standard network.
-# podman compose up --build then just works every time — no extra flags.
-COPY app/demo/corp-ca.pem /tmp/corp-ca.pem
-RUN if [ -s /tmp/corp-ca.pem ]; then \
-      cat /tmp/corp-ca.pem >> /etc/ssl/certs/ca-certificates.crt; \
-    fi && rm /tmp/corp-ca.pem
+# docker-compose.yml passes CA_CERT into the build automatically (see args section).
+ARG CA_CERT=""
+RUN if [ -n "$CA_CERT" ]; then \
+      printf '%s\n' "$CA_CERT" >> /etc/ssl/certs/ca-certificates.crt; \
+    fi
 
 # ── System packages ───────────────────────────────────────────────────────────
 RUN apt-get update \

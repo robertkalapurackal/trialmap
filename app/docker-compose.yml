@@ -3,11 +3,8 @@
 # STANDARD NETWORK:
 #   podman compose -f app/docker-compose.yml up --build
 #
-# CORPORATE NETWORK (Netskope, Zscaler, etc. SSL inspection):
-#   # One-time cert setup:
-#   security find-certificate -a -p /Library/Keychains/System.keychain \
-#     > app/demo/corp-ca.pem
-#   # Then every time:
+# CUSTOM CA (SSL-intercepting proxy):
+#   # Add your CA bundle to app/demo/corp-ca.pem (do NOT commit that file), then:
 #   podman compose -f app/docker-compose.yml up --build
 #
 # Then open http://localhost:8501
@@ -17,6 +14,8 @@ services:
     build:
       context: ..
       dockerfile: app/demo/Dockerfile
+      args:
+        CA_CERT: "${CA_CERT:-}"  # set in shell for SSL-intercepting proxy networks
     ports:
       - "8501:8501"
     volumes:
