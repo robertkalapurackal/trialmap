@@ -4,7 +4,8 @@
 #   podman compose -f app/docker-compose.yml up --build
 #
 # CUSTOM CA (SSL-intercepting proxy):
-#   # Add your CA bundle to app/demo/corp-ca.pem (do NOT commit that file), then:
+#   # Export your CA bundle into CA_CERT (macOS example), then build:
+#   export CA_CERT=$(security find-certificate -a -p /Library/Keychains/System.keychain)
 #   podman compose -f app/docker-compose.yml up --build
 #
 # Then open http://localhost:8501
