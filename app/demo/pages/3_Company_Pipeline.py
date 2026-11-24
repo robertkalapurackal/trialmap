@@ -12,6 +12,7 @@ import io
 import time
 
 import streamlit as st
+from utils.brand import BLUE, FAVICON
 from utils.db import connect, record
 
 from trialmap import CTGovClient
@@ -20,9 +21,9 @@ from trialmap.companies import Company, trials_for_companies
 from trialmap.exceptions import TrialmapError
 from trialmap.pipeline import build_pipeline
 
-st.set_page_config(page_title="Company Pipeline · trialmap", page_icon="🏭", layout="wide")
+st.set_page_config(page_title="Company Pipeline · trialmap", page_icon=FAVICON, layout="wide")
 
-st.title("🏭 Company Pipeline")
+st.title("Company Pipeline")
 st.caption(
     "Enter sponsor names to build a company × drug asset pipeline from live "
     "ClinicalTrials.gov data."
@@ -194,7 +195,7 @@ if "pipeline" in st.session_state:
             y="company",
             orientation="h",
             labels={"assets": "Drug assets", "company": ""},
-            color_discrete_sequence=["#1A6FA8"],
+            color_discrete_sequence=[BLUE],
         )
         fig.update_layout(
             margin={"l": 0, "r": 0, "t": 20, "b": 0}, height=max(250, len(company_counts) * 32)

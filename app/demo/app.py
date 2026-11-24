@@ -4,10 +4,11 @@
 from __future__ import annotations
 
 import streamlit as st
+from utils.brand import BLUE, BORDER, FAVICON, LOGO, MARK, MIST, MUTED, NAV_ICONS, icon, logo_svg
 
 st.set_page_config(
     page_title="trialmap",
-    page_icon="🗺️",
+    page_icon=FAVICON,
     layout="wide",
     initial_sidebar_state="expanded",
     menu_items={
@@ -16,12 +17,12 @@ st.set_page_config(
         "About": "trialmap — ClinicalTrials.gov. Without the boilerplate.",
     },
 )
+st.logo(LOGO, icon_image=MARK, size="large", link="https://github.com/robertkalapurackal/trialmap")
 
 
 def home() -> None:
     # ── sidebar ───────────────────────────────────────────────────────────────
     with st.sidebar:
-        st.markdown("## 🗺️ trialmap")
         st.caption("ClinicalTrials.gov. Without the boilerplate.")
         st.divider()
         st.markdown(
@@ -33,13 +34,21 @@ def home() -> None:
     # ── hero ──────────────────────────────────────────────────────────────────
     st.markdown(
         """
-        <div style="text-align:center; padding: 2rem 0 1rem;">
-            <h1 style="font-size:2.8rem; font-weight:800; margin-bottom:.25rem;">🗺️ trialmap</h1>
-            <p style="font-size:1.2rem; color:#4A6FA5; margin:0;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:.75rem;
+                    padding:2rem 0 1rem; text-align:center;">
+            <div style="width:min(420px, 90%);">{logo}</div>
+            <p style="font-size:1.2rem; color:{muted}; margin:0;">
                 ClinicalTrials.gov. Without the boilerplate.
             </p>
+            <p style="font-size:.8rem; font-weight:600; letter-spacing:.14em;
+                      color:{muted}; margin:0;">
+                CLINICAL TRIALS · DRUG ASSETS · R&amp;D PIPELINES · REAL-WORLD EVIDENCE
+            </p>
         </div>
-        """,
+        """.format(
+            logo=logo_svg().replace('width="520" height="140"', 'width="100%" height="auto"'),
+            muted=MUTED,
+        ),
         unsafe_allow_html=True,
     )
 
@@ -47,18 +56,23 @@ def home() -> None:
     c1, c2, c3, c4 = st.columns(4)
 
     _CARD = """
-    <div style="background:#F0F6FB; border-radius:10px; padding:1.1rem 1rem;
-                border-left:4px solid #1A6FA8; min-height:120px;">
-        <div style="font-size:1.6rem; margin-bottom:.4rem;">{icon}</div>
-        <strong>{title}</strong>
-        <p style="font-size:.85rem; color:#4A5568; margin:.4rem 0 0;">{body}</p>
+    <div style="background:{mist}; border:1px solid {border}; border-radius:10px;
+                padding:1.1rem 1rem; min-height:172px;
+                display:flex; flex-direction:column; gap:.6rem;">
+        {icon}
+        <strong style="color:{blue};">{title}</strong>
+        <p style="font-size:.85rem; color:{muted}; margin:0;">{body}</p>
     </div>
     """
 
     with c1:
         st.markdown(
             _CARD.format(
-                icon="🔍",
+                icon=icon("search"),
+                mist=MIST,
+                border=BORDER,
+                blue=BLUE,
+                muted=MUTED,
                 title="Search Trials",
                 body="Query ClinicalTrials.gov by condition, sponsor or keyword. Export to CSV.",
             ),
@@ -67,7 +81,11 @@ def home() -> None:
     with c2:
         st.markdown(
             _CARD.format(
-                icon="💊",
+                icon=icon("drugs"),
+                mist=MIST,
+                border=BORDER,
+                blue=BLUE,
+                muted=MUTED,
                 title="Resolve Drugs",
                 body="Map study arm drug codes to canonical INNs via ChEMBL, PubChem and NCI EVS.",
             ),
@@ -76,7 +94,11 @@ def home() -> None:
     with c3:
         st.markdown(
             _CARD.format(
-                icon="🏭",
+                icon=icon("pipeline"),
+                mist=MIST,
+                border=BORDER,
+                blue=BLUE,
+                muted=MUTED,
                 title="Company Pipeline",
                 body="Enter sponsor names and get a company × asset pipeline table in seconds.",
             ),
@@ -85,7 +107,11 @@ def home() -> None:
     with c4:
         st.markdown(
             _CARD.format(
-                icon="📊",
+                icon=icon("rwe"),
+                mist=MIST,
+                border=BORDER,
+                blue=BLUE,
+                muted=MUTED,
                 title="Real-World Evidence",
                 body="FDA approvals, FAERS adverse-event counts and PubMed publication totals.",
             ),
@@ -141,13 +167,14 @@ with CTGovClient() as ct:
     )
 
 
+_ICON = NAV_ICONS
 pg = st.navigation(
     [
-        st.Page(home, title="Home", icon="🗺️"),
-        st.Page("pages/1_Search_Trials.py", title="Search Trials", icon="🔍"),
-        st.Page("pages/2_Resolve_Drugs.py", title="Resolve Drugs", icon="💊"),
-        st.Page("pages/3_Company_Pipeline.py", title="Company Pipeline", icon="🏭"),
-        st.Page("pages/4_Real_World_Evidence.py", title="Real-World Evidence", icon="📊"),
+        st.Page(home, title="Home", icon=_ICON["home"]),
+        st.Page("pages/1_Search_Trials.py", title="Search Trials", icon=_ICON["search"]),
+        st.Page("pages/2_Resolve_Drugs.py", title="Resolve Drugs", icon=_ICON["drugs"]),
+        st.Page("pages/3_Company_Pipeline.py", title="Company Pipeline", icon=_ICON["pipeline"]),
+        st.Page("pages/4_Real_World_Evidence.py", title="Real-World Evidence", icon=_ICON["rwe"]),
     ]
 )
 pg.run()

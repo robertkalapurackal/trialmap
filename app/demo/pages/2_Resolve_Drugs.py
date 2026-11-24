@@ -12,14 +12,15 @@ import io
 import time
 
 import streamlit as st
+from utils.brand import FAVICON, MISS_TINT, OK_TINT
 from utils.db import connect, record
 
 from trialmap.assets import AssetResolver, ChemblResolver, NciEvsResolver, PubChemResolver
 from trialmap.exceptions import TrialmapError
 
-st.set_page_config(page_title="Resolve Drugs · trialmap", page_icon="💊", layout="wide")
+st.set_page_config(page_title="Resolve Drugs · trialmap", page_icon=FAVICON, layout="wide")
 
-st.title("💊 Resolve Drugs")
+st.title("Resolve Drugs")
 st.caption("Map drug codes and study arm names to canonical INNs via ChEMBL → PubChem → NCI EVS.")
 
 # ── inputs ────────────────────────────────────────────────────────────────────
@@ -116,8 +117,8 @@ if "resolve_matches" in st.session_state:
     # Colour-code resolved vs not
     def _highlight(row: pd.Series) -> list[str]:  # type: ignore[type-arg]
         if row["resolved"]:
-            return ["background-color: #d4edda"] * len(row)
-        return ["background-color: #f8d7da"] * len(row)
+            return [f"background-color: {OK_TINT}"] * len(row)
+        return [f"background-color: {MISS_TINT}"] * len(row)
 
     st.dataframe(
         df.style.apply(_highlight, axis=1),
@@ -149,5 +150,5 @@ if "resolve_matches" in st.session_state:
                 )
             else:
                 note = f" _(errors: {', '.join(m.errors)})_" if m.errors else ""
-                st.markdown(f"**{m.intervention}** → ⚠️ UNRESOLVED{note}")
+                st.markdown(f"**{m.intervention}** → :material/warning: UNRESOLVED{note}")
             st.divider()

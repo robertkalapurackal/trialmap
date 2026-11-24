@@ -9,14 +9,25 @@
   <meta property="og:description" content="ClinicalTrials.gov. Without the boilerplate.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1B3A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 </head>
 <body>
 
 <!-- ── NAV ── -->
 <nav>
   <div class="nav-inner">
-    <span class="nav-logo">🗺️ trialmap</span>
+    <a class="nav-logo" href="#" aria-label="trialmap home">
+      <picture>
+        <source srcset="assets/trialmap-logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/trialmap-logo.svg" alt="trialmap" width="111" height="30">
+      </picture>
+    </a>
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#examples">Examples</a>
@@ -56,32 +67,32 @@
     <p class="section-sub">From a one-liner API query to a fully resolved company pipeline — without touching JSON or pagination.</p>
     <div class="features">
       <div class="feature-card">
-        <div class="feature-icon">🔍</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="5.5"/><line x1="14.6" y1="14.6" x2="19" y2="19"/></svg></div>
         <h3>ClinicalTrials.gov v2 API client</h3>
         <p>Fully typed, paginated, rate-limited client. Query by condition, sponsor, keyword, phase or location. Get clean Python objects, not raw JSON.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">💊</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="18.5,12 15.25,17.6 8.75,17.6 5.5,12 8.75,6.4 15.25,6.4"/></svg></div>
         <h3>Drug-code resolution</h3>
         <p>Map messy study arm names (NSC 740, 10-1074, BNT111) to canonical INNs via a ChEMBL → PubChem → NCI EVS chain, with TTL-cached SQLite lookups.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🏭</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="10" y2="7"/><line x1="5" y1="12" x2="14" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg></div>
         <h3>Company pipeline builder</h3>
         <p>Pass a list of sponsor names, get a company × asset pipeline table. Drugs that resolve to the same INN automatically merge across codes.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📊</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,18 9,13 13,15 19,8"/><circle cx="19" cy="8" r="1.8"/></svg></div>
         <h3>Real-world evidence</h3>
         <p>FDA approvals (openFDA), FAERS adverse-event counts, PubMed publication totals and ClinicalTrials.gov observational study counts — all in one call.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">⚡</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5M15 4v5"/><path d="M6.5 9h11v2.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v3"/></svg></div>
         <h3>Plug-in resolver protocol</h3>
         <p>Implement two methods and your internal pipeline list slots straight into the resolution chain — no subclassing required.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🛡️</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 3v5c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9v-5z"/><polyline points="8.8,12.2 11,14.4 15.4,10"/></svg></div>
         <h3>Production ready</h3>
         <p>Strict mypy typing, ruff linting, VCR cassette tests, weekly OpenAPI drift detection, exponential-backoff retry with Retry-After support.</p>
       </div>
@@ -187,12 +198,12 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
     <h2 class="section-title">All free, all public</h2>
     <p class="section-sub">trialmap never bundles external data — it queries public APIs at runtime with respectful rate limiting and TTL caching.</p>
     <div class="sources-grid">
-      <div class="source-chip">📋 ClinicalTrials.gov <span class="badge">Public domain</span></div>
-      <div class="source-chip">🧪 ChEMBL <span class="badge">CC BY-SA 3.0</span></div>
-      <div class="source-chip">🔬 PubChem <span class="badge">NCBI / Public</span></div>
-      <div class="source-chip">🏥 NCI EVS <span class="badge">CC BY 4.0</span></div>
-      <div class="source-chip">💊 openFDA <span class="badge">Public domain</span></div>
-      <div class="source-chip">📄 PubMed <span class="badge">NCBI / Public</span></div>
+      <div class="source-chip">ClinicalTrials.gov <span class="badge">Public domain</span></div>
+      <div class="source-chip">ChEMBL <span class="badge">CC BY-SA 3.0</span></div>
+      <div class="source-chip">PubChem <span class="badge">NCBI / Public</span></div>
+      <div class="source-chip">NCI EVS <span class="badge">CC BY 4.0</span></div>
+      <div class="source-chip">openFDA <span class="badge">Public domain</span></div>
+      <div class="source-chip">PubMed <span class="badge">NCBI / Public</span></div>
     </div>
     <p style="margin-top:1.2rem; font-size:.85rem; color:var(--text-muted);">
       ChEMBL data carries a CC BY-SA 3.0 share-alike obligation — if you redistribute derived data,
@@ -208,8 +219,8 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
     <h2 class="section-title">No-code researcher interface</h2>
     <p class="section-sub">Researchers who don't write Python can search trials, resolve drugs, build pipelines and pull RWE from a browser — no installation needed.</p>
     <div style="margin-top:2rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; text-align:center;">
-      <div style="font-size:3rem; margin-bottom:1rem;">🗺️</div>
-      <h3 style="font-size:1.1rem; font-weight:700; color:var(--brand-deep); margin-bottom:.5rem;">trialmap Demo App</h3>
+      <img class="demo-mark" src="assets/trialmap-mark.svg" alt="" width="72" height="72">
+      <h3 style="font-size:1.1rem; font-weight:600; color:var(--heading); margin-bottom:.5rem;">trialmap Demo App</h3>
       <p style="color:var(--text-muted); font-size:.9rem; margin-bottom:1.5rem;">
         Built with Streamlit. Runs the trialmap SDK live against ClinicalTrials.gov.
       </p>
@@ -247,7 +258,7 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
   <div class="container">
     <div class="footer-inner">
       <div>
-        <strong>🗺️ trialmap</strong> &nbsp;·&nbsp;
+        <strong class="footer-brand"><img src="assets/trialmap-mark.svg" alt="" width="20" height="20">trialmap</strong> &nbsp;·&nbsp;
         Apache-2.0 licensed &nbsp;·&nbsp;
         <a href="https://github.com/robertkalapurackal/trialmap" target="_blank" rel="noopener">GitHub</a>
       </div>

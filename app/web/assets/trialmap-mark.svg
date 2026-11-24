@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="trialmap">
+  <title>trialmap</title>
+  <line x1="89" y1="105" x2="116" y2="130" stroke="#0B1B3A" stroke-width="13" stroke-linecap="round"/>
+  <polygon points="106,58 83,97.8 37,97.8 14,58 37,18.2 83,18.2" fill="#FFFFFF" stroke="#0B1B3A" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="34" y="34" width="16" height="8" rx="4" fill="#A9C6EE"/>
+  <rect x="34" y="46" width="28" height="8" rx="4" fill="#5E93DD"/>
+  <rect x="34" y="58" width="40" height="8" rx="4" fill="#1257B8"/>
+  <rect x="34" y="70" width="46" height="8" rx="4" fill="#12A38A"/>
+  <circle cx="86" cy="74" r="5" fill="#12A38A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="83" cy="18.2" r="6.5" fill="#12A38A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="14" cy="58" r="6.5" fill="#1257B8" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="37" cy="97.8" r="6.5" fill="#12A38A" stroke="#FFFFFF" stroke-width="2.5"/>
+</svg>

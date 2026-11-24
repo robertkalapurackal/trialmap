@@ -12,15 +12,16 @@ import io
 import time
 
 import streamlit as st
+from utils.brand import FAVICON
 from utils.db import connect, record
 
 from trialmap import CTGovClient, Status, to_frame
 from trialmap.enums import Phase
 from trialmap.exceptions import TrialmapError
 
-st.set_page_config(page_title="Search Trials · trialmap", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="Search Trials · trialmap", page_icon=FAVICON, layout="wide")
 
-st.title("🔍 Search Trials")
+st.title("Search Trials")
 st.caption("Live query against the ClinicalTrials.gov v2 API.")
 
 
