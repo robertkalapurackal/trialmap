@@ -15,7 +15,17 @@
   --surface:       #FFFFFF;
   --border:        #D2DDEA;
   --code-bg:       #EEF3F9;
-  --success:       #12A38A;
+  --success:       #0B7A67;
+  --danger:        #B42318;
+  --warning:       #8A5300;
+  --code-kw:       #1257B8;
+  --code-fn:       #0B1B3A;
+  --code-str:      #0B7A67;
+  /* hero is always navy, in both modes */
+  --on-navy:       #F3F7FB;
+  --on-navy-muted: #B6C4D8;
+  --on-navy-link:  #8DB8F2;
+  --navy-raised:   #17305A;
   --radius:        10px;
   --font-body:     Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading:  "IBM Plex Sans", Inter, -apple-system, "Segoe UI", sans-serif;
@@ -34,6 +44,12 @@
     --surface:       #12264A;
     --border:        #24365A;
     --code-bg:       #12264A;
+    --success:       #4FD1B4;
+    --danger:        #F59E8B;
+    --warning:       #F2C46D;
+    --code-kw:       #8DB8F2;
+    --code-fn:       #F3F7FB;
+    --code-str:      #4FD1B4;
     --shadow:        0 1px 3px rgba(0,0,0,.3);
     --shadow-md:     0 4px 12px rgba(0,0,0,.4);
   }
@@ -48,6 +64,12 @@
   --surface:       #12264A;
   --border:        #24365A;
   --code-bg:       #12264A;
+  --success:     #4FD1B4;
+  --danger:    #F59E8B;
+  --warning:     #F2C46D;
+  --code-kw:     #8DB8F2;
+  --code-fn:     #F3F7FB;
+  --code-str:    #4FD1B4;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -81,7 +103,7 @@ nav {
   padding: .85rem 1.25rem; max-width: 1100px; margin: 0 auto;
 }
 .nav-logo { display: flex; align-items: center; }
-.nav-logo img { height: 30px; width: auto; display: block; }
+.nav-logo img { height: 30px; width: auto; }
 .nav-links { display: flex; gap: 1.5rem; align-items: center; }
 .nav-links a { font-size: .9rem; color: var(--text-muted); font-weight: 500; }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
@@ -91,16 +113,19 @@ nav {
   font-size: .85rem; font-weight: 600;
   transition: background .15s;
 }
-.btn-nav:hover { background: var(--brand-deep); text-decoration: none !important; }
+.btn-nav:hover { background: #0E4796; text-decoration: none !important; }
 
-/* ── hero ── */
+/* ── hero: always navy, the logo's home ── */
 .hero {
-  padding: 5rem 0 4rem;
+  padding: 4.5rem 0 4rem;
   text-align: center;
+  background: var(--brand-deep);
+  color: var(--on-navy);
 }
+.hero-logo { width: min(420px, 86%); height: auto; margin: 0 auto 1.75rem; display: block; }
 .hero-badge {
   display: inline-block;
-  background: var(--brand-light); color: var(--link);
+  background: var(--navy-raised); color: var(--on-navy-link);
   font-size: .78rem; font-weight: 600; letter-spacing: .04em;
   text-transform: uppercase; padding: .3rem .8rem;
   border-radius: 999px; margin-bottom: 1.5rem;
@@ -108,13 +133,18 @@ nav {
 .hero h1 {
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   font-weight: 600; line-height: 1.15;
-  color: var(--heading); letter-spacing: -.02em;
+  color: var(--on-navy); letter-spacing: -.02em;
   margin-bottom: 1.1rem;
 }
+.hero h1 .accent { color: var(--on-navy-link); }
 .hero p {
   font-size: clamp(1rem, 2.5vw, 1.2rem);
-  color: var(--text-muted); max-width: 640px; margin: 0 auto 2.5rem;
+  color: var(--on-navy-muted); max-width: 640px; margin: 0 auto 2.5rem;
 }
+.hero .install-box { background: var(--navy-raised); border-color: #24365A; color: var(--on-navy-link); }
+.hero .install-box .prompt { color: var(--on-navy-muted); }
+.hero .btn-secondary { color: var(--on-navy); border-color: rgba(243,247,251,.3); background: transparent; }
+.hero .btn-secondary:hover { background: var(--navy-raised); border-color: var(--on-navy-link); }
 .install-box {
   display: inline-flex; align-items: center; gap: .75rem;
   background: var(--code-bg); border: 1px solid var(--border);
@@ -131,7 +161,7 @@ nav {
   font-weight: 600; font-size: .95rem; display: inline-block;
   transition: background .15s, transform .1s;
 }
-.btn-primary:hover { background: var(--brand-deep); transform: translateY(-1px); text-decoration: none; }
+.btn-primary:hover { background: #0E4796; transform: translateY(-1px); text-decoration: none; }
 .btn-secondary {
   background: var(--surface); color: var(--heading);
   border: 1.5px solid var(--border);
@@ -145,9 +175,14 @@ nav {
 section { padding: 4rem 0; }
 section:nth-child(odd) { background: var(--surface); }
 .section-label {
-  font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .78rem; font-weight: 600; letter-spacing: .08em;
   text-transform: uppercase; color: var(--link);
   margin-bottom: .6rem;
+}
+.section-label::before {
+  content: ""; width: 34px; height: 6px; border-radius: 3px; flex: none;
+  background: linear-gradient(90deg, var(--brand-mid) 0 30%, var(--brand-blue) 30% 65%, var(--brand-teal) 65%);
 }
 .section-title {
   font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600;
@@ -170,7 +205,7 @@ section:nth-child(odd) { background: var(--surface); }
   color: var(--link);
 }
 .feature-icon svg { width: 26px; height: 26px; }
-.feature-card h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: .4rem; }
+.feature-card h3 { font-size: 1rem; font-weight: 600; color: var(--heading); margin-bottom: .4rem; }
 .feature-card p { font-size: .88rem; color: var(--text-muted); line-height: 1.55; }
 
 /* ── code example ── */
@@ -192,19 +227,19 @@ pre {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: .84rem; line-height: 1.65;
 }
-.kw  { color: #7C3AED; }
-.fn  { color: #0369A1; }
-.str { color: #16A34A; }
+.kw  { color: var(--code-kw); font-weight: 600; }
+.fn  { color: var(--code-fn); font-weight: 500; }
+.str { color: var(--code-str); }
 .cm  { color: var(--text-muted); font-style: italic; }
 
 /* ── comparison table ── */
 .cmp-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
 .cmp-table th, .cmp-table td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); font-size: .9rem; }
-.cmp-table th { background: var(--brand-light); color: var(--heading); font-weight: 700; }
+.cmp-table th { background: var(--brand-light); color: var(--heading); font-weight: 600; }
 .cmp-table td:first-child { font-weight: 600; }
-.yes { color: var(--success); font-weight: 700; }
-.no  { color: #DC2626; }
-.part { color: #D97706; }
+.yes { color: var(--success); font-weight: 600; }
+.no  { color: var(--danger); }
+.part { color: var(--warning); }
 
 /* ── data sources ── */
 .sources-grid { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
@@ -226,11 +261,12 @@ pre {
   border-radius: var(--radius); padding: 2.5rem;
   text-align: center;
 }
-.install-block h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: .6rem; }
-.install-block p { color: rgba(255,255,255,.7); margin-bottom: 1.8rem; }
-.install-block .install-box { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: #8DB8F2; margin-bottom: 1.5rem; }
-.install-block .btn-secondary { color: #fff; border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.1); }
-.install-block .btn-secondary:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); }
+.install-block h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: .6rem; color: var(--on-navy); }
+.install-block .install-mark { width: 56px; height: 56px; margin: 0 auto 1rem; display: block; }
+.install-block p { color: var(--on-navy-muted); margin-bottom: 1.8rem; }
+.install-block .install-box { background: var(--navy-raised); border-color: #24365A; color: var(--on-navy-link); margin-bottom: 1.5rem; }
+.install-block .btn-secondary { color: var(--on-navy); border-color: rgba(243,247,251,.3); background: transparent; }
+.install-block .btn-secondary:hover { background: var(--navy-raised); border-color: var(--on-navy-link); }
 
 /* ── footer ── */
 footer {
@@ -256,3 +292,26 @@ footer {
 .demo-mark { width: 72px; height: 72px; margin: 0 auto 1rem; display: block; }
 .footer-brand { display: inline-flex; align-items: center; gap: .45rem; color: var(--heading); }
 .footer-brand img { width: 20px; height: 20px; }
+
+/* ── theme toggle + logo swap (follows the toggle, else the system) ── */
+.logo-on-dark, .icon-sun { display: none; }
+.logo-on-light, .icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-on-light,
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+  :root:not([data-theme="light"]) .logo-on-dark,
+  :root:not([data-theme="light"]) .icon-sun { display: block; }
+}
+:root[data-theme="dark"] .logo-on-light, :root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .logo-on-dark, :root[data-theme="dark"] .icon-sun { display: block; }
+
+.theme-toggle {
+  width: 44px; height: 44px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  cursor: pointer; transition: color .15s, border-color .15s, background .15s;
+}
+.theme-toggle:hover { color: var(--link); border-color: var(--link); background: var(--brand-light); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 20px; height: 20px; }
