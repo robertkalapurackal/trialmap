@@ -13,14 +13,15 @@ import os
 import time
 
 import streamlit as st
+from utils.brand import FAVICON, TEAL
 from utils.db import connect, record
 
 from trialmap.exceptions import TrialmapError
 from trialmap.rwe import RweCollector
 
-st.set_page_config(page_title="Real-World Evidence · trialmap", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Real-World Evidence · trialmap", page_icon=FAVICON, layout="wide")
 
-st.title("📊 Real-World Evidence")
+st.title("Real-World Evidence")
 st.caption(
     "FDA approvals, FAERS adverse-event reports, PubMed publication counts and "
     "ClinicalTrials.gov observational studies — all from free public APIs."
@@ -29,7 +30,7 @@ st.warning(
     "FAERS adverse-event counts are **signals, not patient rates**. "
     "They count MedWatch reports submitted over the drug's entire history. "
     "Do not use this data for clinical decision-making.",
-    icon="⚠️",
+    icon=":material/warning:",
 )
 
 # ── inputs ────────────────────────────────────────────────────────────────────
@@ -119,7 +120,7 @@ if "rwe_profiles" in st.session_state:
     profiles = st.session_state["rwe_profiles"]
 
     for profile in profiles:
-        st.subheader(f"💊 {profile.drug}")
+        st.subheader(profile.drug)
 
         if profile.errors:
             st.error(f"Sources with errors (try again later): {', '.join(profile.errors)}")
@@ -168,7 +169,7 @@ if "rwe_profiles" in st.session_state:
                         x="count",
                         y="reaction",
                         orientation="h",
-                        color_discrete_sequence=["#D9534F"],
+                        color_discrete_sequence=[TEAL],
                         labels={"count": "Reports", "reaction": ""},
                     )
                     fig.update_layout(margin={"l": 0, "r": 0, "t": 10, "b": 0}, height=350)

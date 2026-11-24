@@ -1,9 +1,24 @@
+# trialmap "Hex lens" brand theme. Palette: docs/brand/README.md
 [theme]
-primaryColor       = "#1A6FA8"
-backgroundColor    = "#FFFFFF"
-secondaryBackgroundColor = "#F0F4F8"
-textColor          = "#0F2D4A"
-font               = "sans serif"
+base                     = "light"
+primaryColor             = "#1257B8"
+backgroundColor          = "#FFFFFF"
+secondaryBackgroundColor = "#F3F7FB"
+textColor                = "#0B1B3A"
+linkColor                = "#1257B8"
+borderColor              = "#D2DDEA"
+codeBackgroundColor      = "#F3F7FB"
+font                     = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont              = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&display=swap"
+headingFontWeights       = 600
+baseRadius               = "10px"
+chartCategoricalColors   = ["#1257B8", "#12A38A", "#5E93DD", "#0B1B3A", "#A9C6EE", "#4FD1B4"]
+blueColor                = "#1257B8"
+greenColor               = "#12A38A"
+
+[theme.sidebar]
+backgroundColor          = "#F3F7FB"
+borderColor              = "#D2DDEA"
 
 [server]
 enableCORS = false
