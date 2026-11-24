@@ -10,7 +10,7 @@ All notable changes to this project are documented here. The format follows
 - New "Hex lens" logo and brand: README header, demo app theme (colours, fonts, sidebar logo,
   favicon, navigation icons, chart colours) and the marketing site, in light and dark mode.
   Logo files and palette are in `docs/brand/`.
-- Website: navy hero with the logo mark, phase-bar accents on section labels, code highlighting
+- Website: navy hero with the full logo, a light/dark toggle (remembered per browser), phase-bar accents on section labels, code highlighting
   and comparison-table colours from the brand palette (all text at WCAG AA in light and dark).
 
 ## [0.1.2] - 2026-11-23

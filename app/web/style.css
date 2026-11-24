@@ -103,7 +103,7 @@ nav {
   padding: .85rem 1.25rem; max-width: 1100px; margin: 0 auto;
 }
 .nav-logo { display: flex; align-items: center; }
-.nav-logo img { height: 30px; width: auto; display: block; }
+.nav-logo img { height: 30px; width: auto; }
 .nav-links { display: flex; gap: 1.5rem; align-items: center; }
 .nav-links a { font-size: .9rem; color: var(--text-muted); font-weight: 500; }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
@@ -122,7 +122,7 @@ nav {
   background: var(--brand-deep);
   color: var(--on-navy);
 }
-.hero-mark { width: 112px; height: 112px; margin: 0 auto 1.5rem; display: block; }
+.hero-logo { width: min(420px, 86%); height: auto; margin: 0 auto 1.75rem; display: block; }
 .hero-badge {
   display: inline-block;
   background: var(--navy-raised); color: var(--on-navy-link);
@@ -292,3 +292,26 @@ footer {
 .demo-mark { width: 72px; height: 72px; margin: 0 auto 1rem; display: block; }
 .footer-brand { display: inline-flex; align-items: center; gap: .45rem; color: var(--heading); }
 .footer-brand img { width: 20px; height: 20px; }
+
+/* ── theme toggle + logo swap (follows the toggle, else the system) ── */
+.logo-on-dark, .icon-sun { display: none; }
+.logo-on-light, .icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-on-light,
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+  :root:not([data-theme="light"]) .logo-on-dark,
+  :root:not([data-theme="light"]) .icon-sun { display: block; }
+}
+:root[data-theme="dark"] .logo-on-light, :root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .logo-on-dark, :root[data-theme="dark"] .icon-sun { display: block; }
+
+.theme-toggle {
+  width: 44px; height: 44px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  cursor: pointer; transition: color .15s, border-color .15s, background .15s;
+}
+.theme-toggle:hover { color: var(--link); border-color: var(--link); background: var(--brand-light); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 20px; height: 20px; }
