@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/robertkalapurackal/trialmap/main/docs/brand/trialmap-logo-dark.svg">
-    <img alt="trialmap" src="https://raw.githubusercontent.com/robertkalapurackal/trialmap/main/docs/brand/trialmap-logo.svg" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/trialmap-logo-dark.svg">
+    <img alt="trialmap" src="docs/brand/trialmap-logo.svg" width="360">
   </picture>
 </p>
 
