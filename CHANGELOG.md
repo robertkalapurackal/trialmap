@@ -13,6 +13,11 @@ All notable changes to this project are documented here. The format follows
 - Website: navy hero with the full logo, a light/dark toggle (remembered per browser), phase-bar accents on section labels, code highlighting
   and comparison-table colours from the brand palette (all text at WCAG AA in light and dark).
 
+### Fixed
+- Demo app, Real-World Evidence page: the observational-studies tile always showed 0 because it
+  read a metric name the library doesn't return (`n_observational` instead of `n_studies`). It
+  now shows the study count, with the number still active.
+
 ## [0.1.2] - 2026-11-23
 
 ### Fixed

@@ -155,8 +155,10 @@ if "rwe_profiles" in st.session_state:
             metric_cols[2].metric("PubMed Articles", f"{pubmed.metrics.get('n_articles', 0):,}")
         if ctgov_obs:
             metric_cols[3].metric(
-                "Observational Trials",
-                f"{ctgov_obs.metrics.get('n_observational', 0):,}",
+                "Observational Studies",
+                f"{ctgov_obs.metrics.get('n_studies', 0):,}",
+                delta=f"{ctgov_obs.metrics.get('n_active', 0):,} active",
+                delta_color="off",
             )
 
         # ── FAERS top reactions chart ─────────────────────────────────────────
