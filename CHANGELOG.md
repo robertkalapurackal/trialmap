@@ -17,6 +17,8 @@ All notable changes to this project are documented here. The format follows
 - Demo app, Real-World Evidence page: the observational-studies tile always showed 0 because it
   read a metric name the library doesn't return (`n_observational` instead of `n_studies`). It
   now shows the study count, with the number still active.
+- Website: the "Search trials" example used `filter_phase`, which doesn't exist; it now filters
+  by phase with `filter_advanced="AREA[Phase]PHASE3"` and shows real output.
 
 ## [0.1.2] - 2026-11-23
 
