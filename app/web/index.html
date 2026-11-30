@@ -122,20 +122,20 @@
       </div>
 
       <div id="tab-search" class="tab-panel active">
-<pre><span class="kw">from</span> trialmap <span class="kw">import</span> CTGovClient, Status, Phase
+<pre><span class="kw">from</span> trialmap <span class="kw">import</span> CTGovClient, Status
 
 <span class="kw">with</span> <span class="fn">CTGovClient</span>() <span class="kw">as</span> ct:
     <span class="kw">for</span> study <span class="kw">in</span> ct.<span class="fn">iter_studies</span>(
         query_cond=<span class="str">"breast cancer"</span>,
         query_spons=<span class="str">'"Pfizer"'</span>,
         filter_overall_status=[Status.RECRUITING],
-        filter_phase=[Phase.PHASE3],
+        filter_advanced=<span class="str">"AREA[Phase]PHASE3"</span>,
         max_studies=<span class="str">50</span>,
     ):
         <span class="fn">print</span>(study.nct_id, study.phases, study.brief_title)
 
-<span class="cm"># NCT04958408  ['PHASE3']  A Study of Elranatamab …
-# NCT05058170  ['PHASE3']  A Study to Evaluate …</span></pre>
+<span class="cm"># NCT07174336  ('PHASE3',)  A Study of Tersolisib (LY4064809/STX-478) …
+# NCT07062965  ('PHASE3',)  A Study to Learn About the Study Medicine Called PF-07248144 …</span></pre>
       </div>
 
       <div id="tab-resolve" class="tab-panel">
