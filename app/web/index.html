@@ -33,6 +33,7 @@
       <a href="#features">Features</a>
       <a href="#examples">Examples</a>
       <a href="#sources">Data sources</a>
+      <a href="#pro" class="nav-pro">Pro</a>
       <a href="https://github.com/robertkalapurackal/trialmap" target="_blank" rel="noopener">GitHub</a>
       <a href="https://pypi.org/project/trialmap/" target="_blank" rel="noopener">PyPI</a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
@@ -237,6 +238,109 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
         Coming soon: hosted demo on Streamlit Community Cloud
       </p>
     </div>
+  </div>
+</section>
+
+<!-- ── PRO ── -->
+<section id="pro" class="pro">
+  <div class="container">
+    <div class="section-label">trialmap Pro <span class="soon">In development</span></div>
+    <h2 class="section-title">The whole landscape, your own data, and AI on top</h2>
+    <p class="section-sub">trialmap Pro builds on the open-source library for teams in pharma, biotech and hospitals. One search runs every module, connects to your own data, and answers questions with sources you can check.</p>
+
+    <div class="tier-grid">
+      <div class="tier-card">
+        <div class="tier-top"><h3>trialmap</h3><span class="tier-tag">Open source · free</span></div>
+        <ul class="tier-list">
+          <li>ClinicalTrials.gov v2 client</li>
+          <li>Drug-code resolution</li>
+          <li>Company pipelines</li>
+          <li>Public real-world evidence</li>
+          <li>Landscape: one search, one pivotable table</li>
+          <li>CLI and demo app</li>
+        </ul>
+        <p class="tier-note">Apache-2.0, on PyPI today.</p>
+      </div>
+      <div class="tier-card tier-pro">
+        <div class="tier-top"><h3>trialmap Pro</h3><span class="tier-tag pro-tag">For teams</span></div>
+        <div class="pillars">
+          <div><b>Landscape, advanced</b><span>Search by protein or target, saved watchlists, change alerts, Excel and PowerPoint reports, team sharing.</span></div>
+          <div><b>Your data</b><span>Connectors for EHR data (OMOP, FHIR) and warehouses (Snowflake, Databricks, BigQuery, Postgres).</span></div>
+          <div><b>AI</b><span>Ask questions in plain English, check trial feasibility, get weekly briefs and drug dossiers.</span></div>
+          <div><b>Governance</b><span>Small counts hidden, audit log, single sign-on, self-hosted or hosted.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="pro-sub">AI that shows its work</h3>
+    <div class="ai-cards">
+      <div class="ai-card">
+        <h4>Ask trialmap</h4>
+        <p>Plain-English questions answered with a table and a link to every trial behind it.</p>
+      </div>
+      <div class="ai-card">
+        <h4>Trial feasibility</h4>
+        <p>Eligibility criteria matched against your EHR data. Only patient counts leave your systems.</p>
+      </div>
+      <div class="ai-card">
+        <h4>Weekly briefs</h4>
+        <p>What changed for each drug or disease you follow: new trials, status changes, results, safety signals.</p>
+      </div>
+      <div class="ai-card">
+        <h4>Drug dossiers</h4>
+        <p>A due-diligence report per drug, covering trials, competitors, approvals, safety and literature.</p>
+      </div>
+      <div class="ai-card">
+        <h4>Ask your own database</h4>
+        <p>Plain-English questions over your warehouse. Read-only queries you can review before they run.</p>
+      </div>
+      <div class="ai-card">
+        <h4>trialmap for AI agents</h4>
+        <p>Use trialmap from Claude or your own agents through an MCP server.</p>
+      </div>
+    </div>
+
+    <div class="preview-grid">
+      <figure class="preview">
+        <figcaption><span>Preview · Ask trialmap</span><span class="sample-tag">Sample data</span></figcaption>
+        <div class="chat-q">Which IL-13 drugs are in phase 3 for atopic dermatitis, and which are approved in the US?</div>
+        <ol class="chat-steps">
+          <li>Found 5 drugs that act on IL-13 or its receptor</li>
+          <li>Searched their atopic dermatitis trials</li>
+          <li>Resolved sponsors and checked FDA approvals</li>
+        </ol>
+        <div class="chat-a">
+          <p><b>3 drugs</b> have phase 3 trials in atopic dermatitis, and all 3 are FDA-approved.</p>
+          <div class="mini-table" role="table" aria-label="Sample answer">
+            <div role="row" class="mt-head"><span role="columnheader">Drug</span><span role="columnheader">Company</span><span role="columnheader">Approved</span></div>
+            <div role="row"><span role="cell">dupilumab</span><span role="cell">Sanofi, Regeneron</span><span role="cell" class="yes">2017</span></div>
+            <div role="row"><span role="cell">tralokinumab</span><span role="cell">LEO Pharma</span><span role="cell" class="yes">2021</span></div>
+            <div role="row"><span role="cell">lebrikizumab</span><span role="cell">Eli Lilly</span><span role="cell" class="yes">2024</span></div>
+          </div>
+          <p class="chat-src">Every row links to its trials on ClinicalTrials.gov and its approval on openFDA.</p>
+        </div>
+      </figure>
+      <figure class="preview">
+        <figcaption><span>Preview · Trial feasibility</span><span class="sample-tag">Sample data</span></figcaption>
+        <p class="feas-trial">Phase 3 trial in moderate-to-severe atopic dermatitis, matched against a sample hospital database</p>
+        <div class="feas-rows">
+          <div class="feas-row"><span>Atopic dermatitis, 1+ year</span><b>18,420</b><i style="--w:100%"></i></div>
+          <div class="feas-row"><span>Aged 18 to 75</span><b>9,310</b><i style="--w:50.5%"></i></div>
+          <div class="feas-row"><span>Topical steroid in last 12 months</span><b>3,870</b><i style="--w:21%"></i></div>
+          <div class="feas-row last"><span>No prior biologic</span><b>3,612</b><i style="--w:19.6%"></i></div>
+        </div>
+        <p class="feas-note">One criterion (EASI score) isn't in structured data, so those 3,612 patients go to chart review. Counts under 11 are always hidden.</p>
+      </figure>
+    </div>
+
+    <div class="trust">
+      <div><b>No numbers from memory</b><span>Every figure comes from the data and links to its source.</span></div>
+      <div><b>No patient records to the AI</b><span>EHR features use criteria and summary counts only.</span></div>
+      <div><b>Your cloud, your choice</b><span>Run self-hosted, or use AI in your own cloud account.</span></div>
+      <div><b>Measured accuracy</b><span>Tested against real questions with known answers.</span></div>
+    </div>
+
+    <p class="pro-foot">trialmap Pro is in development. Features and previews may change. The open-source library stays free.</p>
   </div>
 </section>
 
