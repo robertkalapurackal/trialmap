@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `trialmap.landscape`: one search (keyword, disease, drug or company) joined across trials,
+  companies, drugs and, optionally, real-world evidence, as one row per trial × company × drug.
+  `Landscape.summary()`, `.pivot(rows, columns, measure)`, `.drug_rows()`, `.trial_rows()`,
+  `.to_csv()` and `.to_frame()`. Pivots count distinct trials, drugs or companies.
+- CLI: `trialmap landscape QUERY --by disease|drug|keyword|company`, with `--pivot`,
+  `--measure`, `--top`, `--rwe` and `--rwe-top`.
+- Demo app: a Landscape page with summary tiles, pivot and heatmap, treemap, drugs, trials and
+  CSV downloads.
+
 ### Changed
 - New "Hex lens" logo and brand: README header, demo app theme (colours, fonts, sidebar logo,
   favicon, navigation icons, chart colours) and the marketing site, in light and dark mode.

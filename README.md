@@ -32,6 +32,7 @@ Requires Python ≥ 3.10.
 - **Systematic review** — Iterate over every recruiting trial for a condition with a single `iter_studies()` call. Add FDA approval status, FAERS adverse-event signal counts and PubMed publication totals for each drug in the same script.
 - **Pharmacovigilance screening** — Pull FAERS report counts, FDA approval dates and observational study counts for a drug list in one call per drug, with results cached on disk between runs.
 - **Internal pipeline enrichment** — Register proprietary compound codes via `MappingResolver`; trialmap resolves those first, then falls through to ChEMBL/PubChem for everything else. Plug in claims, EHR or registry data via a custom `RweSource`.
+- **Landscape in one search** — Search a disease, drug, keyword or company once and get every trial, sponsor and drug joined into one table: pivot it by company × phase, drug × condition, or anything else, and export it. Optionally add real-world evidence for the top drugs.
 - **No-code researcher interface** — The bundled [Streamlit demo app](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo) lets non-programmers search trials, resolve drugs, build pipelines and pull real-world evidence from a browser. Run it locally with one Docker command.
 
 ## Why
@@ -283,6 +284,38 @@ class InHouseClaims:
 rwe = RweCollector([InHouseClaims()])
 ```
 
+## Landscape: one search, one table
+
+`landscape()` runs the search, finds the companies behind each trial, resolves the drugs and,
+optionally, collects real-world evidence for the drugs with the most trials. The result has one
+row per (trial, company, drug), so any count is one call away:
+
+```python
+from trialmap.assets import AssetResolver, ChemblResolver, PubChemResolver
+from trialmap.landscape import landscape
+
+with AssetResolver([ChemblResolver(), PubChemResolver()]) as resolver:
+    ls = landscape('"atopic dermatitis"', by="disease", resolver=resolver, max_studies=200)
+
+ls.summary()  # {'trials': ..., 'companies': ..., 'drugs': ..., ...}
+ls.pivot("company", "phase")  # distinct trials per company and phase, largest first
+ls.pivot("drug", "condition", measure="enrollment", top=10)
+ls.drug_rows()  # one row per drug: trials, companies, highest phase
+ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
+```
+
+- `by`: `keyword` (all text), `disease` (conditions), `drug` (interventions) or `company`
+  (`"Name | alias"`, as in a companies file).
+- Pivot dimensions: `company`, `role`, `sponsor_class`, `drug`, `resolved`, `molecule_type`,
+  `phase`, `status`, `study_type`, `start_year`, `condition`. Measures: `trials`, `enrollment`,
+  `drugs`, `companies`. Counts are of *distinct* trials, drugs or companies.
+- Keyword, disease and drug searches keep industry sponsors by default; pass
+  `sponsor_classes=None` to include universities, NIH and hospitals.
+- Pass `collector=RweCollector()` to add evidence columns for the top `rwe_top` resolved drugs.
+- Without a `resolver`, no lookups are made and drugs keep their registered names. Resolving is
+  the slow part on a first run (each new name is looked up in ChEMBL and PubChem); results are
+  cached, so repeat runs are fast.
+
 ## Command line
 
 ```console
@@ -293,6 +326,8 @@ $ trialmap resolve "NSC 740" 10-1074 triapine
 NSC 740         -> methotrexate [pubchem CID126941]
 10-1074         -> zinlirvimab  [chembl CHEMBL4297679; Antibody, max phase 2]
 triapine        -> triapine     [chembl CHEMBL231616; Small molecule, max phase 3]
+$ trialmap landscape '"atopic dermatitis"' --by disease --pivot company,phase --top 10
+$ trialmap landscape "Novartis | Novartis Pharmaceuticals" --by company --rwe --out novartis
 $ trialmap rwe methotrexate bevacizumab --rwe-sources fda,faers
 $ trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
 $ trialmap cache info
@@ -305,6 +340,10 @@ $ trialmap cache info
 
 With `--rwe` it also writes `<out>_rwe.csv`: each resolved asset row with its real-world
 evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`).
+
+`landscape` writes `<out>_landscape.csv` (one row per trial, company and drug, plus evidence
+columns with `--rwe`), `<out>_drugs.csv` and `<out>_trials.csv`. With `--pivot ROWS[,COLUMNS]`
+it also prints the pivot table and writes `<out>_pivot.csv`; `--measure` and `--top` shape it.
 
 A companies file has one company per line, with aliases after `|`:
 
@@ -366,7 +405,7 @@ automated clients, so it is not a built-in source.
 
 ## Demo app
 
-A four-page Streamlit app ships in [`app/demo/`](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo). It runs the SDK live against the public APIs — no installation, no Python required from the researcher's side.
+A five-page Streamlit app ships in [`app/demo/`](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo). It runs the SDK live against the public APIs — no installation, no Python required from the researcher's side.
 
 ```bash
 # Standard network:
@@ -374,7 +413,7 @@ docker compose -f app/docker-compose.yml up --build
 # Then open http://localhost:8501
 ```
 
-Pages: **Search Trials** · **Resolve Drugs** · **Company Pipeline** · **Real-World Evidence**
+Pages: **Search Trials** · **Resolve Drugs** · **Company Pipeline** · **Real-World Evidence** · **Landscape**
 
 ## Development
 

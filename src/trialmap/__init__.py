@@ -13,7 +13,8 @@ Quick start::
             print(study.nct_id, study.phases, study.brief_title)
 
 See :mod:`trialmap.assets`, :mod:`trialmap.companies` and :mod:`trialmap.pipeline` for the
-asset-mapping workflows, and :mod:`trialmap.rwe` for real-world evidence.
+asset-mapping workflows, :mod:`trialmap.rwe` for real-world evidence, and
+:mod:`trialmap.landscape` for all of them from one search.
 """
 
 from __future__ import annotations
@@ -39,6 +40,7 @@ from .enums import (
 )
 from .exceptions import APIError, NotFoundError, RateLimitedError, ResolverError, TrialmapError
 from .frame import study_rows, to_frame
+from .landscape import Landscape, LandscapeRow, landscape
 from .models import DateInfo, Intervention, Organization, Sponsor, StudiesPage, Study
 from .pipeline import Pipeline, PipelineAsset, build_pipeline
 from .query import GeoDistance, StudyQuery, StudyQueryParams
@@ -54,6 +56,8 @@ __all__ = [
     "GeoDistance",
     "Intervention",
     "InterventionType",
+    "Landscape",
+    "LandscapeRow",
     "NotFoundError",
     "Organization",
     "Phase",
@@ -73,6 +77,7 @@ __all__ = [
     "__version__",
     "build_pipeline",
     "companies_for_keywords",
+    "landscape",
     "study_rows",
     "to_frame",
     "trials_for_companies",

@@ -134,7 +134,8 @@ def home() -> None:
             "- Condition: `breast cancer`, sponsor: `Pfizer` → Search Trials\n"
             "- Drug names: `NSC 740`, `10-1074`, `triapine` → Resolve Drugs\n"
             "- Companies: `National Cancer Institute` → Company Pipeline\n"
-            "- Drug: `methotrexate` → Real-World Evidence"
+            "- Drug: `methotrexate` → Real-World Evidence\n"
+            '- Disease: `"atopic dermatitis"` → Landscape (all of the above in one search)'
         )
     with col_r:
         st.markdown("**SDK quick start (Python)**")
@@ -175,6 +176,7 @@ pg = st.navigation(
         st.Page("pages/2_Resolve_Drugs.py", title="Resolve Drugs", icon=_ICON["drugs"]),
         st.Page("pages/3_Company_Pipeline.py", title="Company Pipeline", icon=_ICON["pipeline"]),
         st.Page("pages/4_Real_World_Evidence.py", title="Real-World Evidence", icon=_ICON["rwe"]),
+        st.Page("pages/5_Landscape.py", title="Landscape", icon=_ICON["landscape"]),
     ]
 )
 pg.run()

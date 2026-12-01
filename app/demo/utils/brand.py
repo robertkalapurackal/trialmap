@@ -34,6 +34,7 @@ NAV_ICONS = {
     "drugs": ":material/hexagon:",
     "pipeline": ":material/align_horizontal_left:",
     "rwe": ":material/insights:",
+    "landscape": ":material/grid_view:",
 }
 
 _STROKE = (
