@@ -18,6 +18,7 @@ from typing import Any
 
 from . import __version__
 from .assets import (
+    DEFAULT_WORKERS,
     AssetResolver,
     ChemblResolver,
     MappingResolver,
@@ -98,7 +99,9 @@ def make_resolver(args: argparse.Namespace) -> AssetResolver:
         if name not in RESOLVERS:
             raise SystemExit(f"unknown resolver {name!r}; choose from {', '.join(RESOLVERS)}")
         chain.append(RESOLVERS[name](user_agent=args.user_agent))
-    return AssetResolver(chain, cache=not args.no_cache, user_agent=args.user_agent)
+    return AssetResolver(
+        chain, cache=not args.no_cache, user_agent=args.user_agent, workers=args.workers
+    )
 
 
 def _add_resolver_options(p: argparse.ArgumentParser) -> None:
@@ -114,6 +117,13 @@ def _add_resolver_options(p: argparse.ArgumentParser) -> None:
         help="your own name→asset table (columns: name, asset), tried first",
     )
     g.add_argument("--no-cache", action="store_true", help="don't use the on-disk lookup cache")
+    g.add_argument(
+        "--workers",
+        type=int,
+        default=DEFAULT_WORKERS,
+        metavar="N",
+        help="drugs looked up at the same time (default: %(default)s; 1 = one at a time)",
+    )
 
 
 RWE_SOURCES = {

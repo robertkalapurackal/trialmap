@@ -63,9 +63,8 @@ if resolve_btn:
     with st.status(f"Resolving {len(names)} drug(s)…", expanded=True) as _status:
         try:
             with AssetResolver(chain, cache=use_cache) as resolver:
-                for name in names:
-                    st.write(f"Resolving **{name}**…")
-                    matches.append(resolver.resolve(name))
+                st.write(f"Looking up {', '.join(f'**{n}**' for n in names)}…")
+                matches = resolver.resolve_many((name, ()) for name in names)
             elapsed = int((time.monotonic() - t0) * 1000)
             n_ok = sum(m.resolved for m in matches)
             _status.update(

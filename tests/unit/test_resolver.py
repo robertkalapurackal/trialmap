@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import threading
 import time
 from datetime import timedelta
 from pathlib import Path
@@ -153,3 +154,82 @@ def test_mapping_resolver(tmp_path: Path) -> None:
     assert r.lookup("unknown") is None
     with pytest.raises(ValueError, match="missing column"):
         MappingResolver.from_csv(csv_path, asset_column="inn")
+
+
+class SlowFake(Fake):
+    """A Fake that takes a little time per lookup and records the peak concurrency."""
+
+    def __init__(self, name: str, table: dict[str, str], delay: float = 0.05) -> None:
+        super().__init__(name, table)
+        self.delay = delay
+        self.active = 0
+        self.peak = 0
+        self._lock = threading.Lock()
+
+    def lookup(self, name: str) -> Resolution | None:
+        with self._lock:
+            self.active += 1
+            self.peak = max(self.peak, self.active)
+        try:
+            time.sleep(self.delay)
+            return super().lookup(name)
+        finally:
+            with self._lock:
+                self.active -= 1
+
+
+TABLE = {f"DRUG-{i}": f"drugimab {i}" for i in range(8)}
+
+
+def test_resolve_many_matches_sequential_order_and_dedupes() -> None:
+    items = [(f"DRUG-{i}", ()) for i in (3, 1, 3, 7, 0)] + [("UNKNOWN-9", ("DRUG-5",))]
+    par = AssetResolver([Fake("f", TABLE)], cache=False, workers=4)
+    seq = AssetResolver([Fake("f", TABLE)], cache=False, workers=1)
+    got = par.resolve_many(items)
+    assert [m.asset_name for m in got] == [m.asset_name for m in seq.resolve_many(items)]
+    assert [m.asset_name for m in got] == [
+        "drugimab 3",
+        "drugimab 1",
+        "drugimab 3",
+        "drugimab 7",
+        "drugimab 0",
+        "drugimab 5",  # first candidate misses, the synonym hits
+    ]
+    assert got[0] is got[2]  # the repeated drug was looked up once
+    fake = par.resolvers[0]
+    assert isinstance(fake, Fake)
+    assert fake.calls.count("DRUG-3") == 1
+
+
+@pytest.mark.parametrize(("workers", "max_peak"), [(1, 1), (4, 4)])
+def test_resolve_many_runs_workers_at_a_time(workers: int, max_peak: int) -> None:
+    slow = SlowFake("slow", TABLE)
+    resolver = AssetResolver([slow], cache=False, workers=workers)
+    matches = resolver.resolve_many((name, ()) for name in TABLE)
+    assert all(m.resolved for m in matches)
+    assert 1 <= slow.peak <= max_peak
+    if workers > 1:
+        assert slow.peak > 1
+
+
+def test_resolve_interventions_groups_per_intervention() -> None:
+    resolver = AssetResolver([Fake("f", TABLE)], cache=False, workers=3)
+    ivs = [
+        {"type": "DRUG", "name": "DRUG-1 + DRUG-2"},
+        {"type": "DEVICE", "name": "Pump"},
+        {"type": "DRUG", "name": "Placebo"},
+        {"type": "BIOLOGICAL", "name": "DRUG-4"},
+    ]
+    got = resolver.resolve_interventions(ivs)
+    assert [[m.asset_name for m in ms] for ms in got] == [
+        ["drugimab 1", "drugimab 2"],
+        [],
+        [],
+        ["drugimab 4"],
+    ]
+    assert got == [resolver.resolve_intervention(iv) for iv in ivs]
+
+
+def test_workers_must_be_positive() -> None:
+    with pytest.raises(ValueError, match="workers"):
+        AssetResolver([Fake("f", {})], cache=False, workers=0)

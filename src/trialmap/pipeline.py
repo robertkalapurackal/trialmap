@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
     from .models import Intervention
 
-__all__ = ["PHASE_ORDER", "Pipeline", "PipelineAsset", "build_pipeline"]
+__all__ = ["PHASE_ORDER", "Pipeline", "PipelineAsset", "build_pipeline", "resolve_all"]
 
 PHASE_ORDER = {"EARLY_PHASE1": 0, "PHASE1": 1, "PHASE2": 2, "PHASE3": 3, "PHASE4": 4, "NA": -1}
 
@@ -99,12 +99,31 @@ class Pipeline:
         return [a for a in self.assets if a.company.casefold() == key]
 
 
-class _Unresolved:
-    """Stand-in used when no resolver is given: every drug stays its cleaned code."""
+InterventionKey = tuple[str, tuple[str, ...], str | None]
 
-    def resolve_intervention(self, iv: Intervention) -> list[DrugMatch]:
-        matches = (unresolved_match(name, others) for name, others in drug_parts(iv))
-        return [m for m in matches if m.code]
+
+def intervention_key(iv: Intervention) -> InterventionKey:
+    return (iv.name, iv.other_names, iv.type)
+
+
+def _unresolved(iv: Intervention) -> list[DrugMatch]:
+    """No resolver: every drug stays its cleaned code."""
+    matches = (unresolved_match(name, others) for name, others in drug_parts(iv))
+    return [m for m in matches if m.code]
+
+
+def resolve_all(
+    trials: Iterable[TrialSponsor], resolver: AssetResolver | None
+) -> dict[InterventionKey, list[DrugMatch]]:
+    """Resolve every distinct intervention in ``trials`` once (in parallel with a resolver)."""
+    distinct: dict[InterventionKey, Intervention] = {}
+    for row in trials:
+        for iv in row.study.interventions:
+            distinct.setdefault(intervention_key(iv), iv)
+    if resolver is None:
+        return {k: _unresolved(iv) for k, iv in distinct.items()}
+    results = resolver.resolve_interventions(distinct.values())
+    return dict(zip(distinct, results, strict=True))
 
 
 @dataclass
@@ -133,18 +152,15 @@ def build_pipeline(
     Drugs that resolve to the same asset merge (``NSC 740`` and ``methotrexate`` → one row);
     unresolved codes merge when equal ignoring case/punctuation.
     """
-    res: AssetResolver | _Unresolved = resolver or _Unresolved()
-    memo: dict[tuple[str, tuple[str, ...], str | None], list[DrugMatch]] = {}
+    trials = list(trials)
+    memo = resolve_all(trials, resolver)
     drugs: dict[tuple[str, tuple[str, ...]], DrugMatch] = {}
     groups: dict[tuple[str, str], _Acc] = {}
 
     for row in trials:
         study = row.study
         for iv in study.interventions:
-            mkey = (iv.name, iv.other_names, iv.type)
-            if mkey not in memo:
-                memo[mkey] = res.resolve_intervention(iv)
-            for match in memo[mkey]:
+            for match in memo[intervention_key(iv)]:
                 drugs.setdefault((match.intervention, match.candidates), match)
                 gkey = (row.company.casefold(), match.asset_key)
                 acc = groups.get(gkey)
