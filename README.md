@@ -9,6 +9,7 @@
 
 [![CI](https://github.com/robertkalapurackal/trialmap/actions/workflows/ci.yml/badge.svg)](https://github.com/robertkalapurackal/trialmap/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/trialmap)](https://pypi.org/project/trialmap/)
+[![PyPI Downloads](https://static.pepy.tech/personalized-badge/trialmap?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/trialmap)
 [![Python ≥ 3.10](https://img.shields.io/pypi/pyversions/trialmap)](https://pypi.org/project/trialmap/)
 [![License: Apache-2.0](https://img.shields.io/pypi/l/trialmap)](https://github.com/robertkalapurackal/trialmap/blob/main/LICENSE)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/robertkalapurackal/trialmap/badge)](https://securityscorecards.dev/viewer/?uri=github.com/robertkalapurackal/trialmap)
