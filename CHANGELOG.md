@@ -17,6 +17,14 @@ All notable changes to this project are documented here. The format follows
   CSV downloads.
 
 ### Changed
+- Drug-name lookups run in parallel: `AssetResolver(workers=8)` looks up several drugs at the
+  same time (`resolve_many()`, `resolve_interventions()`), and `build_pipeline()` and
+  `landscape()` resolve each distinct intervention once, up front. Results and their order are
+  unchanged; each resolver's rate limit still applies. ChEMBL gets at most 3 requests at once
+  (`max_concurrency`), and drugs whose lookup failed on a busy server are retried one at a time
+  after the parallel pass. CLI: `--workers N` (1 = one at a time).
+
+### Changed
 - New "Hex lens" logo and brand: README header, demo app theme (colours, fonts, sidebar logo,
   favicon, navigation icons, chart colours) and the marketing site, in light and dark mode.
   Logo files and palette are in `docs/brand/`.

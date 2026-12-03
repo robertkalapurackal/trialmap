@@ -314,8 +314,9 @@ ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
   `sponsor_classes=None` to include universities, NIH and hospitals.
 - Pass `collector=RweCollector()` to add evidence columns for the top `rwe_top` resolved drugs.
 - Without a `resolver`, no lookups are made and drugs keep their registered names. Resolving is
-  the slow part on a first run (each new name is looked up in ChEMBL and PubChem); results are
-  cached, so repeat runs are fast.
+  the slow part on a first run (each new name is looked up in ChEMBL and PubChem), so several
+  drugs are looked up at once (`AssetResolver(workers=8)`, CLI `--workers`); results are cached,
+  so repeat runs are fast.
 
 ## Command line
 

@@ -17,10 +17,11 @@ from .names import (
     normalize_key,
     split_combination,
 )
-from .resolver import AssetResolver, DrugMatch
+from .resolver import DEFAULT_WORKERS, AssetResolver, DrugMatch
 from .sources import ChemblResolver, MappingResolver, NciEvsResolver, PubChemResolver
 
 __all__ = [
+    "DEFAULT_WORKERS",
     "DRUG_INTERVENTION_TYPES",
     "AssetResolver",
     "ChemblResolver",

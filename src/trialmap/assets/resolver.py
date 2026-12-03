@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import dataclasses
 import logging
-from collections.abc import Mapping, Sequence
+import threading
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeVar
 
 import httpx
 
@@ -30,9 +32,16 @@ if TYPE_CHECKING:
 
     from typing_extensions import Self
 
-__all__ = ["AssetResolver", "DrugMatch", "drug_parts", "unresolved_match"]
+__all__ = ["DEFAULT_WORKERS", "AssetResolver", "DrugMatch", "drug_parts", "unresolved_match"]
 
 log = logging.getLogger("trialmap.assets")
+
+DEFAULT_WORKERS = 8
+"""Drugs looked up at the same time by :meth:`AssetResolver.resolve_many`. Each resolver's own
+rate limit still applies, so this only overlaps the time spent waiting for answers."""
+
+_T = TypeVar("_T")
+_R = TypeVar("_R")
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,6 +110,10 @@ class AssetResolver:
         cache: ``True`` → persistent :class:`SQLiteCache` in the user cache dir;
             ``False`` → in-memory only; or any :class:`ResolutionCache` instance.
         user_agent: passed to the default resolvers.
+        workers: how many drugs :meth:`resolve_many` and :meth:`resolve_interventions` look up
+            at the same time (default 8; 1 = one at a time). Each resolver's rate limit still
+            applies, and a resolver with a ``max_concurrency`` attribute (ChEMBL: 3) never gets
+            more requests than that at once.
 
     >>> with AssetResolver() as r:                                   # doctest: +SKIP
     ...     r.resolve("NSC 740").asset_name
@@ -113,7 +126,11 @@ class AssetResolver:
         *,
         cache: ResolutionCache | bool = True,
         user_agent: str | None = None,
+        workers: int = DEFAULT_WORKERS,
     ) -> None:
+        if workers < 1:
+            raise ValueError("workers must be at least 1")
+        self.workers = workers
         if resolvers is None:
             from .sources import ChemblResolver, PubChemResolver
 
@@ -134,6 +151,11 @@ class AssetResolver:
         else:
             self.cache = cache
         self._memo = MemoryCache()
+        self._gates: dict[str, threading.BoundedSemaphore] = {}
+        for r in self.resolvers:
+            limit = getattr(r, "max_concurrency", None)
+            if isinstance(limit, int) and limit > 0:
+                self._gates[r.name] = threading.BoundedSemaphore(limit)
 
     # ------------------------------------------------------------------ lifecycle
 
@@ -168,8 +190,13 @@ class AssetResolver:
                 if cache is not self._memo:
                     self._memo.set(resolver.name, key, value)
                 return value
+        gate = self._gates.get(resolver.name)
         try:
-            value = resolver.lookup(name)
+            if gate is None:
+                value = resolver.lookup(name)
+            else:
+                with gate:
+                    value = resolver.lookup(name)
         except (ResolverError, httpx.HTTPError, APIError) as exc:
             raise ResolverError(str(exc)) from exc
         self._memo.set(resolver.name, key, value)
@@ -218,6 +245,50 @@ class AssetResolver:
         """Resolve a study intervention to zero or more assets (see :func:`drug_parts`)."""
         matches = (self.resolve(name, others) for name, others in drug_parts(intervention))
         return [m for m in matches if m.code]
+
+    # ------------------------------------------------------------------ batches
+
+    def _map(self, fn: Callable[[_T], _R], items: Sequence[_T]) -> list[_R]:
+        if self.workers == 1 or len(items) < 2:
+            return [fn(i) for i in items]
+        with ThreadPoolExecutor(
+            max_workers=min(self.workers, len(items)), thread_name_prefix="trialmap-resolve"
+        ) as pool:
+            return list(pool.map(fn, items))
+
+    def resolve_many(self, drugs: Iterable[tuple[str, Sequence[str]]]) -> list[DrugMatch]:
+        """Resolve several drugs at once: ``[(name, other_names), ...]``.
+
+        Same results, in the same order, as calling :meth:`resolve` for each, but up to
+        ``workers`` drugs are looked up at the same time and repeated names only once. Within
+        one drug the candidates are still tried in order, so the first hit still wins.
+
+        A drug left unresolved because a resolver failed (``errors``, e.g. a busy server) is
+        looked up once more, one at a time, after the parallel pass.
+        """
+        items = [(name, tuple(others)) for name, others in drugs]
+        unique = list(dict.fromkeys(items))
+        results = self._map(lambda item: self.resolve(item[0], item[1]), unique)
+        if self.workers > 1:
+            for i, m in enumerate(results):
+                if m.errors and not m.resolved:
+                    log.info("retrying %r after %s failed", m.intervention, ", ".join(m.errors))
+                    results[i] = self.resolve(*unique[i])
+        by_item = dict(zip(unique, results, strict=True))
+        return [by_item[item] for item in items]
+
+    def resolve_interventions(
+        self, interventions: Iterable[Intervention | Mapping[str, Any]]
+    ) -> list[list[DrugMatch]]:
+        """:meth:`resolve_intervention` for each intervention, looked up in parallel."""
+        parts = [drug_parts(iv) for iv in interventions]
+        flat = self.resolve_many(p for ps in parts for p in ps)
+        out: list[list[DrugMatch]] = []
+        i = 0
+        for ps in parts:
+            out.append([m for m in flat[i : i + len(ps)] if m.code])
+            i += len(ps)
+        return out
 
 
 def drug_parts(intervention: Intervention | Mapping[str, Any]) -> list[tuple[str, tuple[str, ...]]]:

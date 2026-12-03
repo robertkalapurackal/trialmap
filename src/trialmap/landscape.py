@@ -27,17 +27,17 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
 from .assets.names import normalize_key
-from .assets.resolver import AssetResolver, DrugMatch, drug_parts, unresolved_match
+from .assets.resolver import AssetResolver, DrugMatch
 from .client import CTGovClient
 from .companies import Company, TrialSponsor, companies_for_keywords, trials_for_companies
 from .enums import AgencyClass
 from .frame import require_pandas
-from .pipeline import PHASE_ORDER
+from .pipeline import PHASE_ORDER, intervention_key, resolve_all
 
 if TYPE_CHECKING:
     import pandas as pd
 
-    from .models import Intervention, Study
+    from .models import Study
     from .query import StudyQuery
     from .rwe import RweCollector, RweProfile
 
@@ -365,16 +365,9 @@ class Landscape:
 # -------------------------------------------------------------------- building
 
 
-def _unresolved(iv: Intervention) -> list[DrugMatch]:
-    matches = (unresolved_match(name, others) for name, others in drug_parts(iv))
-    return [m for m in matches if m.code]
-
-
 def _facts(trials: Iterable[TrialSponsor], resolver: AssetResolver | None) -> list[LandscapeRow]:
-    resolve: Callable[[Intervention], list[DrugMatch]] = (
-        resolver.resolve_intervention if resolver is not None else _unresolved
-    )
-    memo: dict[tuple[str, tuple[str, ...], str | None], list[DrugMatch]] = {}
+    trials = list(trials)
+    memo = resolve_all(trials, resolver)
     names: dict[str, str] = {}  # drug key -> first name seen, so labels stay consistent
     out: list[LandscapeRow] = []
     seen: set[tuple[str, str, str, str]] = set()
@@ -385,10 +378,7 @@ def _facts(trials: Iterable[TrialSponsor], resolver: AssetResolver | None) -> li
             continue
         matches: list[DrugMatch] = []
         for iv in study.interventions:
-            key = (iv.name, iv.other_names, iv.type)
-            if key not in memo:
-                memo[key] = resolve(iv)
-            matches.extend(memo[key])
+            matches.extend(memo[intervention_key(iv)])
         drugs: list[tuple[str, str, DrugMatch | None]] = []
         for m in matches:
             k = normalize_key(m.asset_name)
