@@ -82,6 +82,9 @@ class ChemblResolver(_HttpResolver):
 
     name = "chembl"
     base_url = "https://www.ebi.ac.uk/chembl/api/data"
+    max_concurrency = 3
+    """ChEMBL returns errors and timeouts under heavier parallel load, so :class:`AssetResolver`
+    sends it at most this many requests at once."""
     _ONLY = (
         "molecule_chembl_id,pref_name,max_phase,molecule_type,molecule_hierarchy,molecule_synonyms"
     )

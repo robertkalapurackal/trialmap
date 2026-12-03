@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import dataclasses
 import logging
+import threading
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -111,7 +112,8 @@ class AssetResolver:
         user_agent: passed to the default resolvers.
         workers: how many drugs :meth:`resolve_many` and :meth:`resolve_interventions` look up
             at the same time (default 8; 1 = one at a time). Each resolver's rate limit still
-            applies.
+            applies, and a resolver with a ``max_concurrency`` attribute (ChEMBL: 3) never gets
+            more requests than that at once.
 
     >>> with AssetResolver() as r:                                   # doctest: +SKIP
     ...     r.resolve("NSC 740").asset_name
@@ -149,6 +151,11 @@ class AssetResolver:
         else:
             self.cache = cache
         self._memo = MemoryCache()
+        self._gates: dict[str, threading.BoundedSemaphore] = {}
+        for r in self.resolvers:
+            limit = getattr(r, "max_concurrency", None)
+            if isinstance(limit, int) and limit > 0:
+                self._gates[r.name] = threading.BoundedSemaphore(limit)
 
     # ------------------------------------------------------------------ lifecycle
 
@@ -183,8 +190,13 @@ class AssetResolver:
                 if cache is not self._memo:
                     self._memo.set(resolver.name, key, value)
                 return value
+        gate = self._gates.get(resolver.name)
         try:
-            value = resolver.lookup(name)
+            if gate is None:
+                value = resolver.lookup(name)
+            else:
+                with gate:
+                    value = resolver.lookup(name)
         except (ResolverError, httpx.HTTPError, APIError) as exc:
             raise ResolverError(str(exc)) from exc
         self._memo.set(resolver.name, key, value)
@@ -250,10 +262,18 @@ class AssetResolver:
         Same results, in the same order, as calling :meth:`resolve` for each, but up to
         ``workers`` drugs are looked up at the same time and repeated names only once. Within
         one drug the candidates are still tried in order, so the first hit still wins.
+
+        A drug left unresolved because a resolver failed (``errors``, e.g. a busy server) is
+        looked up once more, one at a time, after the parallel pass.
         """
         items = [(name, tuple(others)) for name, others in drugs]
         unique = list(dict.fromkeys(items))
         results = self._map(lambda item: self.resolve(item[0], item[1]), unique)
+        if self.workers > 1:
+            for i, m in enumerate(results):
+                if m.errors and not m.resolved:
+                    log.info("retrying %r after %s failed", m.intervention, ", ".join(m.errors))
+                    results[i] = self.resolve(*unique[i])
         by_item = dict(zip(unique, results, strict=True))
         return [by_item[item] for item in items]
 

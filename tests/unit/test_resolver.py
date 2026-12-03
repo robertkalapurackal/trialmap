@@ -233,3 +233,23 @@ def test_resolve_interventions_groups_per_intervention() -> None:
 def test_workers_must_be_positive() -> None:
     with pytest.raises(ValueError, match="workers"):
         AssetResolver([Fake("f", {})], cache=False, workers=0)
+
+
+def test_max_concurrency_caps_one_resolver() -> None:
+    slow = SlowFake("slow", TABLE)
+    slow.max_concurrency = 2  # type: ignore[attr-defined]
+    resolver = AssetResolver([slow], cache=False, workers=8)
+    assert all(m.resolved for m in resolver.resolve_many((n, ()) for n in TABLE))
+    assert slow.peak == 2
+
+
+def test_failed_lookups_are_retried_after_the_parallel_pass() -> None:
+    flaky = Fake("flaky", TABLE, fail=3)  # the first 3 lookups fail (busy server)
+    resolver = AssetResolver([flaky], cache=False, workers=4)
+    matches = resolver.resolve_many((n, ()) for n in TABLE)
+    assert all(m.resolved for m in matches)
+    assert not any(m.errors for m in matches)
+    # no retry pass when looking up one at a time: the failure is reported instead
+    one = AssetResolver([Fake("flaky", TABLE, fail=1)], cache=False, workers=1)
+    first = one.resolve_many([("DRUG-0", ())])[0]
+    assert (first.resolved, first.errors) == (False, ("flaky",))
