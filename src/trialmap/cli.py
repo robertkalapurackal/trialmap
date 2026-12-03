@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Command-line interface: ``trialmap trials | resolve | rwe | cache``.
+"""Command-line interface: ``trialmap trials | landscape | resolve | rwe | cache``.
 
 Writes CSV or JSON with the standard library only (pandas is not needed).
 """
@@ -30,6 +30,7 @@ from .assets import (
 from .client import CTGovClient
 from .companies import Company, companies_for_keywords, trials_for_companies
 from .exceptions import TrialmapError
+from .landscape import DIMENSIONS, MEASURES, SEARCH_BY, landscape
 from .pipeline import build_pipeline
 from .rwe import (
     CtgovObservationalSource,
@@ -56,6 +57,8 @@ examples:
   trialmap trials --companies "National Cancer Institute" "Mayo Clinic" --out nci
   trialmap trials --companies-file companies.txt --format json
   trialmap trials --keywords '"Atopic Dermatitis" OR Eczema' --field cond --max-studies 500
+  trialmap landscape '"atopic dermatitis"' --by disease --pivot company,phase
+  trialmap landscape "Novartis | Novartis Pharmaceuticals" --by company --rwe --out novartis
   trialmap resolve "NSC 740" 10-1074 triapine
   trialmap rwe methotrexate bevacizumab
   trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
@@ -211,6 +214,92 @@ def cmd_trials(args: argparse.Namespace) -> int:
     return 0
 
 
+def print_table(rows: list[dict[str, Any]], file: Any = None) -> None:
+    """Aligned plain-text table (for --pivot)."""
+    if not rows:
+        return
+    cols = list(rows[0])
+    cells = [[str(c) for c in cols]] + [
+        ["" if r.get(c) is None else str(r[c]) for c in cols] for r in rows
+    ]
+    widths = [max(len(row[i]) for row in cells) for i in range(len(cols))]
+    for n, row in enumerate(cells):
+        line = "  ".join(
+            v.ljust(widths[i]) if i == 0 else v.rjust(widths[i]) for i, v in enumerate(row)
+        )
+        print(line.rstrip(), file=file or sys.stdout)
+        if n == 0:
+            print("  ".join("-" * w for w in widths), file=file or sys.stdout)
+
+
+def cmd_landscape(args: argparse.Namespace) -> int:
+    if args.rwe and args.no_resolve:
+        raise SystemExit("--rwe needs drug names: drop --no-resolve")
+    pivot_dims: list[str] = []
+    if args.pivot:
+        pivot_dims = [d.strip() for d in args.pivot.split(",") if d.strip()]
+        bad = [d for d in pivot_dims if d not in DIMENSIONS]
+        if bad or not 1 <= len(pivot_dims) <= 2:
+            raise SystemExit(f"--pivot takes ROWS or ROWS,COLUMNS from: {', '.join(DIMENSIONS)}")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    with CTGovClient(user_agent=args.user_agent) as ct:
+        resolver = None if args.no_resolve else make_resolver(args)
+        collector = make_collector(args) if args.rwe else None
+        try:
+            result = landscape(
+                args.query,
+                by=args.by,
+                client=ct,
+                resolver=resolver,
+                collector=collector,
+                rwe_top=args.rwe_top,
+                max_studies=args.max_studies,
+                sponsor_classes=None if args.all_sponsors else ("INDUSTRY",),
+            )
+        finally:
+            if resolver is not None:
+                resolver.close()
+            if collector is not None:
+                collector.close()
+
+    if not result.rows:
+        print("No matching trials.", file=sys.stderr)
+        return 1
+
+    ext = args.format
+    paths = {
+        "landscape": Path(f"{out}_landscape.{ext}"),
+        "drugs": Path(f"{out}_drugs.{ext}"),
+        "trials": Path(f"{out}_trials.{ext}"),
+    }
+    write_rows(result.to_rows(), paths["landscape"], ext)
+    write_rows(result.drug_rows(), paths["drugs"], ext)
+    write_rows(result.trial_rows(), paths["trials"], ext)
+
+    summary = result.summary()
+    print(
+        "  ".join(f"{k.replace('_', ' ')}: {v}" for k, v in summary.items()),
+        file=sys.stderr,
+    )
+    for name, path in paths.items():
+        print(f"{name} -> {path}", file=sys.stderr)
+
+    if pivot_dims:
+        table = result.pivot(
+            pivot_dims[0],
+            pivot_dims[1] if len(pivot_dims) > 1 else None,
+            measure=args.measure,
+            top=args.top,
+        )
+        pivot_path = Path(f"{out}_pivot.{ext}")
+        write_rows(table, pivot_path, ext)
+        print(f"pivot -> {pivot_path}\n", file=sys.stderr)
+        print_table(table)
+    return 0
+
+
 def cmd_resolve(args: argparse.Namespace) -> int:
     with make_resolver(args) as resolver:
         matches = [resolver.resolve(name) for name in args.names]
@@ -344,6 +433,53 @@ def build_parser() -> argparse.ArgumentParser:
     _add_resolver_options(p)
     _add_rwe_options(p, with_no_cache=False)
     p.set_defaults(func=cmd_trials)
+
+    p = sub.add_parser(
+        "landscape",
+        help="one search across trials, companies, drugs and evidence, as one pivotable table",
+        epilog=EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    p.add_argument(
+        "query",
+        help='what to search, e.g. \'"atopic dermatitis"\'; for --by company: "Name | alias"',
+    )
+    p.add_argument(
+        "--by",
+        choices=list(SEARCH_BY),
+        default="keyword",
+        help="keyword=all text, disease=conditions, drug=interventions, company=sponsors",
+    )
+    p.add_argument("--max-studies", type=int, default=200, metavar="N", help="default: %(default)s")
+    p.add_argument(
+        "--all-sponsors", action="store_true", help="keep academic/NIH sponsors, not only INDUSTRY"
+    )
+    p.add_argument("--no-resolve", action="store_true", help="skip drug → asset lookups")
+    p.add_argument("--rwe", action="store_true", help="add real-world evidence for the top drugs")
+    p.add_argument(
+        "--rwe-top",
+        type=int,
+        default=25,
+        metavar="N",
+        help="drugs to look up (default: %(default)s)",
+    )
+    p.add_argument(
+        "--pivot",
+        metavar="ROWS[,COLS]",
+        help=f"print and write a pivot table; dimensions: {', '.join(DIMENSIONS)}",
+    )
+    p.add_argument(
+        "--measure",
+        choices=list(MEASURES),
+        default="trials",
+        help="pivot measure (default: trials)",
+    )
+    p.add_argument("--top", type=int, metavar="N", help="pivot: keep only the N largest rows")
+    p.add_argument("--format", choices=["csv", "json"], default="csv")
+    p.add_argument("--out", default="trialmap", help="output prefix (default: %(default)s)")
+    _add_resolver_options(p)
+    _add_rwe_options(p, with_no_cache=False)
+    p.set_defaults(func=cmd_landscape)
 
     p = sub.add_parser("resolve", help="resolve drug codes/names to assets")
     p.add_argument("names", nargs="+", metavar="NAME")
