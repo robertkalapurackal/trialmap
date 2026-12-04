@@ -35,6 +35,7 @@ NAV_ICONS = {
     "pipeline": ":material/align_horizontal_left:",
     "rwe": ":material/insights:",
     "landscape": ":material/grid_view:",
+    "patents": ":material/shield:",
 }
 
 _STROKE = (

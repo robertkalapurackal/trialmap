@@ -114,6 +114,7 @@ ignore = [
 "tests/**" = ["PLC0415", "S101"]
 "src/trialmap/models/_raw.py" = ["E501"]
 "src/trialmap/enums.py" = ["E501"]
+"tests/unit/test_regulatory.py" = ["E501"]  # verbatim FDA rows
 
 [tool.mypy]
 python_version = "3.10"

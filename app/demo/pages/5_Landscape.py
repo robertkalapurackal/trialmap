@@ -15,13 +15,16 @@ import time
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from utils.brand import BLUE, BLUE_LIGHT, BLUE_MID, FAVICON, NAVY, TEAL
+from utils.brand import BLUE, BLUE_LIGHT, BLUE_MID, FAVICON, MUTED, NAVY, TEAL
 from utils.db import connect, record
+from utils.fda import load_books
 
 from trialmap import CTGovClient
 from trialmap.assets import AssetResolver, ChemblResolver, PubChemResolver
 from trialmap.exceptions import TrialmapError
 from trialmap.landscape import DIMENSIONS, MEASURES, Landscape, landscape
+from trialmap.loe import GROUP_LABELS
+from trialmap.rwe import FdaExclusivitySource, RweCollector
 
 st.set_page_config(page_title="Landscape · trialmap", page_icon=FAVICON, layout="wide")
 
@@ -73,6 +76,13 @@ with st.sidebar:
         "Add real-world evidence", value=False, disabled=not resolve, help="Needs drug names."
     )
     rwe_top = st.slider("Drugs to look up", 5, 50, 10, 5, disabled=not (with_rwe and resolve))
+    with_patents = st.checkbox(
+        "Add US patents & exclusivity",
+        value=True,
+        disabled=not resolve,
+        help="FDA Orange and Purple Books, for every resolved drug. Local lookups after a "
+        "one-off ~2 MB download. Enables the Loss of exclusivity tab.",
+    )
     use_cache = st.checkbox("Use disk cache", value=True)
 
 by, placeholder = MODES[mode]
@@ -143,6 +153,15 @@ if run:
                 resolver.close()
             if collector is not None:
                 collector.close()
+        if with_patents and resolve:
+            st.write("Looking up US patents and exclusivity (FDA Orange and Purple Books)…")
+            try:
+                ob, pb = load_books()
+                source = FdaExclusivitySource(orange_book=ob, purple_book=pb)
+                with RweCollector([source], cache=False) as patent_collector:
+                    result = result.add_evidence(patent_collector, include_unresolved=True)
+            except TrialmapError as exc:
+                st.warning(f"Patent data unavailable: {exc}")
         elapsed = int((time.monotonic() - t0) * 1000)
         summary = result.summary()
         status.update(
@@ -157,7 +176,13 @@ if run:
     record(
         db,
         "landscape",
-        {"query": query, "by": by, "max_studies": max_studies, "rwe": bool(collector)},
+        {
+            "query": query,
+            "by": by,
+            "max_studies": max_studies,
+            "rwe": bool(collector),
+            "patents": with_patents and resolve,
+        },
         summary["trials"],
         elapsed,
     )
@@ -189,8 +214,8 @@ if "fda_approved" in summary:
 for col, (label, value) in zip(st.columns(len(tiles)), tiles, strict=True):
     col.metric(label, f"{value:,}")
 
-tab_pivot, tab_tree, tab_drugs, tab_trials, tab_rows = st.tabs(
-    ["Pivot", "Treemap", "Drugs", "Trials", "All rows"]
+tab_pivot, tab_tree, tab_loe, tab_drugs, tab_trials, tab_rows = st.tabs(
+    ["Pivot", "Treemap", "Loss of exclusivity", "Drugs", "Trials", "All rows"]
 )
 
 # ── pivot ─────────────────────────────────────────────────────────────────────
@@ -260,6 +285,97 @@ with tab_tree:
         fig.update_layout(margin={"l": 0, "r": 0, "t": 10, "b": 0}, height=560)
         st.plotly_chart(fig, width="stretch")
         st.caption("Company → drug, sized by number of trials. Top 25 companies by trials.")
+
+# ── loss of exclusivity ───────────────────────────────────────────────────────
+with tab_loe:
+    if not any(p.get("fda_exclusivity") for p in ls.evidence.values()):
+        st.info(
+            "Tick **Add US patents & exclusivity** in the sidebar (it needs drug names "
+            "resolved) and run the search again."
+        )
+    else:
+        c1, c2 = st.columns([2, 3])
+        years = c1.slider("Losing protection within (years)", 1, 10, 3)
+        basis = c2.radio(
+            "Date used",
+            ["core", "protected_until"],
+            horizontal=True,
+            format_func={
+                "core": "Core: substance patent / 12-year exclusivity",
+                "protected_until": "Latest listed protection of any kind",
+            }.get,
+            help="Core is when generics or biosimilars are usually expected. The latest date "
+            "adds formulation, method-of-use and orphan protection, which can often be "
+            "worked around.",
+        )
+        report = ls.loe_report(years, basis=basis)  # type: ignore[arg-type]
+        s = report.summary()
+        t = st.columns(4)
+        t[0].metric(f"Lose protection by {report.cutoff[:4]}", s["expiring"])
+        t[1].metric("Phase 3 challengers", s["challengers"])
+        t[2].metric("Already facing generics", s["already_open"])
+        t[3].metric("Protected longer", s["protected"])
+
+        dated = [d for d in report.drugs if d.date and d.group != "already_open"]
+        if dated:
+            chart = pd.DataFrame(
+                [{"drug": d.drug, "date": d.date, "group": GROUP_LABELS[d.group],
+                  "brands": d.brand_names, "trials": d.n_trials} for d in dated]
+            )  # fmt: skip
+            chart["date"] = pd.to_datetime(chart["date"])
+            fig = px.scatter(
+                chart,
+                x="date",
+                y="drug",
+                color="group",
+                size="trials",
+                size_max=22,
+                hover_data={"brands": True, "trials": True, "group": False, "drug": False},
+                color_discrete_map={
+                    GROUP_LABELS["expiring"]: TEAL,
+                    GROUP_LABELS["protected"]: BLUE_MID,
+                },
+                labels={"date": "", "drug": "", "group": ""},
+            )
+            for when, label in ((report.today, "today"), (report.cutoff, "window ends")):
+                fig.add_vline(x=pd.Timestamp(when), line_dash="dot", line_color=MUTED)
+                fig.add_annotation(x=pd.Timestamp(when), y=1.04, yref="paper", text=label,
+                                   showarrow=False, font={"color": MUTED})  # fmt: skip
+            fig.update_layout(
+                height=140 + 32 * len(chart),
+                margin={"l": 0, "r": 0, "t": 30, "b": 0},
+                legend={"orientation": "h", "y": -0.15},
+                plot_bgcolor="white",
+            )
+            fig.update_xaxes(gridcolor=BLUE_LIGHT)
+            st.plotly_chart(fig, width="stretch")
+            st.caption("Approved drugs in this landscape, by protection date; size = trials.")
+
+        drugs_df, challengers_df = report.to_frames()
+        st.markdown(f"**Approved drugs ({len(drugs_df)})**")
+        drugs_df["group"] = drugs_df["group"].map(GROUP_LABELS)
+        st.dataframe(drugs_df, hide_index=True, width="stretch")
+        st.markdown(f"**Phase 3 challengers, not approved in the US ({len(challengers_df)})**")
+        st.dataframe(challengers_df, hide_index=True, width="stretch")
+        if report.not_checked:
+            st.caption(
+                f"Not checked against FDA data: {', '.join(report.not_checked)}. They are in "
+                "neither table."
+            )
+        st.caption(
+            "A challenger is in phase 3 (active or completed) for this search; the same "
+            "disease is not the same mechanism. Dates come from listed patents and "
+            "exclusivities, without litigation or settlements: estimates, not forecasts."
+        )
+        d1, d2 = st.columns(2)
+        for col, label, frame, name in (
+            (d1, "Download approved drugs (CSV)", drugs_df, "loe_drugs"),
+            (d2, "Download challengers (CSV)", challengers_df, "loe_challengers"),
+        ):
+            buf = io.StringIO()
+            frame.to_csv(buf, index=False)
+            col.download_button(label, buf.getvalue().encode(),
+                                file_name=f"trialmap_{name}.csv", mime="text/csv")  # fmt: skip
 
 # ── drugs ─────────────────────────────────────────────────────────────────────
 with tab_drugs:

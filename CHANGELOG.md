@@ -7,6 +7,27 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `trialmap.regulatory`: US patents and exclusivities from FDA's own data. `OrangeBook`
+  (small molecules: listed patents, with pediatric extensions merged, exclusivities and
+  generics) and `PurpleBook` (biologics: 12-year reference-product and orphan exclusivity,
+  biosimilars and interchangeables). Monthly bulk files are downloaded on first use, kept for
+  30 days and searched locally; an older copy is used if a refresh fails. `.protection(drug)`
+  accepts an INN, a salt form or a brand name. Both Purple Book layouts FDA has published are
+  read.
+- `trialmap.rwe.FdaExclusivitySource` (`fda_exclusivity`): the same data as evidence columns
+  (`protected_until`, `substance_patent_expiry`, `n_generics`, `n_biosimilars`...) for
+  `RweCollector`, `pipeline_rwe()` and `landscape()`. Opt-in.
+- CLI: `trialmap patents DRUG...` (`--json`, `--refresh`, `--combinations`), `patents` in
+  `--rwe-sources`, and the FDA files in `trialmap cache info|clear`.
+- `trialmap.loe`: `loe_report(landscape, within_years)` groups a landscape's approved drugs by
+  when their US protection ends (`expiring`, `already_open`, `protected`, `no_date`) and lists
+  the phase 3 drugs not yet approved in the US as challengers. `basis="core"` (substance
+  patent / 12-year exclusivity) or `"protected_until"`. Also `Landscape.loe_report()`.
+- `Landscape.add_evidence(collector, top=None, include_unresolved=False)` adds evidence after
+  the search, keeping what was collected before; `landscape(collector=...)` now uses it.
+- CLI: `trialmap landscape --patents` and `--loe-within YEARS` (`--loe-basis`).
+- Demo app: a Patents & Exclusivity page, and on the Landscape page an "Add US patents &
+  exclusivity" option with a Loss of exclusivity tab.
 - `trialmap.landscape`: one search (keyword, disease, drug or company) joined across trials,
   companies, drugs and, optionally, real-world evidence, as one row per trial × company × drug.
   `Landscape.summary()`, `.pivot(rows, columns, measure)`, `.drug_rows()`, `.trial_rows()`,
@@ -32,6 +53,9 @@ All notable changes to this project are documented here. The format follows
   and comparison-table colours from the brand palette (all text at WCAG AA in light and dark).
 
 ### Fixed
+- `Landscape.summary()["fda_approved"]` counted only openFDA approvals and showed 0 when only
+  other evidence was collected; it now also counts drugs in the Orange or Purple Book, and is
+  left out when neither source was used.
 - Demo app, Real-World Evidence page: the observational-studies tile always showed 0 because it
   read a metric name the library doesn't return (`n_observational` instead of `n_studies`). It
   now shows the study count, with the number still active.

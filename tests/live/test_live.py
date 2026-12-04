@@ -6,10 +6,13 @@ returning something different, a renamed field.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from trialmap import CTGovClient
 from trialmap.assets import AssetResolver
+from trialmap.regulatory import OrangeBook, PurpleBook
 from trialmap.rwe import RweCollector
 
 pytestmark = [pytest.mark.live, pytest.mark.block_network(allowed_hosts=[".*"])]
@@ -38,3 +41,16 @@ def test_rwe_sources_answer() -> None:
     approvals = profile.get("fda_approvals")
     assert approvals is not None
     assert approvals.metrics["approved_us"] is True
+
+
+def test_fda_books_download_and_parse(tmp_path: Path) -> None:
+    """FDA has changed the Purple Book's columns and date format before; this catches the
+    next change, and a block of automated downloads."""
+    ob = OrangeBook.load(tmp_path / "orangebook.zip")
+    assert len(ob.products("upadacitinib")) > 0
+    assert ob.protection("upadacitinib").substance_patent_expiry is not None
+    pb = PurpleBook.load(tmp_path / "purplebook.csv")
+    humira = pb.protection("adalimumab")
+    assert humira.applications == ("BLA125057",)
+    assert humira.n_biosimilars >= 5
+    assert pb.protection("dupilumab").first_licensure == "2017-03-28"

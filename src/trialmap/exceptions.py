@@ -35,6 +35,11 @@ class ResolverError(TrialmapError):
     and never cached as a miss."""
 
 
+class DownloadError(TrialmapError):
+    """A bulk data file (Orange Book, Purple Book) could not be downloaded or read, and no
+    earlier copy is cached. Download it by hand and load it from the file instead."""
+
+
 class EvidenceError(TrialmapError):
     """A real-world-evidence source failed transiently (network, 5xx, rate limit). Never
     cached; the next collection tries again."""
