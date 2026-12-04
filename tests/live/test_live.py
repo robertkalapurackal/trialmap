@@ -14,6 +14,7 @@ from trialmap import CTGovClient
 from trialmap.assets import AssetResolver
 from trialmap.regulatory import OrangeBook, PurpleBook
 from trialmap.rwe import RweCollector
+from trialmap.targets import OpenTargetsClient
 
 pytestmark = [pytest.mark.live, pytest.mark.block_network(allowed_hosts=[".*"])]
 
@@ -54,3 +55,16 @@ def test_fda_books_download_and_parse(tmp_path: Path) -> None:
     assert humira.applications == ("BLA125057",)
     assert humira.n_biosimilars >= 5
     assert pb.protection("dupilumab").first_licensure == "2017-03-28"
+
+
+def test_open_targets_schema() -> None:
+    """Open Targets renamed fields in 2026 (knownDrugs, maximumClinicalTrialPhase); this
+    catches the next rename."""
+    with OpenTargetsClient() as ot:
+        dupilumab = ot.drug("dupilumab")
+        assert dupilumab is not None
+        assert "IL4R" in dupilumab.target_symbols
+        il13 = ot.find_target("IL-13")
+        assert il13 is not None
+        assert il13.symbol == "IL13"
+        assert "LEBRIKIZUMAB" in [d.name for d in ot.target_drugs(il13)]

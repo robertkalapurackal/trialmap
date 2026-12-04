@@ -378,6 +378,49 @@ ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
   drugs are looked up at once (`AssetResolver(workers=8)`, CLI `--workers`); results are cached,
   so repeat runs are fast.
 
+### Targets: search by mechanism, pivot by target
+
+`trialmap.targets` adds drug targets and mechanisms of action from the
+[Open Targets Platform](https://platform.opentargets.org/), in both directions:
+
+```python
+from trialmap.targets import OpenTargetsClient
+
+with OpenTargetsClient() as ot:
+    ot.drug("dupilumab").target_symbols  # ('IL4R',)
+    il13 = ot.find_target("IL-13")  # symbol, name or Ensembl ID
+    [d.name for d in ot.target_drugs(il13)]  # ['LEBRIKIZUMAB', 'TRALOKINUMAB', 'CENDAKIMAB', ...]
+```
+
+Search trials by target, optionally for one disease, and pivot by target:
+
+```python
+ls = landscape("IL13", by="target", condition='"atopic dermatitis"', resolver=resolver)
+with RweCollector([MechanismSource()], cache=False) as targets:
+    ls = ls.add_evidence(targets, include_unresolved=True)  # a few batched requests
+ls.pivot("target", "phase")
+```
+
+```console
+$ trialmap target JAK1  # every drug and candidate acting on JAK1
+$ trialmap landscape IL13 --by target --condition '"atopic dermatitis"' --pivot target,phase
+target IL13 (interleukin 13): 7 drugs known: lebrikizumab, tralokinumab, cendakimab, ...
+target            PHASE1  PHASE2  PHASE3  PHASE4  (not given)  total
+----------------  ------  ------  ------  ------  -----------  -----
+IL13                   1       7      29       4            2     43
+(no target data)       0       3       4       0            0      7
+```
+
+- A target search finds every drug Open Targets lists for the target and searches trial
+  interventions for their names, synonyms and research codes (`CC-93538` for cendakimab).
+  The trials also list the other drugs given in them (comparators, background therapy), so
+  pivot by `target` to tell them apart.
+- Names are matched exactly, never guessed: "insulin" matches eight insulins, so it gets no
+  targets. Very new drugs often have no recorded mechanism yet (`n_targets=0`).
+- `MechanismSource` (`mechanism` in `--rwe-sources`) adds `mechanism_targets`,
+  `mechanism_description`, `mechanism_action_types`... as evidence columns; `--targets` on
+  `trialmap landscape` adds them for every drug.
+
 ### Loss of exclusivity: who loses protection, and who is ready to replace them
 
 Add patent evidence to a landscape and ask which approved drugs lose US protection in the next
@@ -419,6 +462,10 @@ TLL-018                  1  NOT_YET_RECRUITING 1          2026  Hangzhou Highlig
 - A challenger is a drug in phase 3 for *this search*. The same disease is not the same
   mechanism, and a name that could not be resolved (a code, or a garbled name) is listed as
   given.
+- With target evidence (`--targets`, or `MechanismSource`), every drug gets its `targets` and
+  every challenger `same_target_as`: the approved drugs it shares a target with, those losing
+  protection first. `same_target_only=True` (`--same-target-only`) keeps only challengers
+  that share a target with a drug losing protection.
 - The Landscape page of the demo app has the same report as a **Loss of exclusivity** tab.
 
 ## Command line
@@ -507,6 +554,7 @@ governed by each provider's terms:
 | [NCI Thesaurus / EVS](https://evs.nci.nih.gov/) (NCI) | optional resolver | NCIt is published under CC BY 4.0. Attribute NCI. |
 | [openFDA](https://open.fda.gov/terms/) (U.S. FDA) | approvals, labels, FAERS adverse events | Public domain (see the [openFDA licence](https://open.fda.gov/license/)). The data is unvalidated: don't use it for medical decisions, and don't imply FDA endorsement. ≤ 240 requests/minute without a key. |
 | [Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) and [Purple Book](https://purplebooksearch.fda.gov/) (U.S. FDA) | patents, exclusivities, generics, biosimilars | Public domain. Monthly bulk files, downloaded on first use and kept 30 days. Listed patents only; don't use the dates as legal advice. |
+| [Open Targets Platform](https://platform.opentargets.org/) (EMBL-EBI and partners) | drug targets and mechanisms | CC0. Mechanisms come from ChEMBL: attribute ChEMBL when you publish them. |
 | [PubMed / E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25497/) (NCBI) | RWE publication counts | NCBI usage policy: ≤ 3 requests/second without a key (10 with one). Only counts and PMIDs are read; article text belongs to its publishers. |
 
 **DrugBank** is not used, and must not be bundled with this package: its licence forbids

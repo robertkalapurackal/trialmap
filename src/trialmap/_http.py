@@ -80,7 +80,8 @@ def parse_retry_after(value: str | None, *, now: float | None = None) -> float |
 class HttpClient:
     """Thin wrapper around :class:`httpx.Client` used by the API client and every resolver.
 
-    Only idempotent requests are retried (GET, plus PubChem's read-only POST lookups).
+    Only idempotent requests are retried (GET, plus read-only POST lookups: PubChem, and
+    GraphQL queries to Open Targets).
 
     Args:
         base_url: prefix for relative paths.
@@ -156,6 +157,7 @@ class HttpClient:
         *,
         params: Mapping[str, str] | None = None,
         data: Mapping[str, str] | None = None,
+        json: Any = None,
         headers: Mapping[str, str] | None = None,
         ok_statuses: frozenset[int] = frozenset(),
     ) -> httpx.Response:
@@ -171,7 +173,7 @@ class HttpClient:
             response: httpx.Response | None = None
             try:
                 response = self._client.request(
-                    method, url, params=params, data=data, headers=headers
+                    method, url, params=params, data=data, json=json, headers=headers
                 )
             except RETRY_EXCEPTIONS as exc:
                 if attempt >= self.max_retries:

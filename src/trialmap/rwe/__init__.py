@@ -15,7 +15,8 @@ adverse-event reports (openFDA) and PubMed publication counts. Adverse-event rep
 signals, not rates: see :mod:`trialmap.rwe.sources`.
 
 Opt-in: :class:`FdaExclusivitySource`, US patents and exclusivities from the FDA Orange and
-Purple Books (see :mod:`trialmap.regulatory`).
+Purple Books (see :mod:`trialmap.regulatory`), and :class:`MechanismSource`, targets and
+mechanisms of action from Open Targets (see :mod:`trialmap.targets`).
 """
 
 from .base import Evidence, EvidenceSource, Scalar
@@ -27,6 +28,7 @@ from .cache import (
 )
 from .collector import PipelineRwe, RweCollector, RweProfile, pipeline_rwe
 from .exclusivity import FdaExclusivitySource
+from .mechanism import MechanismSource
 from .sources import (
     RWE_FILTER,
     CtgovObservationalSource,
@@ -44,6 +46,7 @@ __all__ = [
     "FdaAdverseEventsSource",
     "FdaApprovalsSource",
     "FdaExclusivitySource",
+    "MechanismSource",
     "MemoryEvidenceCache",
     "PipelineRwe",
     "PubMedSource",

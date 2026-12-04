@@ -17,8 +17,12 @@ It needs a :class:`~trialmap.landscape.Landscape` with patent evidence
     report.to_csv("ad")  # ad_loe_drugs.csv, ad_loe_challengers.csv
 
 "Same disease" is not "same mechanism": a challenger is a drug in phase 3 for the landscape's
-search, not necessarily a like-for-like replacement. The dates are estimates from listed
-patents and exclusivities; litigation and settlements are not in FDA's data.
+search, not necessarily a like-for-like replacement. Add mechanism evidence
+(:class:`~trialmap.rwe.MechanismSource`) and each drug gets its targets, and each challenger
+``same_target_as``: the approved drugs it competes with most directly.
+
+The dates are estimates from listed patents and exclusivities; litigation and settlements are
+not in FDA's data.
 """
 
 from __future__ import annotations
@@ -27,7 +31,7 @@ import csv
 import datetime as dt
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -93,6 +97,7 @@ class LoeDrug:
     n_trials: int
     highest_phase: str | None
     companies: str
+    targets: str = ""
 
     def to_row(self) -> dict[str, Scalar]:
         return {f: getattr(self, f) for f in self.__slots__}
@@ -108,6 +113,9 @@ class Challenger:
             (``add_evidence(..., include_unresolved=True)``) so that an unresolved brand name
             of an approved drug drops out.
         statuses: trial statuses with counts, ``"RECRUITING 3; COMPLETED 1"``.
+        targets: gene symbols, when mechanism evidence was collected.
+        same_target_as: approved drugs in the landscape that share a target, those losing
+            protection in the window first (``"dupilumab (expiring); ..."``).
     """
 
     drug: str
@@ -119,6 +127,8 @@ class Challenger:
     latest_start_year: str | None
     nct_ids: str
     checked: bool
+    targets: str = ""
+    same_target_as: str = ""
 
     def to_row(self) -> dict[str, Scalar]:
         return {f: getattr(self, f) for f in self.__slots__}
@@ -218,6 +228,7 @@ def loe_report(
     basis: Basis = "core",
     phases: Iterable[str] = ("PHASE3",),
     statuses: Iterable[str] | None = (*ACTIVE_STATUSES, "COMPLETED"),
+    same_target_only: bool = False,
     today: dt.date | None = None,
 ) -> LoeReport:
     """Approved drugs losing US protection within ``within_years``, and the phase 3
@@ -234,6 +245,8 @@ def loe_report(
         phases: a trial counts when any of its phases is one of these (a ``PHASE2/PHASE3``
             trial counts as phase 3).
         statuses: trial statuses that count (``None`` = any). Default: active or completed.
+        same_target_only: keep only challengers that share a target with a drug losing
+            protection in the window (needs mechanism evidence).
         today: for reproducible reports.
 
     Raises:
@@ -257,6 +270,7 @@ def loe_report(
         if r.drug_key:
             by_drug[r.drug_key].append(r)
 
+    targets = landscape._targets()  # drug key -> gene symbols (mechanism evidence)
     drugs: list[LoeDrug] = []
     challengers: list[Challenger] = []
     not_checked: list[str] = []
@@ -271,8 +285,10 @@ def loe_report(
         m = evidence.metrics if evidence is not None else {}
 
         if m.get("listed_in"):
-            drugs.append(_loe_drug(first.drug, m, rows, basis=basis, day=day,
-                                   today_iso=today_iso, cutoff=cutoff))  # fmt: skip
+            drug = _loe_drug(
+                first.drug, m, rows, basis=basis, day=day, today_iso=today_iso, cutoff=cutoff
+            )
+            drugs.append(replace(drug, targets="; ".join(targets.get(key, ()))))
             continue
 
         p3 = [r for r in rows
@@ -294,8 +310,13 @@ def loe_report(
                 latest_start_year=max(years) if years else None,
                 nct_ids="|".join(sorted(trial_status)),
                 checked=evidence is not None,
+                targets="; ".join(targets.get(key, ())),
             )
         )
+
+    challengers = [replace(c, same_target_as=_same_target(c, drugs)) for c in challengers]
+    if same_target_only:
+        challengers = [c for c in challengers if "(expiring)" in c.same_target_as]
 
     order = {"expiring": 0, "already_open": 1, "protected": 2, "no_date": 3}
     drugs.sort(key=lambda d: (order[d.group], d.date or "9999", d.drug.casefold()))
@@ -310,6 +331,16 @@ def loe_report(
         challengers=tuple(challengers),
         not_checked=tuple(sorted(not_checked, key=str.casefold)),
     )
+
+
+def _same_target(challenger: Challenger, drugs: Iterable[LoeDrug]) -> str:
+    mine = set(filter(None, challenger.targets.split("; ")))
+    if not mine:
+        return ""
+    shared = [d for d in drugs if mine & set(filter(None, d.targets.split("; ")))]
+    order = {"expiring": 0, "protected": 1, "no_date": 2, "already_open": 3}
+    shared.sort(key=lambda d: (order[d.group], d.date or "9999", d.drug.casefold()))
+    return "; ".join(f"{d.drug} ({d.group})" for d in shared)
 
 
 def _loe_drug(

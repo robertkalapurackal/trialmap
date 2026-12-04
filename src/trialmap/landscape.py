@@ -33,14 +33,15 @@ from .companies import Company, TrialSponsor, companies_for_keywords, trials_for
 from .enums import AgencyClass
 from .frame import require_pandas
 from .pipeline import PHASE_ORDER, intervention_key, resolve_all
+from .query import StudyQuery
 
 if TYPE_CHECKING:
     import pandas as pd
 
     from .loe import LoeReport
     from .models import Study
-    from .query import StudyQuery
     from .rwe import RweCollector, RweProfile
+    from .targets import DrugInfo, OpenTargetsClient, Target
 
 __all__ = [
     "DIMENSIONS",
@@ -53,7 +54,7 @@ __all__ = [
 
 log = logging.getLogger("trialmap.landscape")
 
-SearchBy = Literal["keyword", "disease", "drug", "company"]
+SearchBy = Literal["keyword", "disease", "drug", "company", "target"]
 Measure = Literal["trials", "enrollment", "drugs", "companies"]
 
 SEARCH_BY: dict[str, str] = {
@@ -61,8 +62,10 @@ SEARCH_BY: dict[str, str] = {
     "disease": "cond",
     "drug": "intr",
     "company": "spons",
+    "target": "intr",
 }
-"""What each ``by`` value searches on ClinicalTrials.gov (``query.<field>``)."""
+"""What each ``by`` value searches on ClinicalTrials.gov (``query.<field>``). ``target`` looks
+the target up in Open Targets and searches the interventions for every drug acting on it."""
 
 DIMENSIONS: tuple[str, ...] = (
     "company",
@@ -76,9 +79,14 @@ DIMENSIONS: tuple[str, ...] = (
     "study_type",
     "start_year",
     "condition",
+    "target",
 )
 """What :meth:`Landscape.pivot` can group by. ``condition`` splits a trial across each of its
-conditions."""
+conditions; ``target`` splits a drug across each of its targets, and needs mechanism evidence
+(:class:`~trialmap.rwe.MechanismSource`)."""
+
+MECHANISM = "mechanism"  # the MechanismSource's name
+NO_TARGET_DATA = "(no target data)"
 
 MEASURES: tuple[str, ...] = ("trials", "enrollment", "drugs", "companies")
 """What :meth:`Landscape.pivot` can count: distinct trials, total enrollment of those trials,
@@ -174,15 +182,21 @@ class Landscape:
 
     Attributes:
         query: what was searched.
-        by: how it was searched (``keyword``, ``disease``, ``drug`` or ``company``).
+        by: how it was searched (``keyword``, ``disease``, ``drug``, ``company`` or
+            ``target``).
         rows: one :class:`LandscapeRow` per (trial, company, drug).
         evidence: real-world evidence per drug key, for the drugs that were looked up.
+        target: for a target search, the target found.
+        target_drugs: for a target search, every drug Open Targets knows for the target,
+            including those with no trial in the results.
     """
 
     query: str
     by: str
     rows: tuple[LandscapeRow, ...]
     evidence: dict[str, RweProfile] = field(default_factory=dict)
+    target: Target | None = None
+    target_drugs: tuple[DrugInfo, ...] = ()
 
     # ---------------------------------------------------------------- evidence
 
@@ -203,7 +217,12 @@ class Landscape:
                 default: FDA and PubMed don't know research codes.
         """
         evidence = dict(self.evidence)
-        for key, name in _drugs_by_trials(self.rows, top, include_unresolved=include_unresolved):
+        todo = _drugs_by_trials(self.rows, top, include_unresolved=include_unresolved)
+        for source in getattr(collector, "sources", ()):  # batch lookups where supported
+            prefetch = getattr(source, "prefetch", None)
+            if callable(prefetch):
+                prefetch([name for _, name in todo])
+        for key, name in todo:
             new = collector.collect(name)
             evidence[key] = _merge(evidence.get(key), new)
         return replace(self, evidence=evidence)
@@ -263,11 +282,19 @@ class Landscape:
                 raise ValueError(f"unknown dimension {dim!r}; choose from {', '.join(DIMENSIONS)}")
         count = _measure(measure)
 
+        targets = self._targets() if "target" in (index, columns) else {}
+
         def keyed(dim: str) -> Iterable[tuple[str, LandscapeRow]]:
             for r in self.rows:
                 if dim == "condition":
                     for c in r.conditions or (NOT_GIVEN,):
                         yield c, r
+                elif dim == "target":
+                    if not r.drug_key:
+                        yield NO_DRUG, r
+                    else:
+                        for t in targets.get(r.drug_key) or (NO_TARGET_DATA,):
+                            yield t, r
                 else:
                     yield r.value(dim), r
 
@@ -294,6 +321,20 @@ class Landscape:
             order = self._ordered(index, list(by_index))
             out.sort(key=lambda d: order.index(d[index]))
         return out[:top] if top else out
+
+    def _targets(self) -> dict[str, tuple[str, ...]]:
+        """Drug key → target symbols, from mechanism evidence."""
+        out: dict[str, tuple[str, ...]] = {}
+        for key, profile in self.evidence.items():
+            ev = profile.get(MECHANISM)
+            if ev is not None:
+                symbols = str(ev.metrics.get("targets") or "")
+                out[key] = tuple(s for s in symbols.split("; ") if s)
+        return out
+
+    def targets_of(self, drug: str) -> tuple[str, ...]:
+        """A drug's target symbols, if mechanism evidence was collected (else ``()``)."""
+        return self._targets().get(normalize_key(drug), ())
 
     @staticmethod
     def _ordered(dim: str | None, values: Sequence[str]) -> list[str]:
@@ -401,6 +442,38 @@ class Landscape:
 # -------------------------------------------------------------------- building
 
 
+_MAX_TERMS = 150  # keeps the intervention query well inside URL limits
+
+
+def _target_query(
+    query: str, client: OpenTargetsClient | None, max_drugs: int
+) -> tuple[Target, tuple[DrugInfo, ...], str]:
+    """The target, its drugs and an intervention query (Essie) for their names."""
+    from .targets import OpenTargetsClient
+
+    ot = client or OpenTargetsClient()
+    try:
+        target = ot.find_target(query)
+        if target is None:
+            raise ValueError(f"Open Targets has no target matching {query!r}")
+        drugs = tuple(ot.target_drugs(target))
+    finally:
+        if client is None:
+            ot.close()
+    if not drugs:
+        raise ValueError(f"Open Targets lists no drugs for {target.symbol}")
+    if len(drugs) > max_drugs:
+        log.warning("%s has %d drugs; searching the %d at the furthest stage",
+                    target.symbol, len(drugs), max_drugs)  # fmt: skip
+    terms: dict[str, str] = {}
+    for d in drugs[:max_drugs]:
+        for t in d.search_terms():
+            if len(terms) >= _MAX_TERMS:
+                break
+            terms.setdefault(t.casefold(), '"' + t.replace('"', "") + '"')
+    return target, drugs, " OR ".join(terms.values())
+
+
 def _drugs_by_trials(
     rows: Iterable[LandscapeRow], top: int | None, *, include_unresolved: bool = False
 ) -> list[tuple[str, str]]:
@@ -491,6 +564,9 @@ def landscape(
     max_studies: int | None = 200,
     sponsor_classes: Iterable[str] | None = (AgencyClass.INDUSTRY,),
     study_query: StudyQuery | None = None,
+    condition: str | None = None,
+    targets_client: OpenTargetsClient | None = None,
+    max_target_drugs: int = 40,
 ) -> Landscape:
     """Search once and join trials, companies, drugs and (optionally) evidence.
 
@@ -498,7 +574,10 @@ def landscape(
         query: what to search for. Keyword, disease and drug searches accept Essie syntax
             (``'"atopic dermatitis" OR eczema'``). A company search takes a name with optional
             aliases after ``|`` (``"Novartis | Novartis Pharmaceuticals"``).
-        by: ``keyword`` (all text), ``disease``, ``drug`` or ``company``.
+        by: ``keyword`` (all text), ``disease``, ``drug``, ``company`` or ``target``. A
+            target search (``"IL13"``, ``"IL-13"``, ``"JAK1"``, an Ensembl ID) finds every drug
+            acting on the target in Open Targets and searches trials for their names,
+            synonyms and research codes.
         client: reuse a client (default: a new one).
         resolver: resolves drug codes to named drugs. Without one, no lookups are made and each
             drug keeps its cleaned code (``resolved=False``).
@@ -510,11 +589,31 @@ def landscape(
             search always keeps the named company.
         study_query: extra search parameters, e.g.
             ``StudyQuery(filter_advanced="AREA[Phase](PHASE2 OR PHASE3)")``.
+        condition: only trials for this condition (Essie syntax, ``'"atopic dermatitis"'``).
+            For ``by="disease"`` put the disease in ``query`` instead.
+        targets_client: for ``by="target"``, reuse an Open Targets client.
+        max_target_drugs: for ``by="target"``, search for at most this many drugs (furthest
+            clinical stage first), to keep the query a reasonable size.
+
+    Raises:
+        ValueError: an empty query, an unknown ``by``, or a target Open Targets doesn't know.
     """
     if not query.strip():
         raise ValueError("query is empty")
     if by not in SEARCH_BY:
         raise ValueError(f"unknown search type {by!r}; choose from {', '.join(SEARCH_BY)}")
+    if condition:
+        if by == "disease":
+            raise ValueError("for by='disease', put the disease in query, not condition")
+        study_query = (study_query or StudyQuery()).replace(query_cond=condition)
+
+    found_target: Target | None = None
+    target_drugs: tuple[DrugInfo, ...] = ()
+    keywords = query
+    if by == "target":
+        found_target, target_drugs, keywords = _target_query(
+            query, targets_client, max_target_drugs
+        )
 
     own_client = client is None
     ct = client or CTGovClient()
@@ -526,7 +625,7 @@ def landscape(
             )
         else:
             trials = companies_for_keywords(
-                query,
+                keywords,
                 field=SEARCH_BY[by],  # type: ignore[arg-type]
                 client=ct,
                 query=study_query,
@@ -540,7 +639,9 @@ def landscape(
     rows = _facts(trials, resolver)
     log.info("%s (%s): %d trial rows → %d landscape rows", query, by, len(trials), len(rows))
 
-    result = Landscape(query=query, by=by, rows=tuple(rows))
+    result = Landscape(
+        query=query, by=by, rows=tuple(rows), target=found_target, target_drugs=target_drugs
+    )
     if collector is not None and rwe_top > 0:
         result = result.add_evidence(collector, top=rwe_top)
     return result
