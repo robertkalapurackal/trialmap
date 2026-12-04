@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Command-line interface: ``trialmap trials | landscape | resolve | rwe | cache``.
+"""Command-line interface: ``trialmap trials | landscape | resolve | rwe | patents | cache``.
 
 Writes CSV or JSON with the standard library only (pandas is not needed).
 """
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import json
 import logging
 import os
@@ -32,12 +33,15 @@ from .client import CTGovClient
 from .companies import Company, companies_for_keywords, trials_for_companies
 from .exceptions import TrialmapError
 from .landscape import DIMENSIONS, MEASURES, SEARCH_BY, landscape
+from .loe import LoeReport
 from .pipeline import build_pipeline
+from .regulatory import OrangeBook, PurpleBook, default_data_dir
 from .rwe import (
     CtgovObservationalSource,
     EvidenceSource,
     FdaAdverseEventsSource,
     FdaApprovalsSource,
+    FdaExclusivitySource,
     PubMedSource,
     RweCollector,
     SQLiteEvidenceCache,
@@ -60,8 +64,11 @@ examples:
   trialmap trials --keywords '"Atopic Dermatitis" OR Eczema' --field cond --max-studies 500
   trialmap landscape '"atopic dermatitis"' --by disease --pivot company,phase
   trialmap landscape "Novartis | Novartis Pharmaceuticals" --by company --rwe --out novartis
+  trialmap landscape '"atopic dermatitis"' --by disease --loe-within 3 --out ad
   trialmap resolve "NSC 740" 10-1074 triapine
   trialmap rwe methotrexate bevacizumab
+  trialmap rwe upadacitinib dupilumab --rwe-sources fda,patents
+  trialmap patents upadacitinib adalimumab
   trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
   trialmap cache info
 
@@ -131,7 +138,9 @@ RWE_SOURCES = {
     "fda": FdaApprovalsSource,
     "faers": FdaAdverseEventsSource,
     "pubmed": PubMedSource,
+    "patents": FdaExclusivitySource,
 }
+DEFAULT_RWE_SOURCES = "ctgov,fda,faers,pubmed"  # patents is opt-in: it downloads FDA files
 
 
 def make_collector(args: argparse.Namespace) -> RweCollector:
@@ -145,6 +154,8 @@ def make_collector(args: argparse.Namespace) -> RweCollector:
         elif name == "pubmed":
             key = os.environ.get("NCBI_API_KEY") or None
             sources.append(PubMedSource(user_agent=args.user_agent, api_key=key))
+        elif name == "patents":
+            sources.append(FdaExclusivitySource(user_agent=args.user_agent))
         else:
             raise SystemExit(f"unknown RWE source {name!r}; choose from {', '.join(RWE_SOURCES)}")
     return RweCollector(sources, cache=not args.no_cache)
@@ -154,8 +165,8 @@ def _add_rwe_options(p: argparse.ArgumentParser, *, with_no_cache: bool) -> None
     g = p.add_argument_group("real-world evidence")
     g.add_argument(
         "--rwe-sources",
-        default=",".join(RWE_SOURCES),
-        help="comma-separated (ctgov, fda, faers, pubmed). Default: %(default)s",
+        default=DEFAULT_RWE_SOURCES,
+        help="comma-separated (ctgov, fda, faers, pubmed, patents). Default: %(default)s",
     )
     if with_no_cache:
         g.add_argument("--no-cache", action="store_true", help="don't use the on-disk cache")
@@ -245,6 +256,9 @@ def print_table(rows: list[dict[str, Any]], file: Any = None) -> None:
 def cmd_landscape(args: argparse.Namespace) -> int:
     if args.rwe and args.no_resolve:
         raise SystemExit("--rwe needs drug names: drop --no-resolve")
+    patents = args.patents or args.loe_within is not None
+    if patents and args.no_resolve:
+        raise SystemExit("--patents and --loe-within need drug names: drop --no-resolve")
     pivot_dims: list[str] = []
     if args.pivot:
         pivot_dims = [d.strip() for d in args.pivot.split(",") if d.strip()]
@@ -277,6 +291,12 @@ def cmd_landscape(args: argparse.Namespace) -> int:
     if not result.rows:
         print("No matching trials.", file=sys.stderr)
         return 1
+    if patents:
+        # Patent lookups are local (after a one-off download), so every drug gets them, even
+        # unresolved names: a brand ("SINGULAIR") still matches the Orange Book.
+        source = FdaExclusivitySource(user_agent=args.user_agent)
+        with RweCollector([source], cache=False) as patent_collector:
+            result = result.add_evidence(patent_collector, include_unresolved=True)
 
     ext = args.format
     paths = {
@@ -307,7 +327,45 @@ def cmd_landscape(args: argparse.Namespace) -> int:
         write_rows(table, pivot_path, ext)
         print(f"pivot -> {pivot_path}\n", file=sys.stderr)
         print_table(table)
+
+    if args.loe_within is not None:
+        report = result.loe_report(args.loe_within, basis=args.loe_basis)
+        drugs_path, challengers_path = report.to_csv(out)
+        print(f"loe drugs -> {drugs_path}\nloe challengers -> {challengers_path}\n",
+              file=sys.stderr)  # fmt: skip
+        print_loe(report)
     return 0
+
+
+def print_loe(report: LoeReport) -> None:
+    """The two loss-of-exclusivity tables, for people (the CSVs have every column)."""
+    basis = "core patent / 12-year" if report.basis == "core" else "latest listed protection"
+    print(f"Losing protection by {report.cutoff} ({basis})")
+    expiring = [
+        {"drug": d.drug, "brands": d.brand_names[:40], "date": d.date,
+         "years": d.years_left, "trials": d.n_trials, "companies": d.companies[:40]}
+        for d in report.expiring
+    ]  # fmt: skip
+    if expiring:
+        print_table(expiring)
+    else:
+        print("  (none)")
+    print(f"\nPhase 3 challengers, not approved in the US ({len(report.challengers)})")
+    challengers = [
+        {"drug": c.drug, "phase3 trials": c.n_phase3_trials, "statuses": c.statuses[:40],
+         "latest start": c.latest_start_year, "companies": c.companies[:40]}
+        for c in report.challengers[:25]
+    ]  # fmt: skip
+    if challengers:
+        print_table(challengers)
+    else:
+        print("  (none)")
+    s = report.summary()
+    print(
+        f"\nAlso: {s['already_open']} approved drugs already face generics/biosimilars, "
+        f"{s['protected']} are protected beyond {report.cutoff[:4]}. Estimates from listed "
+        "patents and exclusivities; same disease is not the same mechanism."
+    )
 
 
 def cmd_resolve(args: argparse.Namespace) -> int:
@@ -364,6 +422,50 @@ def cmd_rwe(args: argparse.Namespace) -> int:
     return 2 if any(p.errors for p in profiles) else 0
 
 
+def cmd_patents(args: argparse.Namespace) -> int:
+    ob = OrangeBook.load(refresh=args.refresh, user_agent=args.user_agent)
+    pb = PurpleBook.load(refresh=args.refresh, user_agent=args.user_agent)
+    source = FdaExclusivitySource(
+        orange_book=ob, purple_book=pb, include_combinations=args.combinations
+    )
+    found = [source.fetch(name) for name in args.names]
+    if args.json:
+        print(json.dumps([e.to_dict() for e in found], indent=2, ensure_ascii=False))
+        return 0 if all(e.metrics["listed_in"] for e in found) else 2
+    print(f"Orange Book {ob.data_date or '?'}, Purple Book {pb.data_date or '?'} (U.S. FDA)\n")
+    for e in found:
+        m = e.metrics
+        if not m["listed_in"]:
+            print(f"{e.query}: not in the Orange or Purple Book\n")
+            continue
+        print(f"{e.query}  [{m['listed_in']}]  {m['brand_names']}  ({m['applications']})")
+        print(f"  protected until    {m['protected_until'] or '-'}")
+        if m["n_patents"]:
+            print(
+                f"  patents            {m['n_patents']} listed; substance "
+                f"{m['substance_patent_expiry'] or '-'}, last {m['last_patent_expiry']}"
+            )
+        print(f"  exclusivity        last {m['last_exclusivity_expiry'] or '-'}")
+        if m["active_exclusivities"]:
+            print(f"  active             {m['active_exclusivities']}")
+        if m["listed_in"] != "purple_book":
+            marketed = "some marketed" if m["generics_marketed"] else "none marketed"
+            first = f", first {m['first_generic_approval']}" if m["n_generics"] else ""
+            print(f"  generics           {m['n_generics']} approved{first} ({marketed})")
+        if m["listed_in"] != "orange_book":
+            first = f", first {m['first_biosimilar_approval']}" if m["n_biosimilars"] else ""
+            print(
+                f"  biosimilars        {m['n_biosimilars']} licensed{first}, "
+                f"{m['n_interchangeable']} interchangeable"
+            )
+        if e.url:
+            print(f"  {e.url}")
+        print()
+    print("Listed patents and exclusivities only; litigation and settlements can move generic")
+    print("entry. Estimates, not forecasts.")
+    return 0 if all(e.metrics["listed_in"] for e in found) else 2
+
+
 def cmd_cache(args: argparse.Namespace) -> int:
     clear = args.action == "clear"
     if not (clear and args.source):
@@ -392,6 +494,19 @@ def cmd_cache(args: argparse.Namespace) -> int:
                         print(f"  {source}: {n}")
                     if not counts:
                         print("  (empty)")
+    if not (clear and (args.resolver or args.source)):
+        files = sorted(default_data_dir().glob("*.*")) if default_data_dir().exists() else []
+        if clear:
+            for f in files:
+                f.unlink()
+            print(f"removed {len(files)} FDA data files from {default_data_dir()}")
+        elif files:
+            print(default_data_dir())
+            for f in files:
+                when = dt.date.fromtimestamp(f.stat().st_mtime).isoformat()
+                print(f"  {f.name}: downloaded {when}")
+        else:
+            print(f"{default_data_dir()}: no FDA data files yet")
     return 0
 
 
@@ -485,6 +600,26 @@ def build_parser() -> argparse.ArgumentParser:
         help="pivot measure (default: trials)",
     )
     p.add_argument("--top", type=int, metavar="N", help="pivot: keep only the N largest rows")
+    g = p.add_argument_group("patents and loss of exclusivity")
+    g.add_argument(
+        "--patents",
+        action="store_true",
+        help="add US patent/exclusivity columns for every resolved drug (FDA Orange/Purple Book)",
+    )
+    g.add_argument(
+        "--loe-within",
+        type=float,
+        metavar="YEARS",
+        help="report approved drugs losing protection within YEARS, and the phase 3 "
+        "challengers; writes <out>_loe_drugs.csv and <out>_loe_challengers.csv",
+    )
+    g.add_argument(
+        "--loe-basis",
+        choices=["core", "protected_until"],
+        default="core",
+        help="core = substance patent / 12-year exclusivity (default); protected_until = "
+        "latest listed patent or exclusivity of any kind",
+    )
     p.add_argument("--format", choices=["csv", "json"], default="csv")
     p.add_argument("--out", default="trialmap", help="output prefix (default: %(default)s)")
     _add_resolver_options(p)
@@ -507,7 +642,23 @@ def build_parser() -> argparse.ArgumentParser:
     _add_rwe_options(p, with_no_cache=True)
     p.set_defaults(func=cmd_rwe)
 
-    p = sub.add_parser("cache", help="inspect or clear the lookup caches (drug names, RWE)")
+    p = sub.add_parser(
+        "patents",
+        help="US patents, exclusivities and generic/biosimilar competition (FDA Orange and "
+        "Purple Books)",
+        epilog="Downloads the FDA files on first use (about 2 MB) and keeps them for 30 days.",
+    )
+    p.add_argument("names", nargs="+", metavar="DRUG", help="INN or brand, e.g. upadacitinib")
+    p.add_argument("--json", action="store_true", help="print JSON, with every patent")
+    p.add_argument("--refresh", action="store_true", help="download the FDA files again")
+    p.add_argument(
+        "--combinations", action="store_true", help="include combination products (A; B)"
+    )
+    p.set_defaults(func=cmd_patents)
+
+    p = sub.add_parser(
+        "cache", help="inspect or clear the caches (drug names, RWE, FDA data files)"
+    )
     p.add_argument("action", choices=["info", "clear"])
     clear_one = p.add_mutually_exclusive_group()
     clear_one.add_argument("--resolver", help="with clear: only this resolver's entries")

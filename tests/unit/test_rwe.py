@@ -344,6 +344,7 @@ def test_cli_cache_covers_both_caches(
     names, rwe = tmp_path / "resolutions.sqlite3", tmp_path / "rwe.sqlite3"
     monkeypatch.setattr(cli, "default_cache_path", lambda: names)
     monkeypatch.setattr(cli, "default_rwe_cache_path", lambda: rwe)
+    monkeypatch.setattr(cli, "default_data_dir", lambda: tmp_path / "fda")
     assert cli.main(["cache", "info"]) == 0
     assert capsys.readouterr().out.count("no cache yet") == 2
 

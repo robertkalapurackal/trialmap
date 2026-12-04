@@ -18,7 +18,7 @@ A typed Python client for the **ClinicalTrials.gov v2 API**. It also turns the d
 records (`NSC 740`, `10-1074`, `VRC-HIVMAB060-00-AB`) into **named assets** (methotrexate,
 zinlirvimab, VRC01), groups a sponsor's trials into a **pipeline** (company → asset → trials),
 and adds **real-world evidence** from public sources (FDA approvals, adverse-event reports,
-observational studies, PubMed).
+observational studies, PubMed) and **US patents and exclusivities** (FDA Orange and Purple Books).
 
 ```console
 $ pip install trialmap              # core: httpx + platformdirs
@@ -285,6 +285,66 @@ class InHouseClaims:
 rwe = RweCollector([InHouseClaims()])
 ```
 
+## Patents and exclusivity
+
+`trialmap.regulatory` reads the FDA's own lists of what protects a drug from competition:
+the **Orange Book** (small molecules: listed patents and exclusivities) and the **Purple Book**
+(biologics: exclusivities and biosimilars). Both are monthly bulk files. They are downloaded on
+first use (about 2 MB), kept in the cache directory for 30 days and searched locally, so
+lookups make no API calls.
+
+```python
+from trialmap.regulatory import OrangeBook, PurpleBook
+
+p = OrangeBook.load().protection("upadacitinib")  # INN, salt form or brand ("Rinvoq")
+p.substance_patent_expiry  # '2036-10-17'
+p.protected_until  # '2038-03-09': the latest listed patent or exclusivity
+p.active_exclusivities  # ('I-946 (2027-04-26)', ..., 'ODE-538 (2032-04-28)')
+p.n_generic_applications, p.generics_marketed
+
+b = PurpleBook.load().protection("adalimumab")
+b.n_biosimilars, b.n_interchangeable, b.first_biosimilar_approval
+b.reference_exclusivity_expiry  # 12 years from first licensure
+```
+
+The same data is available as an evidence source, so it can sit next to trials, pipelines and
+landscapes: `RweCollector([FdaExclusivitySource(), ...])`, or `--rwe-sources ...,patents` on the
+command line. It is opt-in, because it downloads the FDA files.
+
+```console
+$ trialmap patents upadacitinib dupilumab
+upadacitinib  [orange_book]  RINVOQ; RINVOQ LQ  (NDA211675; NDA218347)
+  protected until    2038-03-09
+  patents            45 listed; substance 2036-10-17, last 2038-03-09
+  exclusivity        last 2032-04-28
+  active             I-946 (2027-04-26); NP (2027-04-26); ... ODE-538 (2032-04-28)
+  generics           1 approved, first 2026-10-16 (none marketed)
+
+dupilumab  [purple_book]  Dupixent  (BLA761055)
+  protected until    2031-01-25
+  exclusivity        last 2031-01-25
+  active             12-year reference, estimated (2029-03-28); orphan (2031-01-25)
+  biosimilars        0 licensed, 0 interchangeable
+```
+
+**How to read the dates:**
+- **`protected_until` is an estimate, not a forecast.** It is the latest date on which anything
+  listed expires. Generics can come earlier: a method-of-use patent can be avoided by leaving
+  that use off the label, and patents get challenged and settled. They can come later, because
+  of unlisted patents (manufacturing processes are never listed) and litigation. Neither
+  litigation nor settlements are in FDA's files.
+- **When generics or biosimilars are already marketed,** later dates usually protect a newer
+  form (a new formulation or strength) or one indication (orphan exclusivity), not the molecule.
+- **Biologic patents are not listed.** For biologics, the signals are the 12-year
+  reference-product exclusivity and the biosimilar approvals. FDA fills in the 12-year date for
+  only a few products; otherwise it is calculated from first licensure and flagged as estimated.
+- **US only.** EU protection (SPCs, data exclusivity) is not covered.
+
+If FDA's site refuses the download, download the files yourself
+([Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files),
+[Purple Book](https://purplebooksearch.fda.gov/downloads)) and use `OrangeBook.from_file(path)`
+or `PurpleBook.from_file(path)`.
+
 ## Landscape: one search, one table
 
 `landscape()` runs the search, finds the companies behind each trial, resolves the drugs and,
@@ -318,6 +378,49 @@ ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
   drugs are looked up at once (`AssetResolver(workers=8)`, CLI `--workers`); results are cached,
   so repeat runs are fast.
 
+### Loss of exclusivity: who loses protection, and who is ready to replace them
+
+Add patent evidence to a landscape and ask which approved drugs lose US protection in the next
+few years, next to the drugs in phase 3 for the same search that are not approved yet:
+
+```python
+from trialmap.rwe import FdaExclusivitySource, RweCollector
+
+with RweCollector([FdaExclusivitySource()], cache=False) as patents:
+    ls = ls.add_evidence(patents, include_unresolved=True)  # every drug; lookups are local
+
+report = ls.loe_report(within_years=3)  # or trialmap.loe.loe_report(ls, 3)
+report.expiring  # approved drugs whose core protection ends in the window
+report.challengers  # phase 3 (active or completed), not in the Orange or Purple Book
+report.to_csv("ad")  # ad_loe_drugs.csv, ad_loe_challengers.csv
+```
+
+```console
+$ trialmap landscape '"atopic dermatitis"' --by disease --loe-within 3 --out ad
+Losing protection by 2029-12-04 (core patent / 12-year)
+drug         brands                       date        years  trials  companies
+-----------  ---------------------------  ----------  -----  ------  --------------------------------
+ruxolitinib  JAKAFI; JAKAFI XR; OPZELURA  2028-12-12    2.0       1  Incyte Corporation
+dupilumab    Dupixent                     2029-03-28    2.3       2  Regeneron Pharmaceuticals|Sanofi
+
+Phase 3 challengers, not approved in the US (4)
+drug         phase3 trials  statuses              latest start  companies
+-----------  -------------  --------------------  ------------  ----------------------------------------
+stapokibart              1  COMPLETED 1                   2022  Keymed Biosciences Co.Ltd
+TLL-018                  1  NOT_YET_RECRUITING 1          2026  Hangzhou Highlightll Pharmaceutical Co.,
+...
+```
+
+- Approved drugs are grouped as `expiring`, `already_open` (generics or biosimilars approved,
+  or the date has passed), `protected` or `no_date`.
+- `basis="core"` (default) uses the drug-substance patent, or a biologic's 12-year exclusivity:
+  when generics or biosimilars are usually expected. `basis="protected_until"` uses the latest
+  listed protection of any kind, a later and more cautious date.
+- A challenger is a drug in phase 3 for *this search*. The same disease is not the same
+  mechanism, and a name that could not be resolved (a code, or a garbled name) is listed as
+  given.
+- The Landscape page of the demo app has the same report as a **Loss of exclusivity** tab.
+
 ## Command line
 
 ```console
@@ -330,7 +433,9 @@ NSC 740         -> methotrexate [pubchem CID126941]
 triapine        -> triapine     [chembl CHEMBL231616; Small molecule, max phase 3]
 $ trialmap landscape '"atopic dermatitis"' --by disease --pivot company,phase --top 10
 $ trialmap landscape "Novartis | Novartis Pharmaceuticals" --by company --rwe --out novartis
+$ trialmap landscape '"atopic dermatitis"' --by disease --loe-within 3 --out ad
 $ trialmap rwe methotrexate bevacizumab --rwe-sources fda,faers
+$ trialmap patents upadacitinib adalimumab
 $ trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
 $ trialmap cache info
 ```
@@ -341,11 +446,15 @@ $ trialmap cache info
 - `<out>_assets.csv`: the company × asset pipeline.
 
 With `--rwe` it also writes `<out>_rwe.csv`: each resolved asset row with its real-world
-evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`).
+evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`, and the opt-in
+`patents`).
 
 `landscape` writes `<out>_landscape.csv` (one row per trial, company and drug, plus evidence
 columns with `--rwe`), `<out>_drugs.csv` and `<out>_trials.csv`. With `--pivot ROWS[,COLUMNS]`
 it also prints the pivot table and writes `<out>_pivot.csv`; `--measure` and `--top` shape it.
+`--patents` adds US patent and exclusivity columns for every drug; `--loe-within YEARS` also
+prints the loss-of-exclusivity report and writes `<out>_loe_drugs.csv` and
+`<out>_loe_challengers.csv` (`--loe-basis core|protected_until`).
 
 A companies file has one company per line, with aliases after `|`:
 
@@ -397,6 +506,7 @@ governed by each provider's terms:
 | [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/programmatic-access) (NCBI) | small-molecule/peptide synonyms | NCBI usage policy: keep to ≤ 5 requests/second (the default here). Individual depositors' records may carry their own terms. |
 | [NCI Thesaurus / EVS](https://evs.nci.nih.gov/) (NCI) | optional resolver | NCIt is published under CC BY 4.0. Attribute NCI. |
 | [openFDA](https://open.fda.gov/terms/) (U.S. FDA) | approvals, labels, FAERS adverse events | Public domain (see the [openFDA licence](https://open.fda.gov/license/)). The data is unvalidated: don't use it for medical decisions, and don't imply FDA endorsement. ≤ 240 requests/minute without a key. |
+| [Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) and [Purple Book](https://purplebooksearch.fda.gov/) (U.S. FDA) | patents, exclusivities, generics, biosimilars | Public domain. Monthly bulk files, downloaded on first use and kept 30 days. Listed patents only; don't use the dates as legal advice. |
 | [PubMed / E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25497/) (NCBI) | RWE publication counts | NCBI usage policy: ≤ 3 requests/second without a key (10 with one). Only counts and PMIDs are read; article text belongs to its publishers. |
 
 **DrugBank** is not used, and must not be bundled with this package: its licence forbids

@@ -13,6 +13,9 @@ Example::
 Sources: ClinicalTrials.gov observational studies, FDA approvals and labels (openFDA), FAERS
 adverse-event reports (openFDA) and PubMed publication counts. Adverse-event reports are
 signals, not rates: see :mod:`trialmap.rwe.sources`.
+
+Opt-in: :class:`FdaExclusivitySource`, US patents and exclusivities from the FDA Orange and
+Purple Books (see :mod:`trialmap.regulatory`).
 """
 
 from .base import Evidence, EvidenceSource, Scalar
@@ -23,6 +26,7 @@ from .cache import (
     default_rwe_cache_path,
 )
 from .collector import PipelineRwe, RweCollector, RweProfile, pipeline_rwe
+from .exclusivity import FdaExclusivitySource
 from .sources import (
     RWE_FILTER,
     CtgovObservationalSource,
@@ -39,6 +43,7 @@ __all__ = [
     "EvidenceSource",
     "FdaAdverseEventsSource",
     "FdaApprovalsSource",
+    "FdaExclusivitySource",
     "MemoryEvidenceCache",
     "PipelineRwe",
     "PubMedSource",

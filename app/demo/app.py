@@ -177,6 +177,7 @@ pg = st.navigation(
         st.Page("pages/3_Company_Pipeline.py", title="Company Pipeline", icon=_ICON["pipeline"]),
         st.Page("pages/4_Real_World_Evidence.py", title="Real-World Evidence", icon=_ICON["rwe"]),
         st.Page("pages/5_Landscape.py", title="Landscape", icon=_ICON["landscape"]),
+        st.Page("pages/6_Patents.py", title="Patents & Exclusivity", icon=_ICON["patents"]),
     ]
 )
 pg.run()

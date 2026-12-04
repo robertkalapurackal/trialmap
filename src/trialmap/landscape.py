@@ -22,7 +22,7 @@ import csv
 import logging
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -37,6 +37,7 @@ from .pipeline import PHASE_ORDER, intervention_key, resolve_all
 if TYPE_CHECKING:
     import pandas as pd
 
+    from .loe import LoeReport
     from .models import Study
     from .query import StudyQuery
     from .rwe import RweCollector, RweProfile
@@ -183,6 +184,36 @@ class Landscape:
     rows: tuple[LandscapeRow, ...]
     evidence: dict[str, RweProfile] = field(default_factory=dict)
 
+    # ---------------------------------------------------------------- evidence
+
+    def add_evidence(
+        self, collector: RweCollector, *, top: int | None = None, include_unresolved: bool = False
+    ) -> Landscape:
+        """A copy with ``collector``'s evidence added for the drugs with the most trials.
+
+        Evidence already collected is kept; a source collected again replaces the old answer.
+        This is how to look up cheap sources for every drug and slow ones for a few::
+
+            ls = landscape(query, resolver=r, collector=RweCollector(), rwe_top=10)
+            ls = ls.add_evidence(RweCollector([FdaExclusivitySource()]))  # every drug
+
+        Args:
+            top: only this many drugs, by number of trials (default: all).
+            include_unresolved: also look up drugs that were not resolved to a name. Off by
+                default: FDA and PubMed don't know research codes.
+        """
+        evidence = dict(self.evidence)
+        for key, name in _drugs_by_trials(self.rows, top, include_unresolved=include_unresolved):
+            new = collector.collect(name)
+            evidence[key] = _merge(evidence.get(key), new)
+        return replace(self, evidence=evidence)
+
+    def loe_report(self, within_years: float = 3, **kw: Any) -> LoeReport:
+        """Shortcut for :func:`trialmap.loe.loe_report`."""
+        from .loe import loe_report
+
+        return loe_report(self, within_years, **kw)
+
     # ---------------------------------------------------------------- summaries
 
     def summary(self) -> dict[str, int]:
@@ -195,11 +226,16 @@ class Landscape:
             "resolved_drugs": len({r.drug_key for r in rows if r.drug_key and r.resolved}),
             "conditions": len({c.casefold() for r in rows for c in r.conditions}),
         }
-        if self.evidence:
+        # Approved = openFDA lists an approval, or the drug is in the Orange/Purple Book.
+        checked = [
+            (p.get("fda_approvals"), p.get("fda_exclusivity")) for p in self.evidence.values()
+        ]
+        checked = [(a, x) for a, x in checked if a is not None or x is not None]
+        if checked:
             out["fda_approved"] = sum(
-                bool(fda.metrics.get("approved_us"))
-                for p in self.evidence.values()
-                if (fda := p.get("fda_approvals")) is not None
+                bool(a is not None and a.metrics.get("approved_us"))
+                or bool(x is not None and x.metrics.get("listed_in"))
+                for a, x in checked
             )
         return out
 
@@ -365,6 +401,31 @@ class Landscape:
 # -------------------------------------------------------------------- building
 
 
+def _drugs_by_trials(
+    rows: Iterable[LandscapeRow], top: int | None, *, include_unresolved: bool = False
+) -> list[tuple[str, str]]:
+    """``(drug key, name)`` pairs, the drugs with the most distinct trials first."""
+    trial_counts: dict[str, set[str]] = defaultdict(set)
+    names: dict[str, str] = {}
+    for r in rows:
+        if r.drug_key and (r.resolved or include_unresolved):
+            trial_counts[r.drug_key].add(r.nct_id)
+            names.setdefault(r.drug_key, r.drug)
+    ranked = sorted(trial_counts, key=lambda k: (-len(trial_counts[k]), k))
+    return [(k, names[k]) for k in (ranked[:top] if top is not None else ranked)]
+
+
+def _merge(old: RweProfile | None, new: RweProfile) -> RweProfile:
+    if old is None:
+        return new
+    fresh = {e.source for e in new.evidence}
+    evidence = tuple(e for e in old.evidence if e.source not in fresh) + new.evidence
+    found = {e.source for e in evidence}
+    errors = tuple(dict.fromkeys(e for e in (*old.errors, *new.errors)
+                                 if e not in found or e in new.errors))  # fmt: skip
+    return replace(old, evidence=evidence, errors=errors)
+
+
 def _facts(trials: Iterable[TrialSponsor], resolver: AssetResolver | None) -> list[LandscapeRow]:
     trials = list(trials)
     memo = resolve_all(trials, resolver)
@@ -479,16 +540,7 @@ def landscape(
     rows = _facts(trials, resolver)
     log.info("%s (%s): %d trial rows → %d landscape rows", query, by, len(trials), len(rows))
 
-    evidence: dict[str, RweProfile] = {}
+    result = Landscape(query=query, by=by, rows=tuple(rows))
     if collector is not None and rwe_top > 0:
-        trial_counts: dict[str, set[str]] = defaultdict(set)
-        names: dict[str, str] = {}
-        for r in rows:
-            if r.resolved and r.drug_key:
-                trial_counts[r.drug_key].add(r.nct_id)
-                names.setdefault(r.drug_key, r.drug)
-        top = sorted(trial_counts, key=lambda k: (-len(trial_counts[k]), k))[:rwe_top]
-        for k in top:
-            evidence[k] = collector.collect(names[k])
-
-    return Landscape(query=query, by=by, rows=tuple(rows), evidence=evidence)
+        result = result.add_evidence(collector, top=rwe_top)
+    return result
