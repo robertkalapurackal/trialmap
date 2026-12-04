@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>trialmap — ClinicalTrials.gov. Without the boilerplate.</title>
-  <meta name="description" content="Typed Python SDK for the ClinicalTrials.gov v2 API, drug-code resolution, company pipeline mapping and public real-world evidence.">
+  <meta name="description" content="Typed Python SDK for the ClinicalTrials.gov v2 API, drug-code resolution, company pipelines, public real-world evidence, US patents and exclusivity, and drug targets.">
   <meta property="og:title" content="trialmap">
   <meta property="og:description" content="ClinicalTrials.gov. Without the boilerplate.">
   <meta property="og:type" content="website">
@@ -92,6 +92,16 @@
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,18 9,13 13,15 19,8"/><circle cx="19" cy="8" r="1.8"/></svg></div>
         <h3>Real-world evidence</h3>
         <p>FDA approvals (openFDA), FAERS adverse-event counts, PubMed publication totals and ClinicalTrials.gov observational study counts — all in one call.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/></svg></div>
+        <h3>Patents &amp; loss of exclusivity</h3>
+        <p>US patents, exclusivities, generics and biosimilars from the FDA Orange and Purple Books. See which approved drugs lose protection soon, and the phase 3 drugs ready to replace them.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/></svg></div>
+        <h3>Targets &amp; mechanisms</h3>
+        <p>Every drug's targets and mechanism of action from Open Targets. Search trials by target (IL13, JAK1), pivot a landscape by target, and match challengers to the drugs they compete with.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5M15 4v5"/><path d="M6.5 9h11v2.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v3"/></svg></div>
@@ -211,6 +221,8 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
       <div class="source-chip">NCI EVS <span class="badge">CC BY 4.0</span></div>
       <div class="source-chip">openFDA <span class="badge">Public domain</span></div>
       <div class="source-chip">PubMed <span class="badge">NCBI / Public</span></div>
+      <div class="source-chip">FDA Orange &amp; Purple Books <span class="badge">Public domain</span></div>
+      <div class="source-chip">Open Targets <span class="badge">CC0</span></div>
     </div>
     <p style="margin-top:1.2rem; font-size:.85rem; color:var(--text-muted);">
       ChEMBL data carries a CC BY-SA 3.0 share-alike obligation — if you redistribute derived data,
@@ -224,7 +236,7 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
   <div class="container">
     <div class="section-label">Demo</div>
     <h2 class="section-title">No-code researcher interface</h2>
-    <p class="section-sub">Researchers who don't write Python can search trials, resolve drugs, build pipelines and pull RWE from a browser — no installation needed.</p>
+    <p class="section-sub">Researchers who don't write Python can search trials, resolve drugs, build pipelines, pull RWE and explore landscapes, patents and drug targets from a browser — no installation needed.</p>
     <div style="margin-top:2rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; text-align:center;">
       <img class="demo-mark" src="assets/trialmap-mark.svg" alt="" width="72" height="72">
       <h3 style="font-size:1.1rem; font-weight:600; color:var(--heading); margin-bottom:.5rem;">trialmap Demo App</h3>
@@ -257,6 +269,8 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
           <li>Company pipelines</li>
           <li>Public real-world evidence</li>
           <li>Landscape: one search, one pivotable table</li>
+          <li>US patents, exclusivity and loss of exclusivity</li>
+          <li>Drug targets and search by target</li>
           <li>CLI and demo app</li>
         </ul>
         <p class="tier-note">Apache-2.0, on PyPI today.</p>
@@ -264,7 +278,7 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
       <div class="tier-card tier-pro">
         <div class="tier-top"><h3>trialmap Pro</h3><span class="tier-tag pro-tag">For teams</span></div>
         <div class="pillars">
-          <div><b>Landscape, advanced</b><span>Search by protein or target, saved watchlists, change alerts, Excel and PowerPoint reports, team sharing.</span></div>
+          <div><b>Landscape, advanced</b><span>Saved watchlists, change alerts, protection dates adjusted for litigation and settlements, EU protection, Excel and PowerPoint reports, team sharing.</span></div>
           <div><b>Your data</b><span>Connectors for EHR data (OMOP, FHIR) and warehouses (Snowflake, Databricks, BigQuery, Postgres).</span></div>
           <div><b>AI</b><span>Ask questions in plain English, check trial feasibility, get weekly briefs and drug dossiers.</span></div>
           <div><b>Governance</b><span>Small counts hidden, audit log, single sign-on, self-hosted or hosted.</span></div>
