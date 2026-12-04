@@ -63,6 +63,17 @@ $ uv run python tools/gen_from_spec.py --check
 - Put the source's licence in the module docstring and in the README's data-sources table.
 - Never bundle third-party datasets.
 
+## Adding an evidence source
+
+- Implement the `trialmap.rwe.EvidenceSource` protocol: `name` and
+  `fetch(drug) -> Evidence`, with zero counts (not an error) when the source has nothing.
+- Raise `EvidenceError` for transient failures, so they are not cached.
+- If the source can look up many drugs in one request, add `prefetch(drugs)`:
+  `Landscape.add_evidence()` calls it once before fetching drug by drug.
+- Bulk files (like the FDA books) go in `default_data_dir()`, with a fallback to the last good
+  copy when a refresh fails. Add a `tests/live` check that catches format changes.
+- Put the source's licence in the module docstring and in the README's data-sources table.
+
 ## Releasing
 
 1. One-time setup on PyPI: add a trusted publisher for this repository with workflow

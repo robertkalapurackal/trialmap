@@ -18,7 +18,10 @@ A typed Python client for the **ClinicalTrials.gov v2 API**. It also turns the d
 records (`NSC 740`, `10-1074`, `VRC-HIVMAB060-00-AB`) into **named assets** (methotrexate,
 zinlirvimab, VRC01), groups a sponsor's trials into a **pipeline** (company → asset → trials),
 and adds **real-world evidence** from public sources (FDA approvals, adverse-event reports,
-observational studies, PubMed) and **US patents and exclusivities** (FDA Orange and Purple Books).
+observational studies, PubMed), **US patents and exclusivities** (FDA Orange and Purple Books)
+and **drug targets and mechanisms** (Open Targets). One search joins all of it into a
+**landscape**, including which approved drugs lose protection soon and which phase 3 drugs are
+ready to replace them.
 
 ```console
 $ pip install trialmap              # core: httpx + platformdirs
@@ -33,8 +36,10 @@ Requires Python ≥ 3.10.
 - **Systematic review** — Iterate over every recruiting trial for a condition with a single `iter_studies()` call. Add FDA approval status, FAERS adverse-event signal counts and PubMed publication totals for each drug in the same script.
 - **Pharmacovigilance screening** — Pull FAERS report counts, FDA approval dates and observational study counts for a drug list in one call per drug, with results cached on disk between runs.
 - **Internal pipeline enrichment** — Register proprietary compound codes via `MappingResolver`; trialmap resolves those first, then falls through to ChEMBL/PubChem for everything else. Plug in claims, EHR or registry data via a custom `RweSource`.
-- **Landscape in one search** — Search a disease, drug, keyword or company once and get every trial, sponsor and drug joined into one table: pivot it by company × phase, drug × condition, or anything else, and export it. Optionally add real-world evidence for the top drugs.
-- **No-code researcher interface** — The bundled [Streamlit demo app](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo) lets non-programmers search trials, resolve drugs, build pipelines and pull real-world evidence from a browser. Run it locally with one Docker command.
+- **Landscape in one search** — Search a disease, drug, keyword, company or target once and get every trial, sponsor and drug joined into one table: pivot it by company × phase, target × phase, drug × condition, or anything else, and export it. Optionally add real-world evidence, patents and targets.
+- **Loss-of-exclusivity watch** — For a disease, list the approved drugs whose US patents and exclusivities run out in the next few years, next to the phase 3 drugs not yet approved, and which of them act on the same target.
+- **Mechanism landscape** — Start from a target (`IL13`, `JAK1`): every drug acting on it, every trial of those drugs, optionally for one disease.
+- **No-code researcher interface** — The bundled [Streamlit demo app](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo) lets non-programmers search trials, resolve drugs, build pipelines, pull real-world evidence and explore landscapes, patents and targets from a browser. Run it locally with one Docker command.
 
 ## Why
 
@@ -48,6 +53,8 @@ ClinicalTrials.gov retired its classic API in 2024. Existing wrappers leave gaps
 | Nested data | flattened CSV | typed models + raw JSON; DataFrames can be exploded per intervention/sponsor |
 | Drug → asset | — | ChEMBL → PubChem (+ NCI EVS, your own lists) with caching |
 | Real-world evidence | — | openFDA approvals + FAERS, observational studies, PubMed counts |
+| Patents and exclusivity | — | FDA Orange and Purple Books: patents, exclusivities, generics, biosimilars |
+| Targets and mechanisms | — | Open Targets: drug → targets, target → drugs, search trials by target |
 
 ## Quick start: the API client
 
@@ -365,18 +372,65 @@ ls.drug_rows()  # one row per drug: trials, companies, highest phase
 ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
 ```
 
-- `by`: `keyword` (all text), `disease` (conditions), `drug` (interventions) or `company`
-  (`"Name | alias"`, as in a companies file).
+- `by`: `keyword` (all text), `disease` (conditions), `drug` (interventions), `company`
+  (`"Name | alias"`, as in a companies file) or `target` (see below).
+- `condition='"atopic dermatitis"'` narrows any search except `disease` to one condition.
 - Pivot dimensions: `company`, `role`, `sponsor_class`, `drug`, `resolved`, `molecule_type`,
-  `phase`, `status`, `study_type`, `start_year`, `condition`. Measures: `trials`, `enrollment`,
-  `drugs`, `companies`. Counts are of *distinct* trials, drugs or companies.
+  `phase`, `status`, `study_type`, `start_year`, `condition`, `target` (needs target evidence).
+  Measures: `trials`, `enrollment`, `drugs`, `companies`. Counts are of *distinct* trials, drugs
+  or companies.
 - Keyword, disease and drug searches keep industry sponsors by default; pass
   `sponsor_classes=None` to include universities, NIH and hospitals.
-- Pass `collector=RweCollector()` to add evidence columns for the top `rwe_top` resolved drugs.
+- Pass `collector=RweCollector()` to add evidence columns for the top `rwe_top` resolved drugs,
+  or call `ls.add_evidence(collector, top=None)` afterwards: cheap sources (patents, targets)
+  can then cover every drug while slow ones cover a few.
 - Without a `resolver`, no lookups are made and drugs keep their registered names. Resolving is
   the slow part on a first run (each new name is looked up in ChEMBL and PubChem), so several
   drugs are looked up at once (`AssetResolver(workers=8)`, CLI `--workers`); results are cached,
   so repeat runs are fast.
+
+### Targets: search by mechanism, pivot by target
+
+`trialmap.targets` adds drug targets and mechanisms of action from the
+[Open Targets Platform](https://platform.opentargets.org/), in both directions:
+
+```python
+from trialmap.targets import OpenTargetsClient
+
+with OpenTargetsClient() as ot:
+    ot.drug("dupilumab").target_symbols  # ('IL4R',)
+    il13 = ot.find_target("IL-13")  # symbol, name or Ensembl ID
+    [d.name for d in ot.target_drugs(il13)]  # ['LEBRIKIZUMAB', 'TRALOKINUMAB', 'CENDAKIMAB', ...]
+```
+
+Search trials by target, optionally for one disease, and pivot by target:
+
+```python
+ls = landscape("IL13", by="target", condition='"atopic dermatitis"', resolver=resolver)
+with RweCollector([MechanismSource()], cache=False) as targets:
+    ls = ls.add_evidence(targets, include_unresolved=True)  # a few batched requests
+ls.pivot("target", "phase")
+```
+
+```console
+$ trialmap target JAK1  # every drug and candidate acting on JAK1
+$ trialmap landscape IL13 --by target --condition '"atopic dermatitis"' --pivot target,phase
+target IL13 (interleukin 13): 7 drugs known: lebrikizumab, tralokinumab, cendakimab, ...
+target            PHASE1  PHASE2  PHASE3  PHASE4  (not given)  total
+----------------  ------  ------  ------  ------  -----------  -----
+IL13                   1       7      29       4            2     43
+(no target data)       0       3       4       0            0      7
+```
+
+- A target search finds every drug Open Targets lists for the target and searches trial
+  interventions for their names, synonyms and research codes (`CC-93538` for cendakimab).
+  The trials also list the other drugs given in them (comparators, background therapy), so
+  pivot by `target` to tell them apart.
+- Names are matched exactly, never guessed: "insulin" matches eight insulins, so it gets no
+  targets. Very new drugs often have no recorded mechanism yet (`n_targets=0`).
+- `MechanismSource` (`mechanism` in `--rwe-sources`) adds `mechanism_targets`,
+  `mechanism_description`, `mechanism_action_types`... as evidence columns; `--targets` on
+  `trialmap landscape` adds them for every drug.
 
 ### Loss of exclusivity: who loses protection, and who is ready to replace them
 
@@ -419,6 +473,10 @@ TLL-018                  1  NOT_YET_RECRUITING 1          2026  Hangzhou Highlig
 - A challenger is a drug in phase 3 for *this search*. The same disease is not the same
   mechanism, and a name that could not be resolved (a code, or a garbled name) is listed as
   given.
+- With target evidence (`--targets`, or `MechanismSource`), every drug gets its `targets` and
+  every challenger `same_target_as`: the approved drugs it shares a target with, those losing
+  protection first. `same_target_only=True` (`--same-target-only`) keeps only challengers
+  that share a target with a drug losing protection.
 - The Landscape page of the demo app has the same report as a **Loss of exclusivity** tab.
 
 ## Command line
@@ -436,6 +494,8 @@ $ trialmap landscape "Novartis | Novartis Pharmaceuticals" --by company --rwe --
 $ trialmap landscape '"atopic dermatitis"' --by disease --loe-within 3 --out ad
 $ trialmap rwe methotrexate bevacizumab --rwe-sources fda,faers
 $ trialmap patents upadacitinib adalimumab
+$ trialmap target JAK1
+$ trialmap landscape IL13 --by target --condition '"atopic dermatitis"' --pivot target,phase
 $ trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
 $ trialmap cache info
 ```
@@ -447,14 +507,19 @@ $ trialmap cache info
 
 With `--rwe` it also writes `<out>_rwe.csv`: each resolved asset row with its real-world
 evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`, and the opt-in
-`patents`).
+`patents` and `mechanism`).
 
 `landscape` writes `<out>_landscape.csv` (one row per trial, company and drug, plus evidence
 columns with `--rwe`), `<out>_drugs.csv` and `<out>_trials.csv`. With `--pivot ROWS[,COLUMNS]`
 it also prints the pivot table and writes `<out>_pivot.csv`; `--measure` and `--top` shape it.
 `--patents` adds US patent and exclusivity columns for every drug; `--loe-within YEARS` also
 prints the loss-of-exclusivity report and writes `<out>_loe_drugs.csv` and
-`<out>_loe_challengers.csv` (`--loe-basis core|protected_until`).
+`<out>_loe_challengers.csv` (`--loe-basis core|protected_until`). `--targets` adds drug targets
+(on by default for `--by target`), which the report then uses for `same_target_as`
+(`--same-target-only`). `--condition` narrows the search to one disease.
+
+`patents DRUG...` prints US protection per drug (`--json` for every patent), and
+`target QUERY` lists every drug and clinical candidate acting on a target.
 
 A companies file has one company per line, with aliases after `|`:
 
@@ -507,6 +572,7 @@ governed by each provider's terms:
 | [NCI Thesaurus / EVS](https://evs.nci.nih.gov/) (NCI) | optional resolver | NCIt is published under CC BY 4.0. Attribute NCI. |
 | [openFDA](https://open.fda.gov/terms/) (U.S. FDA) | approvals, labels, FAERS adverse events | Public domain (see the [openFDA licence](https://open.fda.gov/license/)). The data is unvalidated: don't use it for medical decisions, and don't imply FDA endorsement. ≤ 240 requests/minute without a key. |
 | [Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) and [Purple Book](https://purplebooksearch.fda.gov/) (U.S. FDA) | patents, exclusivities, generics, biosimilars | Public domain. Monthly bulk files, downloaded on first use and kept 30 days. Listed patents only; don't use the dates as legal advice. |
+| [Open Targets Platform](https://platform.opentargets.org/) (EMBL-EBI and partners) | drug targets and mechanisms | CC0. Mechanisms come from ChEMBL: attribute ChEMBL when you publish them. |
 | [PubMed / E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25497/) (NCBI) | RWE publication counts | NCBI usage policy: ≤ 3 requests/second without a key (10 with one). Only counts and PMIDs are read; article text belongs to its publishers. |
 
 **DrugBank** is not used, and must not be bundled with this package: its licence forbids
@@ -517,15 +583,22 @@ automated clients, so it is not a built-in source.
 
 ## Demo app
 
-A five-page Streamlit app ships in [`app/demo/`](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo). It runs the SDK live against the public APIs — no installation, no Python required from the researcher's side.
+A six-page Streamlit app ships in [`app/demo/`](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo). It runs the SDK live against the public APIs — no installation, no Python required from the researcher's side.
 
 ```bash
-# Standard network:
+# With Docker:
 docker compose -f app/docker-compose.yml up --build
+# Without Docker, from a clone:
+pip install -e ".[pandas]" -r app/demo/requirements.txt
+cd app/demo && streamlit run app.py
 # Then open http://localhost:8501
 ```
 
-Pages: **Search Trials** · **Resolve Drugs** · **Company Pipeline** · **Real-World Evidence** · **Landscape**
+Pages: **Search Trials** · **Resolve Drugs** · **Company Pipeline** · **Real-World Evidence** · **Landscape** · **Patents & Exclusivity**
+
+The Landscape page searches by disease, keyword, drug, company or target, with optional US
+patents and drug targets, and has a **Loss of exclusivity** tab. The demo app is not part of
+the PyPI package.
 
 ## Development
 

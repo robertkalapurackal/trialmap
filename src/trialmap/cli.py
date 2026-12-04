@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Command-line interface: ``trialmap trials | landscape | resolve | rwe | patents | cache``.
+"""Command-line interface: ``trialmap trials | landscape | resolve | rwe | patents | target |
+cache``.
 
 Writes CSV or JSON with the standard library only (pandas is not needed).
 """
@@ -42,12 +43,14 @@ from .rwe import (
     FdaAdverseEventsSource,
     FdaApprovalsSource,
     FdaExclusivitySource,
+    MechanismSource,
     PubMedSource,
     RweCollector,
     SQLiteEvidenceCache,
     default_rwe_cache_path,
     pipeline_rwe,
 )
+from .targets import OpenTargetsClient
 
 log = logging.getLogger("trialmap")
 
@@ -65,6 +68,8 @@ examples:
   trialmap landscape '"atopic dermatitis"' --by disease --pivot company,phase
   trialmap landscape "Novartis | Novartis Pharmaceuticals" --by company --rwe --out novartis
   trialmap landscape '"atopic dermatitis"' --by disease --loe-within 3 --out ad
+  trialmap landscape IL13 --by target --condition '"atopic dermatitis"' --pivot drug,phase
+  trialmap target JAK1
   trialmap resolve "NSC 740" 10-1074 triapine
   trialmap rwe methotrexate bevacizumab
   trialmap rwe upadacitinib dupilumab --rwe-sources fda,patents
@@ -139,6 +144,7 @@ RWE_SOURCES = {
     "faers": FdaAdverseEventsSource,
     "pubmed": PubMedSource,
     "patents": FdaExclusivitySource,
+    "mechanism": MechanismSource,
 }
 DEFAULT_RWE_SOURCES = "ctgov,fda,faers,pubmed"  # patents is opt-in: it downloads FDA files
 
@@ -156,6 +162,8 @@ def make_collector(args: argparse.Namespace) -> RweCollector:
             sources.append(PubMedSource(user_agent=args.user_agent, api_key=key))
         elif name == "patents":
             sources.append(FdaExclusivitySource(user_agent=args.user_agent))
+        elif name == "mechanism":
+            sources.append(MechanismSource(user_agent=args.user_agent))
         else:
             raise SystemExit(f"unknown RWE source {name!r}; choose from {', '.join(RWE_SOURCES)}")
     return RweCollector(sources, cache=not args.no_cache)
@@ -166,7 +174,8 @@ def _add_rwe_options(p: argparse.ArgumentParser, *, with_no_cache: bool) -> None
     g.add_argument(
         "--rwe-sources",
         default=DEFAULT_RWE_SOURCES,
-        help="comma-separated (ctgov, fda, faers, pubmed, patents). Default: %(default)s",
+        help="comma-separated (ctgov, fda, faers, pubmed, patents, mechanism). "
+        "Default: %(default)s",
     )
     if with_no_cache:
         g.add_argument("--no-cache", action="store_true", help="don't use the on-disk cache")
@@ -257,6 +266,7 @@ def cmd_landscape(args: argparse.Namespace) -> int:
     if args.rwe and args.no_resolve:
         raise SystemExit("--rwe needs drug names: drop --no-resolve")
     patents = args.patents or args.loe_within is not None
+    with_targets = args.targets or args.by == "target"
     if patents and args.no_resolve:
         raise SystemExit("--patents and --loe-within need drug names: drop --no-resolve")
     pivot_dims: list[str] = []
@@ -281,16 +291,28 @@ def cmd_landscape(args: argparse.Namespace) -> int:
                 rwe_top=args.rwe_top,
                 max_studies=args.max_studies,
                 sponsor_classes=None if args.all_sponsors else ("INDUSTRY",),
+                condition=args.condition,
             )
+        except ValueError as exc:  # e.g. a target Open Targets doesn't know
+            raise SystemExit(f"error: {exc}") from exc
         finally:
             if resolver is not None:
                 resolver.close()
             if collector is not None:
                 collector.close()
 
+    if result.target is not None:
+        names = ", ".join(d.name.lower() for d in result.target_drugs[:10])
+        more = "..." if len(result.target_drugs) > 10 else ""
+        t = result.target
+        known = f"{len(result.target_drugs)} drugs known: {names}{more}"
+        print(f"target {t.symbol} ({t.name}): {known}", file=sys.stderr)
     if not result.rows:
         print("No matching trials.", file=sys.stderr)
         return 1
+    if with_targets:
+        with RweCollector([MechanismSource(user_agent=args.user_agent)], cache=False) as tc:
+            result = result.add_evidence(tc, include_unresolved=True)
     if patents:
         # Patent lookups are local (after a one-off download), so every drug gets them, even
         # unresolved names: a brand ("SINGULAIR") still matches the Orange Book.
@@ -329,7 +351,9 @@ def cmd_landscape(args: argparse.Namespace) -> int:
         print_table(table)
 
     if args.loe_within is not None:
-        report = result.loe_report(args.loe_within, basis=args.loe_basis)
+        report = result.loe_report(
+            args.loe_within, basis=args.loe_basis, same_target_only=args.same_target_only
+        )
         drugs_path, challengers_path = report.to_csv(out)
         print(f"loe drugs -> {drugs_path}\nloe challengers -> {challengers_path}\n",
               file=sys.stderr)  # fmt: skip
@@ -353,7 +377,9 @@ def print_loe(report: LoeReport) -> None:
     print(f"\nPhase 3 challengers, not approved in the US ({len(report.challengers)})")
     challengers = [
         {"drug": c.drug, "phase3 trials": c.n_phase3_trials, "statuses": c.statuses[:40],
-         "latest start": c.latest_start_year, "companies": c.companies[:40]}
+         "latest start": c.latest_start_year, "companies": c.companies[:40],
+         **({"targets": c.targets, "same target as": c.same_target_as[:50]}
+            if any(x.targets for x in report.challengers) else {})}
         for c in report.challengers[:25]
     ]  # fmt: skip
     if challengers:
@@ -466,6 +492,34 @@ def cmd_patents(args: argparse.Namespace) -> int:
     return 0 if all(e.metrics["listed_in"] for e in found) else 2
 
 
+def cmd_target(args: argparse.Namespace) -> int:
+    with OpenTargetsClient(user_agent=args.user_agent) as ot:
+        target = ot.find_target(args.query)
+        if target is None:
+            print(f"no target matching {args.query!r} in Open Targets", file=sys.stderr)
+            return 2
+        drugs = ot.target_drugs(target)
+    rows = [
+        {
+            "drug": d.name.lower(),
+            "type": d.drug_type,
+            "stage": d.max_stage,
+            "brands": "; ".join(d.trade_names[:3]),
+            "codes": "; ".join(s for s in d.synonyms if any(c.isdigit() for c in s))[:40],
+            "chembl_id": d.chembl_id,
+        }
+        for d in drugs
+    ]
+    if args.json:
+        payload = {"target": {"id": target.id, "symbol": target.symbol, "name": target.name},
+                   "drugs": rows}  # fmt: skip
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print(f"{target.symbol} ({target.name}) {target.url}\n{len(drugs)} drugs and candidates\n")
+    print_table(rows)
+    return 0
+
+
 def cmd_cache(args: argparse.Namespace) -> int:
     clear = args.action == "clear"
     if not (clear and args.source):
@@ -573,7 +627,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--by",
         choices=list(SEARCH_BY),
         default="keyword",
-        help="keyword=all text, disease=conditions, drug=interventions, company=sponsors",
+        help="keyword=all text, disease=conditions, drug=interventions, company=sponsors, "
+        "target=drugs acting on a target (IL13, JAK1...)",
     )
     p.add_argument("--max-studies", type=int, default=200, metavar="N", help="default: %(default)s")
     p.add_argument(
@@ -620,6 +675,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="core = substance patent / 12-year exclusivity (default); protected_until = "
         "latest listed patent or exclusivity of any kind",
     )
+    g.add_argument(
+        "--same-target-only",
+        action="store_true",
+        help="with --loe-within and --targets: only challengers sharing a target with a drug "
+        "losing protection",
+    )
+    p.add_argument(
+        "--condition",
+        metavar="QUERY",
+        help="only trials for this condition, e.g. '\"atopic dermatitis\"' (not with --by disease)",
+    )
+    p.add_argument(
+        "--targets",
+        action="store_true",
+        help="add drug targets and mechanisms (Open Targets) for every drug; on by default "
+        "for --by target",
+    )
     p.add_argument("--format", choices=["csv", "json"], default="csv")
     p.add_argument("--out", default="trialmap", help="output prefix (default: %(default)s)")
     _add_resolver_options(p)
@@ -655,6 +727,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--combinations", action="store_true", help="include combination products (A; B)"
     )
     p.set_defaults(func=cmd_patents)
+
+    p = sub.add_parser(
+        "target",
+        help="every drug and clinical candidate acting on a target (Open Targets)",
+        epilog="Then: trialmap landscape QUERY --by target --condition '\"some disease\"'",
+    )
+    p.add_argument("query", help="gene symbol, name or Ensembl ID: IL13, IL-13, JAK1, PD-1")
+    p.add_argument("--json", action="store_true", help="print JSON")
+    p.set_defaults(func=cmd_target)
 
     p = sub.add_parser(
         "cache", help="inspect or clear the caches (drug names, RWE, FDA data files)"

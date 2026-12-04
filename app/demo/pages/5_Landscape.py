@@ -24,7 +24,7 @@ from trialmap.assets import AssetResolver, ChemblResolver, PubChemResolver
 from trialmap.exceptions import TrialmapError
 from trialmap.landscape import DIMENSIONS, MEASURES, Landscape, landscape
 from trialmap.loe import GROUP_LABELS
-from trialmap.rwe import FdaExclusivitySource, RweCollector
+from trialmap.rwe import FdaExclusivitySource, MechanismSource, RweCollector
 
 st.set_page_config(page_title="Landscape · trialmap", page_icon=FAVICON, layout="wide")
 
@@ -46,6 +46,7 @@ DIM_LABELS = {
     "study_type": "Study type",
     "start_year": "Start year",
     "condition": "Condition",
+    "target": "Drug target",
 }
 MEASURE_LABELS = {
     "trials": "Trials (distinct)",
@@ -58,6 +59,7 @@ MODES = {
     "Keyword": ("keyword", "CAR-T"),
     "Drug": ("drug", "dupilumab"),
     "Company": ("company", "Novartis | Novartis Pharmaceuticals"),
+    "Target": ("target", "IL13"),
 }
 
 # ── inputs ────────────────────────────────────────────────────────────────────
@@ -83,13 +85,33 @@ with st.sidebar:
         help="FDA Orange and Purple Books, for every resolved drug. Local lookups after a "
         "one-off ~2 MB download. Enables the Loss of exclusivity tab.",
     )
+    with_targets = st.checkbox(
+        "Add drug targets (Open Targets)",
+        value=True,
+        help="Mechanism of action and target genes for every drug: enables the Drug target "
+        "pivot and same-target matches in Loss of exclusivity. A few fast requests.",
+    )
     use_cache = st.checkbox("Use disk cache", value=True)
 
 by, placeholder = MODES[mode]
-query = st.text_input(
-    "Company name (aliases after |)" if by == "company" else f"{mode} search",
+LABELS = {
+    "company": "Company name (aliases after |)",
+    "target": "Target: gene symbol or name (IL13, IL-13, JAK1, PD-1…)",
+}
+q1, q2 = st.columns([3, 2]) if by != "disease" else (st.container(), None)
+query = q1.text_input(
+    LABELS.get(by, f"{mode} search"),
     placeholder=placeholder,
     help='Quote phrases for an exact match, e.g. "atopic dermatitis". OR works too.',
+)
+condition = (
+    q2.text_input(
+        "Only trials for condition (optional)",
+        placeholder='"atopic dermatitis"',
+        help="Narrows any search to one disease, e.g. IL13 drugs in atopic dermatitis.",
+    )
+    if q2 is not None
+    else ""
 )
 run = st.button("Explore", type="primary")
 
@@ -143,8 +165,9 @@ if run:
                     rwe_top=rwe_top,
                     max_studies=max_studies,
                     sponsor_classes=None if all_sponsors else ("INDUSTRY",),
+                    condition=condition.strip() or None,
                 )
-        except TrialmapError as exc:
+        except (TrialmapError, ValueError) as exc:
             status.update(label="Search failed", state="error")
             st.error(f"Error: {exc}")
             st.stop()
@@ -153,6 +176,13 @@ if run:
                 resolver.close()
             if collector is not None:
                 collector.close()
+        if with_targets:
+            st.write("Looking up drug targets (Open Targets)…")
+            try:
+                with RweCollector([MechanismSource()], cache=use_cache) as target_collector:
+                    result = result.add_evidence(target_collector, include_unresolved=True)
+            except TrialmapError as exc:
+                st.warning(f"Target data unavailable: {exc}")
         if with_patents and resolve:
             st.write("Looking up US patents and exclusivity (FDA Orange and Purple Books)…")
             try:
@@ -200,6 +230,18 @@ if ls is None:
 if not ls.rows:
     st.warning("No matching trials. Try a broader search, or include academic sponsors.")
     st.stop()
+
+if ls.target is not None:
+    known = ", ".join(f"{d.name.title()} ({d.max_stage.replace('_', ' ').lower()})"
+                      for d in ls.target_drugs[:12])  # fmt: skip
+    st.markdown(
+        f"**Target {ls.target.symbol}** ({ls.target.name}) · [Open Targets]({ls.target.url}) · "
+        f"{len(ls.target_drugs)} drugs known: {known}" + ("…" if len(ls.target_drugs) > 12 else "")
+    )
+    st.caption(
+        "Trials are found by these drugs' names and codes; they also list the other drugs "
+        "given in them (comparators, background therapy). Pivot by Drug target to separate them."
+    )
 
 summary = ls.summary()
 tiles = [
@@ -308,7 +350,14 @@ with tab_loe:
             "adds formulation, method-of-use and orphan protection, which can often be "
             "worked around.",
         )
-        report = ls.loe_report(years, basis=basis)  # type: ignore[arg-type]
+        has_targets = any(p.get("mechanism") for p in ls.evidence.values())
+        same_only = st.checkbox(
+            "Only challengers that share a target with a drug losing protection",
+            value=False,
+            disabled=not has_targets,
+            help="Needs drug targets (sidebar).",
+        )
+        report = ls.loe_report(years, basis=basis, same_target_only=same_only)  # type: ignore[arg-type]
         s = report.summary()
         t = st.columns(4)
         t[0].metric(f"Lose protection by {report.cutoff[:4]}", s["expiring"])

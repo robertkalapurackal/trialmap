@@ -28,6 +28,19 @@ All notable changes to this project are documented here. The format follows
 - CLI: `trialmap landscape --patents` and `--loe-within YEARS` (`--loe-basis`).
 - Demo app: a Patents & Exclusivity page, and on the Landscape page an "Add US patents &
   exclusivity" option with a Loss of exclusivity tab.
+- `trialmap.targets`: drug targets and mechanisms of action from the Open Targets Platform.
+  `OpenTargetsClient.drug()`, `.drugs_by_name()` (batched), `.find_target()` and
+  `.target_drugs()`. Names are matched exactly; ambiguous names get no targets.
+- `trialmap.rwe.MechanismSource` (`mechanism`): target and mechanism columns. Sources with a
+  `prefetch()` method are now called once with every drug by `Landscape.add_evidence()`.
+- `landscape(..., by="target")` searches trials for every drug acting on a target, and
+  `condition=` narrows any search to one disease; `Landscape.target`, `.target_drugs`,
+  `.targets_of()`, and a `target` pivot dimension.
+- Loss of exclusivity: `targets` on drugs and challengers, `same_target_as` on challengers,
+  and `same_target_only=`.
+- CLI: `trialmap target QUERY`, `landscape --by target --condition --targets
+  --same-target-only`, `mechanism` in `--rwe-sources`. Demo app: Target search mode, an
+  optional condition, "Add drug targets", the Drug target pivot and a same-target filter.
 - `trialmap.landscape`: one search (keyword, disease, drug or company) joined across trials,
   companies, drugs and, optionally, real-world evidence, as one row per trial × company × drug.
   `Landscape.summary()`, `.pivot(rows, columns, measure)`, `.drug_rows()`, `.trial_rows()`,

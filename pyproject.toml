@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "trialmap"
 dynamic = ["version"]
-description = "Typed ClinicalTrials.gov v2 API client, plus drug-code → asset resolution, company pipeline mapping and public real-world evidence."
+description = "Typed ClinicalTrials.gov v2 API client, plus drug-code → asset resolution, company pipelines, public real-world evidence, US patents and exclusivity, and drug targets."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -27,6 +27,11 @@ keywords = [
     "fda",
     "openfda",
     "pharmacovigilance",
+    "orange-book",
+    "patents",
+    "loss-of-exclusivity",
+    "drug-targets",
+    "open-targets",
     "pipeline-mapping",
     "clinical-research",
     "drug-development",
