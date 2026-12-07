@@ -6,49 +6,57 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
+One search now answers the competitive questions: who is running trials in a disease or on a
+target, which approved drugs lose US protection soon, and which phase 3 drugs are ready to
+replace them.
+
+### Highlights
+- **Landscape**: one search (keyword, disease, drug, company or target) joined across trials,
+  companies, drugs and evidence, as one pivotable table.
+- **US patents and exclusivity** from the FDA Orange and Purple Books, and a
+  **loss-of-exclusivity report**: approved drugs losing protection, next to the phase 3
+  challengers.
+- **Drug targets and mechanisms** from Open Targets: search trials by target (`IL13`, `JAK1`)
+  and pivot by target.
+- **Faster drug-name lookups**, several at a time.
+
 ### Added
-- `trialmap.regulatory`: US patents and exclusivities from FDA's own data. `OrangeBook`
-  (small molecules: listed patents, with pediatric extensions merged, exclusivities and
-  generics) and `PurpleBook` (biologics: 12-year reference-product and orphan exclusivity,
-  biosimilars and interchangeables). Monthly bulk files are downloaded on first use, kept for
-  30 days and searched locally; an older copy is used if a refresh fails. `.protection(drug)`
-  accepts an INN, a salt form or a brand name. Both Purple Book layouts FDA has published are
-  read.
-- `trialmap.rwe.FdaExclusivitySource` (`fda_exclusivity`): the same data as evidence columns
-  (`protected_until`, `substance_patent_expiry`, `n_generics`, `n_biosimilars`...) for
-  `RweCollector`, `pipeline_rwe()` and `landscape()`. Opt-in.
-- CLI: `trialmap patents DRUG...` (`--json`, `--refresh`, `--combinations`), `patents` in
-  `--rwe-sources`, and the FDA files in `trialmap cache info|clear`.
-- `trialmap.loe`: `loe_report(landscape, within_years)` groups a landscape's approved drugs by
-  when their US protection ends (`expiring`, `already_open`, `protected`, `no_date`) and lists
-  the phase 3 drugs not yet approved in the US as challengers. `basis="core"` (substance
-  patent / 12-year exclusivity) or `"protected_until"`. Also `Landscape.loe_report()`.
-- `Landscape.add_evidence(collector, top=None, include_unresolved=False)` adds evidence after
-  the search, keeping what was collected before; `landscape(collector=...)` now uses it.
-- CLI: `trialmap landscape --patents` and `--loe-within YEARS` (`--loe-basis`).
-- Demo app: a Patents & Exclusivity page, and on the Landscape page an "Add US patents &
-  exclusivity" option with a Loss of exclusivity tab.
-- `trialmap.targets`: drug targets and mechanisms of action from the Open Targets Platform.
-  `OpenTargetsClient.drug()`, `.drugs_by_name()` (batched), `.find_target()` and
-  `.target_drugs()`. Names are matched exactly; ambiguous names get no targets.
-- `trialmap.rwe.MechanismSource` (`mechanism`): target and mechanism columns. Sources with a
-  `prefetch()` method are now called once with every drug by `Landscape.add_evidence()`.
-- `landscape(..., by="target")` searches trials for every drug acting on a target, and
-  `condition=` narrows any search to one disease; `Landscape.target`, `.target_drugs`,
-  `.targets_of()`, and a `target` pivot dimension.
-- Loss of exclusivity: `targets` on drugs and challengers, `same_target_as` on challengers,
-  and `same_target_only=`.
-- CLI: `trialmap target QUERY`, `landscape --by target --condition --targets
-  --same-target-only`, `mechanism` in `--rwe-sources`. Demo app: Target search mode, an
-  optional condition, "Add drug targets", the Drug target pivot and a same-target filter.
-- `trialmap.landscape`: one search (keyword, disease, drug or company) joined across trials,
-  companies, drugs and, optionally, real-world evidence, as one row per trial × company × drug.
-  `Landscape.summary()`, `.pivot(rows, columns, measure)`, `.drug_rows()`, `.trial_rows()`,
-  `.to_csv()` and `.to_frame()`. Pivots count distinct trials, drugs or companies.
-- CLI: `trialmap landscape QUERY --by disease|drug|keyword|company`, with `--pivot`,
-  `--measure`, `--top`, `--rwe` and `--rwe-top`.
-- Demo app: a Landscape page with summary tiles, pivot and heatmap, treemap, drugs, trials and
-  CSV downloads.
+- **Landscape** (`trialmap.landscape`): `landscape(query, by=...)` gives one row per trial ×
+  company × drug. `Landscape.summary()`, `.pivot(rows, columns, measure)`, `.drug_rows()`,
+  `.trial_rows()`, `.to_csv()` and `.to_frame()`; pivots count distinct trials, drugs or
+  companies. `condition=` narrows any search to one disease.
+  `Landscape.add_evidence(collector, top=None, include_unresolved=False)` adds evidence after
+  the search, keeping what was collected before; sources with a `prefetch()` method are called
+  once with every drug.
+- **Patents and exclusivity** (`trialmap.regulatory`): `OrangeBook` (small molecules: listed
+  patents, with pediatric extensions merged, exclusivities and generics) and `PurpleBook`
+  (biologics: 12-year reference-product and orphan exclusivity, biosimilars and
+  interchangeables). Monthly bulk files are downloaded on first use, kept for 30 days and
+  searched locally; an older copy is used if a refresh fails. `.protection(drug)` accepts an
+  INN, a salt form or a brand name. Both Purple Book layouts FDA has published are read.
+- `trialmap.rwe.FdaExclusivitySource` (`fda_exclusivity`, opt-in): the same data as evidence
+  columns (`protected_until`, `core_expiry`, `substance_patent_expiry`, `n_generics`,
+  `n_biosimilars`...).
+- **Loss of exclusivity** (`trialmap.loe`): `loe_report(landscape, within_years)`, also
+  `Landscape.loe_report()`, groups approved drugs by when their US protection ends (`expiring`,
+  `already_open`, `protected`, `no_date`) and lists the phase 3 drugs not yet approved in the US
+  as challengers. `basis="core"` (substance patent / 12-year exclusivity) or
+  `"protected_until"`; with targets, `same_target_as` and `same_target_only=`.
+- **Targets** (`trialmap.targets`): `OpenTargetsClient.drug()`, `.drugs_by_name()` (batched),
+  `.find_target()` and `.target_drugs()`. Names are matched exactly; ambiguous names get no
+  targets. `trialmap.rwe.MechanismSource` (`mechanism`) adds target and mechanism columns.
+  `landscape(..., by="target")` searches trials for every drug acting on a target;
+  `Landscape.target`, `.target_drugs`, `.targets_of()` and a `target` pivot dimension.
+- **CLI**: `trialmap landscape QUERY --by disease|drug|keyword|company|target` with `--pivot`,
+  `--measure`, `--top`, `--rwe`, `--rwe-top`, `--condition`, `--patents`, `--targets`,
+  `--loe-within YEARS`, `--loe-basis` and `--same-target-only`; `trialmap patents DRUG...`;
+  `trialmap target QUERY`; `patents` and `mechanism` in `--rwe-sources`; the FDA files in
+  `trialmap cache info|clear`.
+- **Demo app**: a Landscape page (summary tiles, pivot and heatmap, treemap, drugs, trials, CSV
+  downloads; target search, condition filter, US patents and drug targets, and a Loss of
+  exclusivity tab) and a Patents & Exclusivity page.
 
 ### Changed
 - Drug-name lookups run in parallel: `AssetResolver(workers=8)` looks up several drugs at the
@@ -57,23 +65,18 @@ All notable changes to this project are documented here. The format follows
   unchanged; each resolver's rate limit still applies. ChEMBL gets at most 3 requests at once
   (`max_concurrency`), and drugs whose lookup failed on a busy server are retried one at a time
   after the parallel pass. CLI: `--workers N` (1 = one at a time).
-
-### Changed
-- New "Hex lens" logo and brand: README header, demo app theme (colours, fonts, sidebar logo,
-  favicon, navigation icons, chart colours) and the marketing site, in light and dark mode.
-  Logo files and palette are in `docs/brand/`.
-- Website: navy hero with the full logo, a light/dark toggle (remembered per browser), phase-bar accents on section labels, code highlighting
-  and comparison-table colours from the brand palette (all text at WCAG AA in light and dark).
+- `HttpClient` accepts JSON request bodies (for GraphQL).
+- New "Hex lens" logo and brand: README header, demo app theme and the website, in light and
+  dark mode. Logo files and palette are in `docs/brand/`.
 
 ### Fixed
 - `Landscape.summary()["fda_approved"]` counted only openFDA approvals and showed 0 when only
   other evidence was collected; it now also counts drugs in the Orange or Purple Book, and is
   left out when neither source was used.
-- Demo app, Real-World Evidence page: the observational-studies tile always showed 0 because it
-  read a metric name the library doesn't return (`n_observational` instead of `n_studies`). It
-  now shows the study count, with the number still active.
-- Website: the "Search trials" example used `filter_phase`, which doesn't exist; it now filters
-  by phase with `filter_advanced="AREA[Phase]PHASE3"` and shows real output.
+- Demo app, Real-World Evidence page: the observational-studies tile always showed 0 (it read
+  `n_observational` instead of `n_studies`).
+- Website: the "Search trials" example used `filter_phase`, which doesn't exist; it now uses
+  `filter_advanced="AREA[Phase]PHASE3"`.
 
 ## [0.1.2] - 2026-11-23
 
@@ -120,7 +123,8 @@ All notable changes to this project are documented here. The format follows
 - **CLI:** `trialmap trials | resolve | rwe | cache`, writing CSV or JSON; `trials --rwe` adds
   an `<out>_rwe` file.
 
-[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/robertkalapurackal/trialmap/releases/tag/v0.1.0
