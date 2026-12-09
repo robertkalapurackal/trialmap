@@ -6,6 +6,32 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **FDA Complete Response Letters** (`trialmap.regulatory.CompleteResponseLetters`): the
+  letters FDA sends when it will not approve an NDA or BLA, from the openFDA bulk file
+  (downloaded on first use, kept 30 days, searched locally). Search by drug
+  (`for_drug(drug, names=..., applications=...)`), application or company. Each `CrlLetter`
+  has its date, applications, company, later approval status and `deficiency_areas` (product
+  quality, facility inspection, clinical, clinical pharmacology, nonclinical, device / human
+  factors, REMS), read from the letter's section headings.
+- `trialmap.rwe.FdaCrlSource` (`fda_crl`, opt-in): the same as evidence columns
+  (`n_letters`, `latest_letter`, `approved_after_latest`, `deficiency_areas`...). It takes
+  each drug's applications and brand names from the Orange and Purple Books, because letters
+  often name a drug only by brand or research code.
+- CLI: `trialmap crl DRUG[:CODE,...] [--company NAME]`; `crl` in `--rwe-sources`.
+- `trials_for_companies(..., fallback=True)` and `trialmap trials --fallback-names`: when a
+  company name finds nothing, retry shorter forms (`"HOOKIPA Pharma Inc."` → `"HOOKIPA"`).
+  `fallback_names()` lists them.
+- `strip_legal_suffix()`: a company name without its legal form.
+
+### Changed
+- **Company names ignore legal forms.** `Company("Merus N.V.")` now finds the trials of
+  "Merus B.V." (before: none), and `"miRecule. inc"` searches `"miRecule"`. Inc, LLC, Ltd,
+  PLC, N.V., B.V., GmbH, AG, A/S, AB, S.A., S.p.A., K.K. and others are dropped from the
+  search and from sponsor matching. When the name given has a legal form, a matching sponsor
+  must also look like a company (not a person or a foundation). `exact=True` keeps the old,
+  exact behaviour. `TrialSponsor.query` is now the name as searched.
+
 ## [0.2.0] - 2026-12-07
 
 One search now answers the competitive questions: who is running trials in a disease or on a

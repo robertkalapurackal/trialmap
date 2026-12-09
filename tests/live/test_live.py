@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from trialmap import CTGovClient
+from trialmap import CTGovClient, trials_for_companies
 from trialmap.assets import AssetResolver
-from trialmap.regulatory import OrangeBook, PurpleBook
+from trialmap.regulatory import CompleteResponseLetters, OrangeBook, PurpleBook
 from trialmap.rwe import RweCollector
 from trialmap.targets import OpenTargetsClient
 
@@ -68,3 +68,18 @@ def test_open_targets_schema() -> None:
         assert il13 is not None
         assert il13.symbol == "IL13"
         assert "LEBRIKIZUMAB" in [d.name for d in ot.target_drugs(il13)]
+
+
+def test_company_legal_form_is_ignored() -> None:
+    # registered as "Merus B.V."; the public company is "Merus N.V."
+    rows = trials_for_companies(["Merus N.V."], max_studies=50)
+    assert rows
+    assert all("Merus" in r.sponsor_name for r in rows)
+
+
+def test_crl_file_downloads_and_parses(tmp_path: Path) -> None:
+    crl = CompleteResponseLetters.load(tmp_path / "crl.json.zip")
+    assert len(crl) > 400
+    leb = crl.for_drug("lebrikizumab")
+    assert [x.applications for x in leb] == [("BLA761306",)]
+    assert leb[0].letter_date == "2023-09-28"

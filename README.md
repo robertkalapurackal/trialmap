@@ -227,7 +227,17 @@ rows = companies_for_keywords('"atopic dermatitis" OR eczema', field="cond")
 returned trial is filtered again, sponsor by sponsor:
 - The company name or an alias must appear as whole words, ignoring case and punctuation.
   "NCI" matches "National Cancer Institute (NCI)", not "NCIC Clinical Trials Group".
-- `Company(..., exact=True)` requires the whole sponsor name to match.
+- Legal forms are ignored: `"Merus N.V."` finds trials registered by "Merus B.V.", and
+  `"Novo Nordisk A/S"` finds "Novo Nordisk A/S" and "Dicerna Pharmaceuticals, Inc., a Novo
+  Nordisk company". Inc, LLC, Ltd, PLC, N.V., B.V., GmbH, AG, A/S, AB, S.A., S.p.A., K.K. and
+  others are dropped before searching (`strip_legal_suffix`). When you give a legal form, the
+  sponsor must also look like a company, so "Adela, Inc." does not match a person called Adela,
+  and "Novo Nordisk A/S" does not match the Novo Nordisk Foundation.
+- `Company(..., exact=True)` requires the whole sponsor name, legal form included, to match.
+- `trials_for_companies(..., fallback=True)` retries shorter names when a name finds nothing:
+  `"HOOKIPA Pharma Inc."` → `"HOOKIPA"` (registered as "Hookipa Biotech GmbH"). It is off by
+  default, because a short name can match unrelated sponsors; each row's `query` says which
+  name found it.
 
 Only the record sections the pipeline needs are fetched (`PIPELINE_FIELDS`), which keeps pages
 small.
@@ -351,6 +361,54 @@ If FDA's site refuses the download, download the files yourself
 ([Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files),
 [Purple Book](https://purplebooksearch.fda.gov/downloads)) and use `OrangeBook.from_file(path)`
 or `PurpleBook.from_file(path)`.
+
+### Complete Response Letters: has FDA turned a drug down, and why?
+
+A Complete Response Letter is FDA's answer when it will not approve an NDA or BLA as submitted.
+FDA has published several hundred since 2025, through openFDA. `CompleteResponseLetters` reads
+the bulk file (about 1 MB, downloaded on first use and kept 30 days) and searches it locally.
+
+```python
+from trialmap.regulatory import CompleteResponseLetters
+
+crl = CompleteResponseLetters.load()
+for x in crl.for_drug("lebrikizumab"):
+    x.letter_date, x.company, x.applications, x.approved_later, x.deficiency_areas
+# ('2023-09-28', 'Eli Lilly and Company', ('BLA761306',), True, ('product quality',))
+crl.for_application("BLA 761248")  # by NDA / BLA
+crl.for_company("Eli Lilly")  # every letter to a company
+```
+
+Letters often name the drug only by brand or research code ("Kisunla (LY3002813)"), so
+`for_drug` also takes `names=` and `applications=`. The evidence source `FdaCrlSource` fills
+both in from the Orange and Purple Books, so approved drugs are found however the letter
+names them; add research codes for drugs never approved:
+`FdaCrlSource(names={"donanemab": ["LY3002813"]})`, or `--rwe-sources ...,crl`.
+
+```console
+$ trialmap crl lebrikizumab donanemab sotagliflozin
+lebrikizumab: 1 letter(s)
+  2023-09-28  BLA761306    Eli Lilly and Company
+    approved later; areas: product quality
+
+donanemab: 1 letter(s)
+  2023-01-18  BLA761248    Eli Lilly and Company
+    approved later; areas: product quality; clinical
+
+sotagliflozin: 1 letter(s)
+  2024-12-20  NDA210934    Lexicon Pharmaceuticals, Inc.
+    not approved since; areas: clinical
+```
+
+**How to read them:**
+- **Coverage is incomplete.** Most published letters date from 2020 on, so "no letter found"
+  does not mean a drug was never rejected.
+- **`deficiency_areas` comes from the letter's section headings** (product quality, facility
+  inspection, clinical, clinical pharmacology, nonclinical, device / human factors, REMS). It
+  shows what FDA objected to, not how serious it was: read the letter
+  ([openFDA CRL table](https://open.fda.gov/crltable/)) before drawing conclusions.
+- **Redacted.** Commercial and trade-secret details are blacked out, and the text comes from
+  scanned PDFs, so expect OCR errors.
 
 ## Landscape: one search, one table
 
@@ -494,6 +552,8 @@ $ trialmap landscape "Novartis | Novartis Pharmaceuticals" --by company --rwe --
 $ trialmap landscape '"atopic dermatitis"' --by disease --loe-within 3 --out ad
 $ trialmap rwe methotrexate bevacizumab --rwe-sources fda,faers
 $ trialmap patents upadacitinib adalimumab
+$ trialmap crl lebrikizumab donanemab:LY3002813 --company "Eli Lilly"
+$ trialmap trials --companies "HOOKIPA Pharma Inc." --fallback-names
 $ trialmap target JAK1
 $ trialmap landscape IL13 --by target --condition '"atopic dermatitis"' --pivot target,phase
 $ trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
@@ -507,7 +567,8 @@ $ trialmap cache info
 
 With `--rwe` it also writes `<out>_rwe.csv`: each resolved asset row with its real-world
 evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`, and the opt-in
-`patents` and `mechanism`).
+`patents`, `crl` and `mechanism`). `--fallback-names` retries shorter forms of company names
+that find nothing.
 
 `landscape` writes `<out>_landscape.csv` (one row per trial, company and drug, plus evidence
 columns with `--rwe`), `<out>_drugs.csv` and `<out>_trials.csv`. With `--pivot ROWS[,COLUMNS]`
@@ -518,8 +579,10 @@ prints the loss-of-exclusivity report and writes `<out>_loe_drugs.csv` and
 (on by default for `--by target`), which the report then uses for `same_target_as`
 (`--same-target-only`). `--condition` narrows the search to one disease.
 
-`patents DRUG...` prints US protection per drug (`--json` for every patent), and
-`target QUERY` lists every drug and clinical candidate acting on a target.
+`patents DRUG...` prints US protection per drug (`--json` for every patent), `crl DRUG...`
+lists FDA Complete Response Letters per drug (research codes after a colon:
+`donanemab:LY3002813`; `--company NAME` for every letter to a company), and `target QUERY` lists
+every drug and clinical candidate acting on a target.
 
 A companies file has one company per line, with aliases after `|`:
 
@@ -567,12 +630,13 @@ governed by each provider's terms:
 | Source | Used for | Terms |
 |---|---|---|
 | [ClinicalTrials.gov](https://clinicaltrials.gov/about-site/terms-conditions) (U.S. NLM) | trial records | See the ClinicalTrials.gov terms and conditions. Records change over time, so keep the retrieval date (`CTGovClient.version()["dataTimestamp"]`) with your outputs, and don't imply NLM endorsement. |
-| [ChEMBL](https://chembl.gitbook.io/chembl-interface-documentation/about) (EMBL-EBI) | antibody/code → name | **CC BY-SA 3.0.** Attribute ChEMBL. Data derived from it that you *redistribute* must be shared under the same licence. |
+| [ChEMBL](https://chembl.gitbook.io/chembl-interface-documentation/about) (EMBL-EBI) | antibody/code → name | **CC BY-SA 3.0.** Attribute ChEMBL. Commercial use is allowed. Data derived from it that you *redistribute* must be shared under the same licence: that includes trialmap's resolver cache and exports with ChEMBL names, if you share them. ChEMBL's computed compound properties come from commercial software and carry its terms (trialmap does not read them). |
 | [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/programmatic-access) (NCBI) | small-molecule/peptide synonyms | NCBI usage policy: keep to ≤ 5 requests/second (the default here). Individual depositors' records may carry their own terms. |
 | [NCI Thesaurus / EVS](https://evs.nci.nih.gov/) (NCI) | optional resolver | NCIt is published under CC BY 4.0. Attribute NCI. |
 | [openFDA](https://open.fda.gov/terms/) (U.S. FDA) | approvals, labels, FAERS adverse events | Public domain (see the [openFDA licence](https://open.fda.gov/license/)). The data is unvalidated: don't use it for medical decisions, and don't imply FDA endorsement. ≤ 240 requests/minute without a key. |
 | [Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) and [Purple Book](https://purplebooksearch.fda.gov/) (U.S. FDA) | patents, exclusivities, generics, biosimilars | Public domain. Monthly bulk files, downloaded on first use and kept 30 days. Listed patents only; don't use the dates as legal advice. |
-| [Open Targets Platform](https://platform.opentargets.org/) (EMBL-EBI and partners) | drug targets and mechanisms | CC0. Mechanisms come from ChEMBL: attribute ChEMBL when you publish them. |
+| [Complete Response Letters](https://open.fda.gov/apis/transparency/completeresponseletters/) (U.S. FDA, via openFDA) | rejected applications, and why | Public domain ([openFDA licence](https://open.fda.gov/license/)). Bulk file, downloaded on first use and kept 30 days. Redacted by FDA; mostly 2020 on. |
+| [Open Targets Platform](https://platform-docs.opentargets.org/licence) (EMBL-EBI and partners) | drug targets and mechanisms | Open Targets' own data is CC0, but each source it integrates keeps its own licence (listed on the licence page). The mechanisms trialmap reads come from ChEMBL: attribute ChEMBL (CC BY-SA 3.0) when you publish them. |
 | [PubMed / E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25497/) (NCBI) | RWE publication counts | NCBI usage policy: ≤ 3 requests/second without a key (10 with one). Only counts and PMIDs are read; article text belongs to its publishers. |
 
 **DrugBank** is not used, and must not be bundled with this package: its licence forbids

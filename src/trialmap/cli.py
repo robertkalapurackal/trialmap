@@ -36,12 +36,13 @@ from .exceptions import TrialmapError
 from .landscape import DIMENSIONS, MEASURES, SEARCH_BY, landscape
 from .loe import LoeReport
 from .pipeline import build_pipeline
-from .regulatory import OrangeBook, PurpleBook, default_data_dir
+from .regulatory import CRL_PAGE, CompleteResponseLetters, OrangeBook, PurpleBook, default_data_dir
 from .rwe import (
     CtgovObservationalSource,
     EvidenceSource,
     FdaAdverseEventsSource,
     FdaApprovalsSource,
+    FdaCrlSource,
     FdaExclusivitySource,
     MechanismSource,
     PubMedSource,
@@ -74,6 +75,7 @@ examples:
   trialmap rwe methotrexate bevacizumab
   trialmap rwe upadacitinib dupilumab --rwe-sources fda,patents
   trialmap patents upadacitinib adalimumab
+  trialmap crl lebrikizumab donanemab:LY3002813 --company "Eli Lilly"
   trialmap trials --companies "National Cancer Institute" --max-studies 200 --rwe --out nci
   trialmap cache info
 
@@ -144,6 +146,7 @@ RWE_SOURCES = {
     "faers": FdaAdverseEventsSource,
     "pubmed": PubMedSource,
     "patents": FdaExclusivitySource,
+    "crl": FdaCrlSource,
     "mechanism": MechanismSource,
 }
 DEFAULT_RWE_SOURCES = "ctgov,fda,faers,pubmed"  # patents is opt-in: it downloads FDA files
@@ -162,6 +165,8 @@ def make_collector(args: argparse.Namespace) -> RweCollector:
             sources.append(PubMedSource(user_agent=args.user_agent, api_key=key))
         elif name == "patents":
             sources.append(FdaExclusivitySource(user_agent=args.user_agent))
+        elif name == "crl":
+            sources.append(FdaCrlSource(user_agent=args.user_agent))
         elif name == "mechanism":
             sources.append(MechanismSource(user_agent=args.user_agent))
         else:
@@ -204,7 +209,9 @@ def cmd_trials(args: argparse.Namespace) -> int:
                 text = Path(args.companies_file).read_text(encoding="utf-8")
                 lines += [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
             companies = [Company.parse(line) for line in lines]
-            rows = trials_for_companies(companies, client=ct, max_studies=args.max_studies)
+            rows = trials_for_companies(
+                companies, client=ct, max_studies=args.max_studies, fallback=args.fallback_names
+            )
 
     if not rows:
         print("No matching trials.", file=sys.stderr)
@@ -492,6 +499,45 @@ def cmd_patents(args: argparse.Namespace) -> int:
     return 0 if all(e.metrics["listed_in"] for e in found) else 2
 
 
+def cmd_crl(args: argparse.Namespace) -> int:
+    letters = CompleteResponseLetters.load(refresh=args.refresh, user_agent=args.user_agent)
+    names = {}
+    for item in args.names:
+        drug, _, extra = item.partition(":")
+        names[drug] = [x for x in extra.split(",") if x]
+    source = FdaCrlSource(letters=letters, names=names, user_agent=args.user_agent)
+    found = [source.fetch(drug) for drug in names]
+    by_company = letters.for_company(args.company) if args.company else []
+    if args.json:
+        doc = {"drugs": [e.to_dict() for e in found],
+               "company": [x.to_row() for x in by_company]}  # fmt: skip
+        print(json.dumps(doc, indent=2, ensure_ascii=False))
+        return 0
+    print(f"FDA Complete Response Letters, {len(letters)} published "
+          f"(openFDA, data {letters.data_date or '?'})\n")  # fmt: skip
+    for e in found:
+        m = e.metrics
+        if not m["n_letters"]:
+            print(f"{e.query}: no published letter\n")
+            continue
+        print(f"{e.query}: {m['n_letters']} letter(s)")
+        for i in e.items:
+            print(f"  {i['letter_date']}  {i['applications']:<12} {i['company']}")
+            later = {"Approved": "approved later", "Unapproved": "not approved since"}
+            status = later.get(str(i["approval_status"]), "status unknown")
+            print(f"    {status}; areas: {i['deficiency_areas'] or '-'}")
+        print()
+    if args.company:
+        print(f"{args.company}: {len(by_company)} letter(s)")
+        for x in by_company:
+            print(f"  {x.letter_date}  {'; '.join(x.applications):<12} {x.approval_status:<11} "
+                  f"{'; '.join(x.deficiency_areas) or '-'}")  # fmt: skip
+        print()
+    print(f"Letters: {CRL_PAGE}")
+    print("Coverage is mostly 2020 on: no letter found does not mean never rejected.")
+    return 0
+
+
 def cmd_target(args: argparse.Namespace) -> int:
     with OpenTargetsClient(user_agent=args.user_agent) as ot:
         target = ot.find_target(args.query)
@@ -602,6 +648,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="field searched by --keywords: term=all text, cond=conditions, intr=interventions",
     )
     p.add_argument("--all-sponsors", action="store_true", help="with --keywords: not only INDUSTRY")
+    p.add_argument(
+        "--fallback-names",
+        action="store_true",
+        help="with --companies: when a name finds nothing, retry shorter forms "
+        "(HOOKIPA Pharma Inc. -> HOOKIPA); check sponsor_name in the output",
+    )
     p.add_argument("--max-studies", type=int, metavar="N", help="cap per company / per query")
     p.add_argument("--no-resolve", action="store_true", help="skip drug → asset lookups")
     p.add_argument("--format", choices=["csv", "json"], default="csv")
@@ -727,6 +779,18 @@ def build_parser() -> argparse.ArgumentParser:
         "--combinations", action="store_true", help="include combination products (A; B)"
     )
     p.set_defaults(func=cmd_patents)
+
+    p = sub.add_parser(
+        "crl",
+        help="FDA Complete Response Letters: rejections of NDAs and BLAs, and why",
+        epilog="Downloads the openFDA file on first use (about 1 MB) and keeps it for 30 days. "
+        "Add research codes after a colon: donanemab:LY3002813.",
+    )
+    p.add_argument("names", nargs="*", metavar="DRUG", help="INN or brand, e.g. lebrikizumab")
+    p.add_argument("--company", metavar="NAME", help="also list every letter to this company")
+    p.add_argument("--json", action="store_true", help="print JSON")
+    p.add_argument("--refresh", action="store_true", help="download the file again")
+    p.set_defaults(func=cmd_crl)
 
     p = sub.add_parser(
         "target",

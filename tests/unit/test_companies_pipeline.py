@@ -10,7 +10,12 @@ from tests.conftest import MockClientFactory, load_json
 from tests.unit.test_resolver import Fake
 from trialmap import Company, Study, build_pipeline, companies_for_keywords, trials_for_companies
 from trialmap.assets import AssetResolver
-from trialmap.companies import PIPELINE_FIELDS, TrialSponsor
+from trialmap.companies import (
+    PIPELINE_FIELDS,
+    TrialSponsor,
+    fallback_names,
+    strip_legal_suffix,
+)
 
 
 def mk_study(
@@ -54,10 +59,86 @@ def test_company_matching(sponsor: str, expected: bool) -> None:
 def test_company_aliases_and_exact() -> None:
     sj = Company("Smith & Jones Biotech", aliases=("Example Labs, Inc.",))
     assert sj.matches("Example Labs, Inc.")
-    assert sj.spons_query() == '"Smith & Jones Biotech" OR "Example Labs, Inc."'
+    assert sj.spons_query() == '"Smith & Jones Biotech" OR "Example Labs"'
     exact = Company("Acme Inc.", exact=True)
     assert exact.matches("acme inc")
     assert not exact.matches("Acme Inc. Canada")
+    assert not exact.matches("Acme Ltd")  # exact keeps the legal form
+    assert exact.spons_query() == '"Acme Inc."'
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("Merus N.V.", "Merus"),
+        ("Merck & Co., Inc.", "Merck"),
+        ("Novo Nordisk A/S", "Novo Nordisk"),
+        ("miRecule. inc", "miRecule"),
+        ("Adela, Inc.", "Adela"),
+        ("Eli Lilly and Company", "Eli Lilly"),
+        ("Boehringer Ingelheim GmbH & Co. KG", "Boehringer Ingelheim"),
+        ("Daiichi Sankyo Co., Ltd.", "Daiichi Sankyo"),
+        ("AstraZeneca AB (publ)", "AstraZeneca"),
+        ("F. Hoffmann-La Roche Ltd", "F. Hoffmann-La Roche"),
+        ("Smith & Jones Biotech", "Smith & Jones Biotech"),
+        ("Acme-Bio", "Acme-Bio"),
+        ("AG", "AG"),  # nothing but a legal form: kept
+    ],
+)
+def test_strip_legal_suffix(name: str, expected: str) -> None:
+    assert strip_legal_suffix(name) == expected
+
+
+def test_legal_form_is_ignored_when_matching() -> None:
+    merus = Company("Merus N.V.")
+    assert merus.matches("Merus B.V.")
+    assert merus.matches("Merus")
+    assert not merus.matches("Merusa Labs")
+    # a legal form in the name asks for a company: a person who shares the name is not one
+    adela = Company("Adela, Inc.")
+    assert adela.matches("Adela, Inc")
+    assert adela.matches("Adela Bio Ltd")
+    assert not adela.matches("Adela Drozdova")
+    assert Company("Adela").matches("Adela Drozdova")  # no legal form: any whole-word match
+    novo = Company("Novo Nordisk A/S")
+    assert novo.matches("Dicerna Pharmaceuticals, Inc., a Novo Nordisk company")
+    assert not novo.matches("The Novo Nordisk Foundation Center for Basic Metabolic Research")
+    assert merus.spons_query() == '"Merus"'
+    # aliases that differ only by legal form collapse into one search term
+    assert Company("Acme Inc.", ("Acme Ltd", "Acme-Bio")).spons_query() == '"Acme" OR "Acme-Bio"'
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("HOOKIPA Pharma Inc.", ["HOOKIPA"]),
+        ("Alumis Bio Pharma Group", ["Alumis Bio Pharma", "Alumis Bio", "Alumis"]),
+        ("Galderma R&D", ["Galderma"]),
+        ("Sun Pharma Advanced Research Company Ltd", ["Sun Pharma Advanced", "Sun Pharma"]),
+        ("Merus N.V.", []),
+        ("UCB Biopharma SRL", []),  # "UCB" is too short to try alone
+    ],
+)
+def test_fallback_names(name: str, expected: list[str]) -> None:
+    assert fallback_names(name) == expected
+
+
+def test_fallback_retries_shorter_names_only_when_asked(mock_client: MockClientFactory) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.params["query.spons"] == '"HOOKIPA"':
+            return httpx.Response(
+                200, json={"studies": [mk_study("NCT9", ("Hookipa Biotech GmbH", "INDUSTRY"))]}
+            )
+        return httpx.Response(200, json={"studies": []})
+
+    client, rec = mock_client(handler)
+    assert trials_for_companies(["HOOKIPA Pharma Inc."], client=client) == []
+    assert [rec.params(i)["query.spons"] for i in range(len(rec.requests))] == ['"HOOKIPA Pharma"']
+
+    rows = trials_for_companies(["HOOKIPA Pharma Inc."], client=client, fallback=True)
+    assert [(r.nct_id, r.company, r.sponsor_name, r.query) for r in rows] == [
+        ("NCT9", "HOOKIPA Pharma Inc.", "Hookipa Biotech GmbH", "HOOKIPA")
+    ]
 
 
 def test_company_parse() -> None:
