@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+Company searches now find companies whatever legal form you type, and a new source shows
+whether FDA has turned a drug down, and why.
+
 ### Added
 - **FDA Complete Response Letters** (`trialmap.regulatory.CompleteResponseLetters`): the
   letters FDA sends when it will not approve an NDA or BLA, from the openFDA bulk file
@@ -149,7 +154,8 @@ replace them.
 - **CLI:** `trialmap trials | resolve | rwe | cache`, writing CSV or JSON; `trials --rwe` adds
   an `<out>_rwe` file.
 
-[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.0...v0.1.1
