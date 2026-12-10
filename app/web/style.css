@@ -141,6 +141,15 @@ nav {
   font-size: clamp(1rem, 2.5vw, 1.2rem);
   color: var(--on-navy-muted); max-width: 640px; margin: 0 auto 2.5rem;
 }
+.hero p.hero-new { font-size: .92rem; margin: -1.5rem auto 2.25rem; }
+.hero p.hero-new a { color: var(--on-navy-link); text-decoration: none; border-bottom: 1px solid rgba(141,184,242,.4); }
+.hero p.hero-new a:hover { border-bottom-color: var(--on-navy-link); }
+.new-tag {
+  display: inline-block; vertical-align: middle; margin-left: .35rem;
+  font-size: .62rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  padding: .12rem .45rem; border-radius: 999px;
+  background: var(--brand-light); color: var(--link);
+}
 .hero .install-box { background: var(--navy-raised); border-color: #24365A; color: var(--on-navy-link); }
 .hero .install-box .prompt { color: var(--on-navy-muted); }
 .hero .btn-secondary { color: var(--on-navy); border-color: rgba(243,247,251,.3); background: transparent; }
@@ -191,7 +200,7 @@ section:nth-child(odd) { background: var(--surface); }
 .section-sub { color: var(--text-muted); max-width: 560px; }
 
 /* ── feature grid ── */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
 .feature-card {
   background: var(--bg); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 1.4rem;

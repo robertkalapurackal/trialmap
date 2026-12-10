@@ -14,11 +14,9 @@ Or open `index.html` directly in a browser.
 
 ## Deploy to GitHub Pages
 
-Add `.github/workflows/deploy-web.yml` (see the repo for a template) to auto-publish
-the `app/web/` folder to GitHub Pages on every merge to main.
-
-Alternatively, drag the `app/web/` folder into Cloudflare Pages for instant free hosting
-with a CDN and automatic HTTPS.
+`.github/workflows/pages.yml` publishes this folder to
+https://robertkalapurackal.github.io/trialmap/ whenever a change under `app/web/` reaches `main`
+(or run the "Website" workflow by hand). The PyPI page links to it as the project's Homepage.
 
 ## Customise
 

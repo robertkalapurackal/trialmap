@@ -65,7 +65,7 @@ pandas = ["pandas>=1.5"]
 trialmap = "trialmap.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/robertkalapurackal/trialmap"
+Homepage = "https://robertkalapurackal.github.io/trialmap/"
 Documentation = "https://github.com/robertkalapurackal/trialmap#readme"
 Issues = "https://github.com/robertkalapurackal/trialmap/issues"
 Changelog = "https://github.com/robertkalapurackal/trialmap/blob/main/CHANGELOG.md"

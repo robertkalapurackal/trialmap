@@ -9,7 +9,7 @@ loss of exclusivity and drug targets, without writing any Python.
 From the **repo root**:
 
 ```bash
-docker compose -f app/docker-compose.yml up --build
+docker compose -f app/demo/docker-compose.yml up --build
 ```
 
 Then open **http://localhost:8501**.
