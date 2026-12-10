@@ -499,6 +499,10 @@ def cmd_patents(args: argparse.Namespace) -> int:
     return 0 if all(e.metrics["listed_in"] for e in found) else 2
 
 
+# Shown when no deficiency heading was recognised: the letter still gives reasons, in prose.
+UNCLASSIFIED = "not classified, read the letter"
+
+
 def cmd_crl(args: argparse.Namespace) -> int:
     letters = CompleteResponseLetters.load(refresh=args.refresh, user_agent=args.user_agent)
     names = {}
@@ -525,13 +529,13 @@ def cmd_crl(args: argparse.Namespace) -> int:
             print(f"  {i['letter_date']}  {i['applications']:<12} {i['company']}")
             later = {"Approved": "approved later", "Unapproved": "not approved since"}
             status = later.get(str(i["approval_status"]), "status unknown")
-            print(f"    {status}; areas: {i['deficiency_areas'] or '-'}")
+            print(f"    {status}; areas: {i['deficiency_areas'] or UNCLASSIFIED}")
         print()
     if args.company:
         print(f"{args.company}: {len(by_company)} letter(s)")
         for x in by_company:
             print(f"  {x.letter_date}  {'; '.join(x.applications):<12} {x.approval_status:<11} "
-                  f"{'; '.join(x.deficiency_areas) or '-'}")  # fmt: skip
+                  f"{'; '.join(x.deficiency_areas) or UNCLASSIFIED}")  # fmt: skip
         print()
     print(f"Letters: {CRL_PAGE}")
     print("Coverage is mostly 2020 on: no letter found does not mean never rejected.")

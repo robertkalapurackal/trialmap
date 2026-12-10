@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `trialmap crl` says "not classified, read the letter" instead of "-" when no deficiency
+  heading is recognised; most of those letters still give reasons in plain paragraphs.
+- README: the logo uses absolute URLs, so it shows on PyPI; new advice for company names that
+  other companies share once the legal form is dropped (Merck & Co. vs Merck KGaA).
+- The website (`app/web/`) covers 0.3.0 and is published to GitHub Pages at
+  https://robertkalapurackal.github.io/trialmap/, which is now the PyPI Homepage link.
+- The demo's compose file moved to `app/demo/docker-compose.yml`, with a fixed project name
+  (`trialmap-demo`).
+
 ## [0.3.0] - 2026-12-09
 
 Company searches now find companies whatever legal form you type, and a new source shows

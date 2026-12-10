@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/trialmap-logo-dark.svg">
-    <img alt="trialmap" src="docs/brand/trialmap-logo.svg" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/robertkalapurackal/trialmap/main/docs/brand/trialmap-logo-dark.svg">
+    <img alt="trialmap" src="https://raw.githubusercontent.com/robertkalapurackal/trialmap/main/docs/brand/trialmap-logo.svg" width="360">
   </picture>
 </p>
 
@@ -234,6 +234,11 @@ returned trial is filtered again, sponsor by sponsor:
   sponsor must also look like a company, so "Adela, Inc." does not match a person called Adela,
   and "Novo Nordisk A/S" does not match the Novo Nordisk Foundation.
 - `Company(..., exact=True)` requires the whole sponsor name, legal form included, to match.
+- Some names are shared once the legal form is gone: `"Merck & Co., Inc."` becomes "Merck",
+  which also matches Merck KGaA and Merck Serono, a different company. Give the distinctive name
+  first and a brand alias after it (`Merck Sharp & Dohme LLC|MSD` in a companies file), add
+  subsidiaries by name if you want them (`|Acceleron Pharma|Verona Pharma`), and don't use an
+  alias that shortens to the shared word. Check the `sponsor_name` column to see who matched.
 - `trials_for_companies(..., fallback=True)` retries shorter names when a name finds nothing:
   `"HOOKIPA Pharma Inc."` → `"HOOKIPA"` (registered as "Hookipa Biotech GmbH"). It is off by
   default, because a short name can match unrelated sponsors; each row's `query` says which
@@ -651,7 +656,7 @@ A six-page Streamlit app ships in [`app/demo/`](https://github.com/robertkalapur
 
 ```bash
 # With Docker:
-docker compose -f app/docker-compose.yml up --build
+docker compose -f app/demo/docker-compose.yml up --build
 # Without Docker, from a clone:
 pip install -e ".[pandas]" -r app/demo/requirements.txt
 cd app/demo && streamlit run app.py

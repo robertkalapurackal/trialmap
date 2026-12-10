@@ -300,6 +300,23 @@ def test_cli_crl(
     assert doc["drugs"][0]["metrics"]["n_letters"] == 1
 
 
+def test_cli_crl_unclassified_letter(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    text = "NDA 999999\nfor Examplinib tablets\nWe cannot approve. (1) The dose is unclear.\n"
+    crl = CompleteResponseLetters.from_records(
+        [_rec(text=text, application_number=["NDA 999999"], company_name="Example Pharma, Inc.")]
+    )
+    monkeypatch.setattr(CompleteResponseLetters, "load", classmethod(lambda cls, **kw: crl))
+    monkeypatch.setattr(FdaCrlSource, "_books", lambda self: (_Book({}), _Book({})))
+    assert cli.main(["crl", "examplinib", "--company", "Example Pharma"]) == 0
+    out = capsys.readouterr().out
+    assert "not approved since; areas: not classified, read the letter" in out
+    assert "Unapproved  not classified, read the letter" in out
+    assert "areas: -" not in out
+
+
 def test_letter_repr_hides_text(crl: CompleteResponseLetters) -> None:
     letter: CrlLetter = crl.letters[0]
     assert "text=" not in repr(letter)

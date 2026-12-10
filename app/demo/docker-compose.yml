@@ -1,19 +1,22 @@
-# Run the trialmap demo app locally.
+# Run the trialmap demo app locally. Run these commands from the repo root.
 #
 # STANDARD NETWORK:
-#   podman compose -f app/docker-compose.yml up --build
+#   podman compose -f app/demo/docker-compose.yml up --build
 #
 # CUSTOM CA (SSL-intercepting proxy):
 #   # Export your CA bundle into CA_CERT (macOS example), then build:
 #   export CA_CERT=$(security find-certificate -a -p /Library/Keychains/System.keychain)
-#   podman compose -f app/docker-compose.yml up --build
+#   podman compose -f app/demo/docker-compose.yml up --build
 #
 # Then open http://localhost:8501
+
+# Fixed project name, so containers and volumes are trialmap-demo-* wherever you run it from.
+name: trialmap-demo
 
 services:
   demo:
     build:
-      context: ..
+      context: ../..  # repo root: the image installs trialmap from src/
       dockerfile: app/demo/Dockerfile
       args:
         CA_CERT: "${CA_CERT:-}"  # set in shell for SSL-intercepting proxy networks

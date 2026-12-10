@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>trialmap — ClinicalTrials.gov. Without the boilerplate.</title>
-  <meta name="description" content="Typed Python SDK for the ClinicalTrials.gov v2 API, drug-code resolution, company pipelines, public real-world evidence, US patents and exclusivity, and drug targets.">
+  <meta name="description" content="Typed Python SDK for the ClinicalTrials.gov v2 API, drug-code resolution, company pipelines, public real-world evidence, US patents and exclusivity, FDA Complete Response Letters, and drug targets.">
   <meta property="og:title" content="trialmap">
   <meta property="og:description" content="ClinicalTrials.gov. Without the boilerplate.">
   <meta property="og:type" content="website">
@@ -53,8 +53,9 @@
     <h1>ClinicalTrials.gov.<br><span class="accent">Without the boilerplate.</span></h1>
     <p>
       Typed Python SDK for querying trials, resolving drug codes to canonical INNs,
-      building company pipelines and pulling public real-world evidence — all in a few lines.
+      building company pipelines, pulling public real-world evidence and checking FDA decisions — all in a few lines.
     </p>
+    <p class="hero-new"><a href="https://github.com/robertkalapurackal/trialmap/blob/main/CHANGELOG.md" target="_blank" rel="noopener">New in 0.3.0: FDA rejection letters, and company search that ignores legal forms →</a></p>
     <div class="install-box">
       <span class="prompt">$</span>
       <span>pip install trialmap</span>
@@ -86,7 +87,7 @@
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="10" y2="7"/><line x1="5" y1="12" x2="14" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg></div>
         <h3>Company pipeline builder</h3>
-        <p>Pass a list of sponsor names, get a company × asset pipeline table. Drugs that resolve to the same INN automatically merge across codes.</p>
+        <p>Pass a list of sponsor names, get a company × asset pipeline table. Legal forms are ignored, so "Merus N.V." finds "Merus B.V.", and drugs that resolve to the same INN merge across codes.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,18 9,13 13,15 19,8"/><circle cx="19" cy="8" r="1.8"/></svg></div>
@@ -97,6 +98,11 @@
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/></svg></div>
         <h3>Patents &amp; loss of exclusivity</h3>
         <p>US patents, exclusivities, generics and biosimilars from the FDA Orange and Purple Books. See which approved drugs lose protection soon, and the phase 3 drugs ready to replace them.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><line x1="9.5" y1="12" x2="14.5" y2="17"/><line x1="14.5" y1="12" x2="9.5" y2="17"/></svg></div>
+        <h3>FDA rejection letters <span class="new-tag">New</span></h3>
+        <p>Every Complete Response Letter FDA has published: when a drug was turned down, why (product quality, clinical, facility inspection and more), and whether it was approved later.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/></svg></div>
@@ -130,6 +136,7 @@
         <button class="tab-btn" onclick="showTab('resolve')">Resolve drugs</button>
         <button class="tab-btn" onclick="showTab('pipeline')">Company pipeline</button>
         <button class="tab-btn" onclick="showTab('rwe')">Real-world evidence</button>
+        <button class="tab-btn" onclick="showTab('crl')">FDA rejections</button>
       </div>
 
       <div id="tab-search" class="tab-panel active">
@@ -204,6 +211,21 @@ faers = profile.<span class="fn">get</span>(<span class="str">"fda_adverse_event
 pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
 <span class="fn">print</span>(pubmed.metrics[<span class="str">"n_articles"</span>])    <span class="cm"># 60000+</span></pre>
       </div>
+      <div id="tab-crl" class="tab-panel">
+<pre><span class="kw">from</span> trialmap.regulatory <span class="kw">import</span> CompleteResponseLetters
+
+crl = <span class="fn">CompleteResponseLetters</span>.<span class="fn">load</span>()   <span class="cm"># openFDA file, cached for 30 days</span>
+
+<span class="kw">for</span> letter <span class="kw">in</span> crl.<span class="fn">for_drug</span>(<span class="str">"donanemab"</span>, names=[<span class="str">"LY3002813"</span>]):
+    <span class="fn">print</span>(letter.letter_date, letter.applications, letter.company)
+    <span class="fn">print</span>(letter.deficiency_areas, letter.approved_later)
+
+<span class="cm"># 2023-01-18  ('BLA761248',)  Eli Lilly and Company</span>
+<span class="cm"># ('product quality', 'clinical')  True</span>
+
+<span class="cm"># Or from the command line:</span>
+<span class="cm"># $ trialmap crl lebrikizumab sotagliflozin --company "Eli Lilly"</span></pre>
+      </div>
     </div>
   </div>
 </section>
@@ -223,10 +245,12 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
       <div class="source-chip">PubMed <span class="badge">NCBI / Public</span></div>
       <div class="source-chip">FDA Orange &amp; Purple Books <span class="badge">Public domain</span></div>
       <div class="source-chip">Open Targets <span class="badge">CC0</span></div>
+      <div class="source-chip">FDA Complete Response Letters <span class="badge">Public domain</span></div>
     </div>
     <p style="margin-top:1.2rem; font-size:.85rem; color:var(--text-muted);">
       ChEMBL data carries a CC BY-SA 3.0 share-alike obligation — if you redistribute derived data,
       it must remain under CC BY-SA 3.0. trialmap is a query client only; it does not redistribute ChEMBL data.
+      Open Targets is CC0, but each source it integrates keeps its own licence.
     </p>
   </div>
 </section>
@@ -271,6 +295,7 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
           <li>Landscape: one search, one pivotable table</li>
           <li>US patents, exclusivity and loss of exclusivity</li>
           <li>Drug targets and search by target</li>
+          <li>FDA Complete Response Letters</li>
           <li>CLI and demo app</li>
         </ul>
         <p class="tier-note">Apache-2.0, on PyPI today.</p>
@@ -394,7 +419,7 @@ pubmed = profile.<span class="fn">get</span>(<span class="str">"pubmed"</span>)
       </div>
     </div>
     <p style="margin-top:1rem; font-size:.8rem; color:var(--text-muted);">
-      Data from ClinicalTrials.gov, ChEMBL, PubChem, openFDA and PubMed. Not for clinical decision-making.
+      Data from ClinicalTrials.gov, ChEMBL, PubChem, NCI EVS, openFDA, PubMed, the FDA Orange and Purple Books and Open Targets. Not for clinical decision-making.
       FAERS adverse-event counts are signals, not patient rates.
     </p>
   </div>

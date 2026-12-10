@@ -7,9 +7,9 @@ FROM python:3.12-slim-bookworm
 # set CA_CERT in your shell before running podman/docker compose:
 #
 #   export CA_CERT=$(security find-certificate -a -p /Library/Keychains/System.keychain)
-#   podman compose -f app/docker-compose.yml up --build
+#   podman compose -f app/demo/docker-compose.yml up --build
 #
-# docker-compose.yml passes CA_CERT into the build automatically (see args section).
+# app/demo/docker-compose.yml passes CA_CERT into the build automatically (see args section).
 ARG CA_CERT=""
 RUN if [ -n "$CA_CERT" ]; then \
       printf '%s\n' "$CA_CERT" >> /etc/ssl/certs/ca-certificates.crt; \
