@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-10
+
+The repository is public. The PyPI page now shows the logo and links to the new website.
+
 ### Changed
 
 - `trialmap crl` says "not classified, read the letter" instead of "-" when no deficiency
@@ -165,7 +169,8 @@ replace them.
 - **CLI:** `trialmap trials | resolve | rwe | cache`, writing CSV or JSON; `trials --rwe` adds
   an `<out>_rwe` file.
 
-[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/robertkalapurackal/trialmap/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.1...v0.1.2
