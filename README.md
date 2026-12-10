@@ -656,7 +656,7 @@ A six-page Streamlit app ships in [`app/demo/`](https://github.com/robertkalapur
 
 ```bash
 # With Docker:
-docker compose -f app/docker-compose.yml up --build
+docker compose -f app/demo/docker-compose.yml up --build
 # Without Docker, from a clone:
 pip install -e ".[pandas]" -r app/demo/requirements.txt
 cd app/demo && streamlit run app.py
