@@ -3,5 +3,5 @@
 #   pip install -e ../../.[pandas]
 #   pip install -r requirements.txt
 #   streamlit run app.py
-streamlit>=1.40.0
+streamlit>=1.54.0  # PYSEC-2026-212, PYSEC-2026-2285
 plotly>=5.24.0
