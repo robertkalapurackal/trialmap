@@ -4,5 +4,16 @@ Copyright 2026 The trialmap authors
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 trialmap does not include any third-party datasets. At run time it queries public services
-(ClinicalTrials.gov, ChEMBL, PubChem, NCI EVS); data obtained from them remains subject to
-each provider's own terms. In particular, ChEMBL data is licensed under CC BY-SA 3.0.
+(ClinicalTrials.gov, ChEMBL, PubChem, NCI EVS, Open Targets, openFDA, NCBI PubMed); data
+obtained from them remains subject to each provider's own terms. In particular:
+
+- ChEMBL data is licensed under CC BY-SA 3.0. Attribute ChEMBL and the release when you publish
+  results that use it.
+- Open Targets Platform data is CC0 (each source it integrates keeps its own licence). Drug
+  mechanisms of action in Open Targets come from ChEMBL (CC BY-SA 3.0), so attribute ChEMBL when
+  you publish them. Drug repurposing results (trialmap.repurposing) are built from them.
+- openFDA data (drug labels, adverse events, approvals) is in the public domain. It is
+  unvalidated, is not for medical decisions, and does not imply FDA endorsement.
+
+Results from trialmap.repurposing are hypotheses for expert review. They are not evidence that a
+drug works, and they are not medical, legal or investment advice.

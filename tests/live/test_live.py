@@ -70,6 +70,44 @@ def test_open_targets_schema() -> None:
         assert "LEBRIKIZUMAB" in [d.name for d in ot.target_drugs(il13)]
 
 
+def test_repurposing_cml() -> None:
+    """The December 2026 acceptance case: the targets and drug groups for CML, against the real
+    Open Targets, plus the counts the trial and literature lanes rest on. Counts drift, so the
+    checks compare drugs with each other instead of pinning numbers."""
+    from trialmap.repurposing import repurpose
+    from trialmap.rwe import CtgovInterventionalSource, PubMedSource
+
+    cml = "chronic myeloid leukemia"
+    with OpenTargetsClient() as ot:
+        report = repurpose(cml, client=ot, targets=10, evidence=())
+    assert report.disease.id == "MONDO_0011996"
+    top5 = [a.target.symbol for a in report.targets[:5]]
+    assert "ABL1" in top5
+    assert "BCR" in top5
+    approved = " ".join(d.drug for d in report.approved)
+    for drug in ("IMATINIB", "DASATINIB", "NILOTINIB", "BOSUTINIB", "PONATINIB", "ASCIMINIB"):
+        assert drug in approved
+    assert sum(d.drug.startswith("IMATINIB") for d in report.approved) == 1  # salts merged
+    candidates = [c.drug for c in report.candidates]
+    assert "AVAPRITINIB" in candidates  # acts on KIT, no CML indication
+    assert "BECAPLERMIN" not in candidates  # a PDGF agonist
+    assert report.data_dates["open_targets"]
+
+    with CtgovInterventionalSource(condition=cml) as trials, PubMedSource(condition=cml) as papers:
+        imatinib = (trials.fetch("imatinib").metrics["n_studies"],
+                    papers.fetch("imatinib").metrics["n_articles"])  # fmt: skip
+        avapritinib = (trials.fetch("avapritinib").metrics["n_studies"],
+                       papers.fetch("avapritinib").metrics["n_articles"])  # fmt: skip
+    assert isinstance(imatinib[0], int)
+    assert isinstance(imatinib[1], int)
+    assert isinstance(avapritinib[0], int)
+    assert isinstance(avapritinib[1], int)
+    assert imatinib[0] > 100
+    assert imatinib[1] > 1000
+    assert avapritinib[0] <= 2
+    assert avapritinib[1] < 50
+
+
 def test_company_legal_form_is_ignored() -> None:
     # registered as "Merus B.V."; the public company is "Merus N.V."
     rows = trials_for_companies(["Merus N.V."], max_studies=50)

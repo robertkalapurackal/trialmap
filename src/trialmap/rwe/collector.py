@@ -32,6 +32,14 @@ def _key(drug: str) -> str:
     return " ".join(drug.casefold().split())
 
 
+def _cache_key(source: EvidenceSource, drug: str) -> str:
+    """The cache key: the drug, plus the source's ``cache_scope`` when it has one. A source
+    whose answer depends on more than the drug (``PubMedSource(condition=...)``) sets it, so
+    two searches never share an entry; the source name stays the same."""
+    scope = getattr(source, "cache_scope", None)
+    return f"{_key(drug)}|{scope}" if scope else _key(drug)
+
+
 @dataclass(frozen=True, slots=True)
 class RweProfile:
     """Everything collected for one drug: one :class:`Evidence` per source that answered,
@@ -101,10 +109,10 @@ class RweCollector:
             self.cache = cache
 
     def collect(self, drug: str) -> RweProfile:
-        key = _key(drug)
         found: list[Evidence] = []
         errors: list[str] = []
         for source in self.sources:
+            key = _cache_key(source, drug)
             cached = self.cache.get(source.name, key)
             if cached is not None:
                 found.append(cached)

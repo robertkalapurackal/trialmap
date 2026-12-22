@@ -16,8 +16,11 @@ signals, not rates: see :mod:`trialmap.rwe.sources`.
 
 Opt-in: :class:`FdaExclusivitySource`, US patents and exclusivities from the FDA Orange and
 Purple Books (see :mod:`trialmap.regulatory`), :class:`FdaCrlSource`, FDA Complete Response
-Letters (rejections, and why), and :class:`MechanismSource`, targets and
-mechanisms of action from Open Targets (see :mod:`trialmap.targets`).
+Letters (rejections, and why), :class:`FdaLabelSource`, which body systems a US label's boxed
+warning names, :class:`CtgovInterventionalSource`, interventional trials of a drug (in a
+disease), and :class:`MechanismSource`, targets and mechanisms of action from Open Targets (see
+:mod:`trialmap.targets`). :class:`PubMedSource` also takes a ``condition`` for drug-and-disease
+paper counts. These feed :mod:`trialmap.repurposing`.
 """
 
 from .base import Evidence, EvidenceSource, Scalar
@@ -30,9 +33,11 @@ from .cache import (
 from .collector import PipelineRwe, RweCollector, RweProfile, pipeline_rwe
 from .crl import FdaCrlSource
 from .exclusivity import FdaExclusivitySource
+from .label import BOXED_WARNING_ORGANS, FdaLabelSource, match_boxed_warning
 from .mechanism import MechanismSource
 from .sources import (
     RWE_FILTER,
+    CtgovInterventionalSource,
     CtgovObservationalSource,
     FdaAdverseEventsSource,
     FdaApprovalsSource,
@@ -40,7 +45,9 @@ from .sources import (
 )
 
 __all__ = [
+    "BOXED_WARNING_ORGANS",
     "RWE_FILTER",
+    "CtgovInterventionalSource",
     "CtgovObservationalSource",
     "Evidence",
     "EvidenceCache",
@@ -49,6 +56,7 @@ __all__ = [
     "FdaApprovalsSource",
     "FdaCrlSource",
     "FdaExclusivitySource",
+    "FdaLabelSource",
     "MechanismSource",
     "MemoryEvidenceCache",
     "PipelineRwe",
@@ -58,5 +66,6 @@ __all__ = [
     "SQLiteEvidenceCache",
     "Scalar",
     "default_rwe_cache_path",
+    "match_boxed_warning",
     "pipeline_rwe",
 ]

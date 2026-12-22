@@ -13,8 +13,9 @@ Quick start::
             print(study.nct_id, study.phases, study.brief_title)
 
 See :mod:`trialmap.assets`, :mod:`trialmap.companies` and :mod:`trialmap.pipeline` for the
-asset-mapping workflows, :mod:`trialmap.rwe` for real-world evidence, and
-:mod:`trialmap.landscape` for all of them from one search.
+asset-mapping workflows, :mod:`trialmap.rwe` for real-world evidence,
+:mod:`trialmap.landscape` for all of them from one search, and :mod:`trialmap.repurposing` for
+drug repurposing hypotheses from a disease.
 """
 
 from __future__ import annotations

@@ -9,6 +9,8 @@ Source (``name``)          What it counts                                  Provi
                                                                            label)
 ``fda_adverse_events``     spontaneous adverse-event reports (FAERS)       openFDA (event)
 ``pubmed``                 observational / real-world-data publications    NCBI E-utilities
+                           (or papers on a drug and a disease)
+``ctgov_interventional``   interventional trials of a drug (in a disease)    ClinicalTrials.gov
 =========================  ==============================================  ===================
 
 Read the numbers for what they are. FAERS counts *reports*, not patients or rates: a drug that
@@ -26,7 +28,8 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import re
-from collections.abc import Iterable, Mapping
+import threading
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 from urllib.parse import quote, urlencode
 
@@ -38,6 +41,7 @@ from ..exceptions import APIError, EvidenceError
 from .base import Evidence, Scalar
 
 __all__ = [
+    "CtgovInterventionalSource",
     "CtgovObservationalSource",
     "FdaAdverseEventsSource",
     "FdaApprovalsSource",
@@ -325,9 +329,18 @@ class PubMedSource(_HttpSource):
 
     Only counts and PMIDs are read; no abstracts are stored.
 
+    With a ``condition`` the search becomes *drug AND disease*, both in title or abstract:
+    ``n_articles`` counts the papers that mention both, ``n_rwe`` those that also match
+    ``rwe_filter``, ``query`` holds the PubMed query behind ``n_articles`` (so the number can be
+    checked by hand), and the items are the most recent papers on drug and disease. Counts
+    for different conditions are cached separately (see ``cache_scope``).
+
     Args:
         rwe_filter: PubMed query ANDed with the drug to select RWE papers.
         recent: how many recent PMIDs to return.
+        condition: a disease or condition to AND with the drug. ``None`` searches the drug alone.
+        condition_synonyms: other names for the condition, ORed with it (``("CML",)``). Short
+            abbreviations can match other things, so add them knowingly.
         api_key: optional NCBI key (10 instead of 3 requests/second).
         email: optional contact NCBI may use about heavy traffic. Not sent unless given.
     """
@@ -341,13 +354,33 @@ class PubMedSource(_HttpSource):
         *,
         rwe_filter: str = RWE_FILTER,
         recent: int = 5,
+        condition: str | None = None,
+        condition_synonyms: Sequence[str] = (),
         email: str | None = None,
         **kw: Any,
     ) -> None:
         super().__init__(**kw)
         self.rwe_filter = rwe_filter
         self.recent = recent
+        self.condition = condition.strip() if condition and condition.strip() else None
+        self.condition_synonyms = tuple(s.strip() for s in condition_synonyms if s.strip())
         self.email = email
+
+    @property
+    def cache_scope(self) -> str | None:
+        """Part of the cache key beyond the drug: the condition and its synonyms, so a count
+        for "imatinib AND CML" never answers for plain "imatinib". ``None`` without one."""
+        if self.condition is None:
+            return None
+        names = [self.condition, *self.condition_synonyms]
+        return "condition=" + "|".join(sorted({" ".join(n.casefold().split()) for n in names}))
+
+    def _condition_clause(self) -> str | None:
+        if self.condition is None:
+            return None
+        names = dict.fromkeys([self.condition, *self.condition_synonyms])
+        parts = [f"{_phrase(n)}[tiab]" for n in names]
+        return parts[0] if len(parts) == 1 else "(" + " OR ".join(parts) + ")"
 
     def _esearch(self, term: str, retmax: int) -> Mapping[str, Any]:
         params = {
@@ -369,22 +402,33 @@ class PubMedSource(_HttpSource):
 
     def fetch(self, drug: str) -> Evidence:
         drug_term = f"{_phrase(drug)}[tiab]"
-        rwe_term = f"{drug_term} AND ({self.rwe_filter})"
-        everything = self._esearch(drug_term, 0)
-        rwe = self._esearch(rwe_term, self.recent)
+        condition = self._condition_clause()
+        base = drug_term if condition is None else f"{drug_term} AND {condition}"
+        rwe_term = f"{base} AND ({self.rwe_filter})"
+        metrics: dict[str, Scalar]
+        if condition is None:
+            everything = self._esearch(base, 0)
+            rwe = self._esearch(rwe_term, self.recent)
+            recent_ids: Iterable[str] = rwe.get("idlist") or []
+        else:  # the recent papers are the ones on drug AND disease, not only the RWE ones
+            everything = self._esearch(base, self.recent)
+            rwe = self._esearch(rwe_term, 0)
+            recent_ids = everything.get("idlist") or []
         n_articles = int(everything.get("count") or 0)
         n_rwe = int(rwe.get("count") or 0)
-        pmids: Iterable[str] = rwe.get("idlist") or []
+        metrics = {
+            "n_articles": n_articles,
+            "n_rwe": n_rwe,
+            "rwe_share": round(n_rwe / n_articles, 3) if n_articles else None,
+        }
+        if condition is not None:
+            metrics["query"] = base
         return Evidence(
             self.name,
             drug,
-            {
-                "n_articles": n_articles,
-                "n_rwe": n_rwe,
-                "rwe_share": round(n_rwe / n_articles, 3) if n_articles else None,
-            },
+            metrics,
             items=tuple(
-                {"pmid": str(p), "url": f"https://pubmed.ncbi.nlm.nih.gov/{p}/"} for p in pmids
+                {"pmid": str(p), "url": f"https://pubmed.ncbi.nlm.nih.gov/{p}/"} for p in recent_ids
             ),
             url="https://pubmed.ncbi.nlm.nih.gov/?" + urlencode({"term": rwe_term}),
             retrieved=_today(),
@@ -475,6 +519,150 @@ class CtgovObservationalSource:
     def close(self) -> None:
         if self._owns_client:
             self.client.close()
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}()"
+
+
+class CtgovInterventionalSource:
+    """Interventional trials on ClinicalTrials.gov that test the drug, optionally in a disease.
+
+    With a ``condition`` this answers "has anyone put this drug in a trial for this disease?",
+    whatever the sponsor; without one it counts every interventional trial of the drug.
+
+    Metrics: ``n_studies`` (all matches), ``n_active`` (recruiting, not yet recruiting,
+    enrolling by invitation, or active), ``n_completed``, ``n_stopped`` (terminated, withdrawn
+    or suspended), ``n_other`` (unknown status and the rest), ``status_counts``
+    (``"COMPLETED: 120; RECRUITING: 3"``), ``truncated`` (true when more than ``max_studies``
+    matched, so the status counts cover only the first ones; ``n_studies`` stays exact) and
+    ``latest_start``. Items: the most recently started studies (``nct_id``, ``title``,
+    ``status``, ``phase``, ``start_date``).
+
+    ClinicalTrials.gov expands plain search terms with synonyms (a drug's brand names, a
+    disease's other names), as its website does. Pass ``exact_phrases=True`` to match the
+    words as written instead; that finds fewer studies.
+
+    Args:
+        condition: a disease or condition the trial must list. ``None`` for any.
+        client: a :class:`~trialmap.CTGovClient` to reuse; one is created otherwise.
+        max_studies: how many matching studies to read for the status counts (at most 1000).
+        recent: how many recent studies to return as items.
+        exact_phrases: quote the drug and condition.
+    """
+
+    name = "ctgov_interventional"
+    _FIELDS = ("NCTId", "BriefTitle", "OverallStatus", "Phase", "StartDate")
+    _STOPPED = frozenset({"TERMINATED", "WITHDRAWN", "SUSPENDED"})
+
+    def __init__(
+        self,
+        *,
+        condition: str | None = None,
+        client: CTGovClient | None = None,
+        max_studies: int = 1000,
+        recent: int = 5,
+        exact_phrases: bool = False,
+        user_agent: str | None = None,
+    ) -> None:
+        self._owns_client = client is None
+        self.client = client or CTGovClient(user_agent=user_agent)
+        self.condition = condition.strip() if condition and condition.strip() else None
+        self.max_studies = min(max(max_studies, 1), 1000)
+        self.recent = recent
+        self.exact_phrases = exact_phrases
+        self._data_timestamp: str | None = None
+        self._lock = threading.Lock()
+
+    @property
+    def cache_scope(self) -> str | None:
+        """The condition and phrase mode, so counts for different searches never share a
+        cache entry. ``None`` for the plain drug search."""
+        if self.condition is None and not self.exact_phrases:
+            return None
+        cond = " ".join((self.condition or "").casefold().split())
+        return f"condition={cond}|exact={self.exact_phrases}"
+
+    def _term(self, text: str) -> str:
+        clean = " ".join(re.sub(r'["\\()]', " ", text).split())
+        return f'"{clean}"' if self.exact_phrases else clean
+
+    def _timestamp(self) -> str | None:
+        with self._lock:
+            if self._data_timestamp is None:
+                try:
+                    self._data_timestamp = str(self.client.version().get("dataTimestamp") or "")
+                except (httpx.HTTPError, APIError):  # only a label on the result
+                    self._data_timestamp = ""
+            return self._data_timestamp or None
+
+    def fetch(self, drug: str) -> Evidence:
+        params: dict[str, Any] = {
+            "query_intr": self._term(drug),
+            "filter_advanced": "AREA[StudyType]INTERVENTIONAL",
+            "fields": list(self._FIELDS),
+        }
+        if self.condition:
+            params["query_cond"] = self._term(self.condition)
+        try:
+            page = self.client.search_studies(
+                page_size=self.max_studies, count_total=True, **params
+            )
+        except (httpx.HTTPError, APIError) as exc:
+            raise EvidenceError(f"{self.name}: {exc}") from exc
+        studies = page.studies
+        total = page.total_count if page.total_count is not None else len(studies)
+        counts: dict[str, int] = {}
+        for s in studies:
+            status = s.overall_status or "UNKNOWN"
+            counts[status] = counts.get(status, 0) + 1
+        rows = [
+            {
+                "nct_id": s.nct_id,
+                "title": s.brief_title,
+                "status": s.overall_status,
+                "phase": "/".join(str(p) for p in s.phases),
+                "start_date": s.start_date.date if s.start_date else None,
+            }
+            for s in studies
+        ]
+        rows.sort(key=lambda r: str(r["start_date"] or ""), reverse=True)
+        starts = sorted(str(r["start_date"]) for r in rows if r["start_date"])
+        metrics: dict[str, Scalar] = {
+            "n_studies": total,
+            "n_active": sum(n for s, n in counts.items() if s in _ACTIVE),
+            "n_completed": counts.get("COMPLETED", 0),
+            "n_stopped": sum(n for s, n in counts.items() if s in self._STOPPED),
+            "n_other": sum(
+                n
+                for s, n in counts.items()
+                if s not in _ACTIVE and s not in self._STOPPED and s != "COMPLETED"
+            ),
+            "status_counts": "; ".join(f"{s}: {n}" for s, n in sorted(counts.items())),
+            "truncated": total > len(studies),
+            "latest_start": starts[-1] if starts else None,
+        }
+        search = {"intr": drug, "aggFilters": "studyType:int"}
+        if self.condition:
+            search["cond"] = self.condition
+        return Evidence(
+            self.name,
+            drug,
+            metrics,
+            items=tuple(rows[: self.recent]),
+            url="https://clinicaltrials.gov/search?" + urlencode(search),
+            data_updated=self._timestamp(),
+            retrieved=_today(),
+        )
+
+    def close(self) -> None:
+        if self._owns_client:
+            self.client.close()
+
+    def __enter__(self) -> CtgovInterventionalSource:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
 
     def __repr__(self) -> str:
         return f"{type(self).__name__}()"
