@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README: a "How it works" section with an architecture diagram and a data integration diagram
+  (`docs/images/`, PNG with editable SVG, with the logos of the data sources). The images use
+  absolute URLs so they show on PyPI.
+
 ## [0.3.1] - 2026-12-10
 
 The repository is public. The PyPI page now shows the logo and links to the new website.
