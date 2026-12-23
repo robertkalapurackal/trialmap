@@ -38,6 +38,9 @@ and it is not medical, legal or investment advice.
   studies of a drug, optionally in a condition, with counts by status and the most recent studies.
 - `PubMedSource(condition=..., condition_synonyms=...)`: counts papers with both the drug and the
   disease in the title or abstract. The source name stays `pubmed`.
+- README: a "How it works" section with an architecture diagram and a data integration diagram
+  (`docs/images/`, PNG with editable SVG, with the logos of the data sources). The images use
+  absolute URLs so they show on PyPI.
 
 ### Changed
 

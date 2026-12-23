@@ -31,6 +31,36 @@ $ pip install "trialmap[pandas]"    # + DataFrame output
 
 Requires Python ≥ 3.10.
 
+## How it works
+
+trialmap sits between your code and the public sources of drug development data. You call a
+workflow (`landscape()`, `loe_report()`, `build_pipeline()`), a building block (`CTGovClient`,
+`AssetResolver`, `RweCollector`) or the `trialmap` command. It queries the sources when you run
+it, keeps the answers in a cache on your machine, and hands back typed objects, plain rows or
+DataFrames. It ships no third-party data, and it calls only the services listed in
+[Data sources and terms](#data-sources-and-terms).
+
+![trialmap architecture: your code, the command line, the demo app and your applications call the trialmap package, which has workflows, building blocks and shared plumbing, uses a local cache, and queries public data sources; your own resolvers and evidence sources plug in](https://raw.githubusercontent.com/robertkalapurackal/trialmap/main/docs/images/trialmap-architecture.png)
+
+Your own data (internal compound codes, claims, EHR, registries) joins through three small
+interfaces: a `MappingResolver`, a resolver with a `lookup()` method, or an evidence source with a
+`fetch()` method. Private or licensed data stays in your process and never becomes part of the
+package.
+
+### How the data is joined
+
+![How trialmap joins data: trials from ClinicalTrials.gov are joined to companies by sponsor name, to drugs by cleaned intervention name, and to evidence by drug name, giving one table that supports pivots, loss of exclusivity reports and exports](https://raw.githubusercontent.com/robertkalapurackal/trialmap/main/docs/images/trialmap-data-integration.png)
+
+One search becomes one table. Trials come from ClinicalTrials.gov and are joined to companies by
+sponsor name, to drugs by cleaned intervention name, and then to evidence by the resolved drug name.
+Every drug match records its source, source ID and link. A code nothing recognises is flagged
+`needs_review`, and a source that fails is listed instead of hidden. Read the numbers with care:
+adverse-event counts are reports, not rates, and protection dates are estimates, not forecasts.
+The sections below say how to read each source.
+
+The logos in the diagrams belong to their owners (NLM, NCBI, NCI, FDA, EMBL-EBI and Open Targets).
+They only show where data comes from, and trialmap is not affiliated with or endorsed by any of them.
+
 ## Use cases
 
 - **Competitive intelligence** — Pull Phase 2/3 trials for a set of sponsors, resolve every drug code to a canonical INN, and produce a company × asset pipeline table. Runs in minutes against the live ClinicalTrials.gov API; no scraping, no manual pagination.
