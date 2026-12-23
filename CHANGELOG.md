@@ -6,32 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-### Added
-
-- **Trial details in the exports.** `trials` output gains `official_title`, `acronym` and
-  `intervention_descriptions` (one per intervention, on one line); landscape rows gain
-  `official_title` and `acronym`. These were already downloaded and parsed into `Study`, so no
-  extra requests are made.
-- **`trialmap.hints`**: `route_hints` and `modality_hints` read how a drug is given (intravenous,
-  subcutaneous, oral...) and what kind of drug it is (T-cell engager, ADC, antibody, CAR-T,
-  vaccine...) from titles and intervention descriptions, with the visible keyword maps
-  `ROUTE_PATTERNS` and `MODALITY_PATTERNS`. They appear as `routes` and `modality_hints` in
-  `trials` output and `study_rows()`, `intervention_routes` with `explode="interventions"`, and
-  as `route` and `modality_hint` on landscape rows, which are also new pivot dimensions
-  (`--pivot modality_hint,phase`). Routes are read from drug interventions only, never from
-  titles, so "stage IIIB/IV" or "oral cancer" is not taken for a route. Hints, not facts: an
-  empty value means no phrase matched.
-
-### Changed
-
-- New columns in `<out>_trials.csv` and `<out>_landscape.csv` (listed above). Code that reads
-  these files by column name is unaffected; code that reads them by position needs updating.
-
-## [0.4.0] - 2026-12-22
+## [0.4.0] - 2026-12-23
 
 Drug repurposing hypotheses: from a disease to existing drugs that act on its targets but are not
 developed for it. The output is a list for expert review. It is not evidence that a drug works,
 and it is not medical, legal or investment advice.
+
+Also new: trial titles and intervention descriptions in the exports, and route and modality hints
+for research codes that no database knows yet.
 
 ### Added
 
@@ -62,6 +44,19 @@ and it is not medical, legal or investment advice.
 - README: a "How it works" section with an architecture diagram and a data integration diagram
   (`docs/images/`, PNG with editable SVG, with the logos of the data sources). The images use
   absolute URLs so they show on PyPI.
+- **Trial details in the exports.** `trials` output gains `official_title`, `acronym` and
+  `intervention_descriptions` (one per intervention, on one line); landscape rows gain
+  `official_title` and `acronym`. These were already downloaded and parsed into `Study`, so no
+  extra requests are made.
+- **`trialmap.hints`**: `route_hints` and `modality_hints` read how a drug is given (intravenous,
+  subcutaneous, oral...) and what kind of drug it is (T-cell engager, ADC, antibody, CAR-T,
+  vaccine...) from titles and intervention descriptions, with the visible keyword maps
+  `ROUTE_PATTERNS` and `MODALITY_PATTERNS`. They appear as `routes` and `modality_hints` in
+  `trials` output and `study_rows()`, `intervention_routes` with `explode="interventions"`, and
+  as `route` and `modality_hint` on landscape rows, which are also new pivot dimensions
+  (`--pivot modality_hint,phase`). Routes are read from drug interventions only, never from
+  titles, so "stage IIIB/IV" or "oral cancer" is not taken for a route. Hints, not facts: an
+  empty value means no phrase matched.
 
 ### Changed
 
@@ -70,6 +65,8 @@ and it is not medical, legal or investment advice.
   Sources without a `cache_scope` use the same keys as before, so existing caches stay valid.
 - `OpenTargetsClient.target_drugs` also reads each drug's parent molecule (one more field in the
   same request).
+- New columns in `<out>_trials.csv` and `<out>_landscape.csv` (listed above). Code that reads
+  these files by column name is unaffected; code that reads them by position needs updating.
 
 ### Security
 
