@@ -305,6 +305,26 @@ with RweCollector() as rwe:  # all four sources; 30-day on-disk cache
 | `FdaApprovalsSource` | `fda_approvals` | approved in the US, NDA / BLA / ANDA counts, first and latest original approval, marketed, labels, boxed warning |
 | `FdaAdverseEventsSource` | `fda_adverse_events` | FAERS reports, serious, deaths, top 10 reactions |
 | `PubMedSource` | `pubmed` | articles mentioning the drug, those that are observational / real-world (`RWE_FILTER`), share |
+| `CtgovInterventionalSource` | `ctgov_interventional` | interventional trials of the drug: total, active, completed, stopped, counts by status, latest start, most recent trials |
+| `FdaLabelSource` | `fda_label` | boxed warning on the US labels (`boxed_warning`, `no_boxed_warning` or `no_label`), labels read, body systems flagged (`BOXED_WARNING_ORGANS`) with the matching sentence |
+
+The last two are not among the four default sources: pass them to `RweCollector([...])`.
+`trialmap.repurposing` uses both.
+
+**For one disease:** `PubMedSource(condition="chronic myeloid leukemia", condition_synonyms=("CML",))`
+counts papers that mention both the drug and the disease, and `CtgovInterventionalSource(condition=...)`
+counts the drug's trials in that disease. Counts for different conditions are cached separately.
+
+```python
+from trialmap.rwe import CtgovInterventionalSource, FdaLabelSource, PubMedSource, RweCollector
+
+cml = "chronic myeloid leukemia"
+sources = [CtgovInterventionalSource(condition=cml), PubMedSource(condition=cml), FdaLabelSource()]
+with RweCollector(sources) as rwe:
+    profile = rwe.collect("dasatinib")
+    profile.get("ctgov_interventional").metrics  # n_studies, n_active, n_completed, ...
+    profile.get("fda_label").metrics  # state, organs, ...
+```
 
 **How to read the numbers:**
 - **FAERS counts reports, not patients or rates.** Widely used drugs collect more reports, and
@@ -502,6 +522,25 @@ with OpenTargetsClient() as ot:
     il13 = ot.find_target("IL-13")  # symbol, name or Ensembl ID
     [d.name for d in ot.target_drugs(il13)]  # ['LEBRIKIZUMAB', 'TRALOKINUMAB', 'CENDAKIMAB', ...]
 ```
+
+From a disease, the same client finds its targets and drugs (this is what
+[drug repurposing](#drug-repurposing-hypotheses-from-a-disease) is built on):
+
+```python
+with OpenTargetsClient() as ot:
+    ot.data_release()  # '26.09': keep it with your results, scores change between releases
+    cml = ot.resolve_disease("chronic myeloid leukemia")  # or an ID: "MONDO_0011996"
+    ot.find_disease("CML", size=3)  # search hits, best first; resolve_disease("CML") raises
+    [(a.target.symbol, round(a.score, 2)) for a in ot.disease_targets(cml, size=3)]
+    # [('ABL1', 0.84), ('BCR', 0.83), ('KIT', 0.71)]
+    drugs = ot.disease_drugs(cml)  # every drug linked to the disease, furthest stage first
+    ot.drug_indications(["CHEMBL941"])  # imatinib → every disease it has been taken to
+```
+
+- A name must match a disease exactly: `resolve_disease("CML")` raises `AmbiguousDiseaseError`
+  with the ranked hits in `.hits`, and an unknown ID raises `DiseaseNotFoundError`.
+- A salt form knows its parent molecule: `ASCIMINIB HYDROCHLORIDE` has `parent_name`
+  `ASCIMINIB`, and `display_name` and `merge_key` let you count the two as one drug.
 
 Search trials by target, optionally for one disease, and pivot by target:
 

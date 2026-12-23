@@ -53,9 +53,9 @@
     <h1>ClinicalTrials.gov.<br><span class="accent">Without the boilerplate.</span></h1>
     <p>
       Typed Python SDK for querying trials, resolving drug codes to canonical INNs,
-      building company pipelines, pulling public real-world evidence and checking FDA decisions — all in a few lines.
+      building company pipelines, pulling public real-world evidence, checking FDA decisions and finding drug repurposing hypotheses — all in a few lines.
     </p>
-    <p class="hero-new"><a href="https://github.com/robertkalapurackal/trialmap/blob/main/CHANGELOG.md" target="_blank" rel="noopener">New in 0.3.0: FDA rejection letters, and company search that ignores legal forms →</a></p>
+    <p class="hero-new"><a href="https://github.com/robertkalapurackal/trialmap/blob/main/CHANGELOG.md" target="_blank" rel="noopener">New in 0.4.0: drug repurposing hypotheses from a disease, and route and modality hints for research codes →</a></p>
     <div class="install-box">
       <span class="prompt">$</span>
       <span>pip install trialmap</span>
@@ -92,7 +92,7 @@
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,18 9,13 13,15 19,8"/><circle cx="19" cy="8" r="1.8"/></svg></div>
         <h3>Real-world evidence</h3>
-        <p>FDA approvals (openFDA), FAERS adverse-event counts, PubMed publication totals and ClinicalTrials.gov observational study counts — all in one call.</p>
+        <p>FDA approvals (openFDA), FAERS adverse-event counts, boxed warnings on US labels, PubMed publication totals and ClinicalTrials.gov study counts, for a drug or a drug in one disease — all in one call.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/></svg></div>
@@ -101,13 +101,18 @@
       </div>
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><line x1="9.5" y1="12" x2="14.5" y2="17"/><line x1="14.5" y1="12" x2="9.5" y2="17"/></svg></div>
-        <h3>FDA rejection letters <span class="new-tag">New</span></h3>
+        <h3>FDA rejection letters</h3>
         <p>Every Complete Response Letter FDA has published: when a drug was turned down, why (product quality, clinical, facility inspection and more), and whether it was approved later.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/></svg></div>
         <h3>Targets &amp; mechanisms</h3>
         <p>Every drug's targets and mechanism of action from Open Targets. Search trials by target (IL13, JAK1), pivot a landscape by target, and match challengers to the drugs they compete with.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6"/><polyline points="18,2.5 18,6.5 14,6.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6"/><polyline points="6,21.5 6,17.5 10,17.5"/></svg></div>
+        <h3>Drug repurposing <span class="new-tag">New</span></h3>
+        <p>From a disease to existing drugs that act on its targets but are not developed for it, each with target, trial and literature support, boxed warnings and patent status. Hypotheses for expert review, not evidence that a drug works.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5M15 4v5"/><path d="M6.5 9h11v2.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v3"/></svg></div>
@@ -137,6 +142,7 @@
         <button class="tab-btn" onclick="showTab('pipeline')">Company pipeline</button>
         <button class="tab-btn" onclick="showTab('rwe')">Real-world evidence</button>
         <button class="tab-btn" onclick="showTab('crl')">FDA rejections</button>
+        <button class="tab-btn" onclick="showTab('repurpose')">Repurposing</button>
       </div>
 
       <div id="tab-search" class="tab-panel active">
@@ -225,6 +231,21 @@ crl = <span class="fn">CompleteResponseLetters</span>.<span class="fn">load</spa
 
 <span class="cm"># Or from the command line:</span>
 <span class="cm"># $ trialmap crl lebrikizumab sotagliflozin --company "Eli Lilly"</span></pre>
+      </div>
+      <div id="tab-repurpose" class="tab-panel">
+<pre><span class="kw">from</span> trialmap.repurposing <span class="kw">import</span> repurpose
+
+report = <span class="fn">repurpose</span>(<span class="str">"chronic myeloid leukemia"</span>, targets=10)
+
+<span class="fn">print</span>([a.target.symbol <span class="kw">for</span> a <span class="kw">in</span> report.targets[:3]])  <span class="cm"># ['ABL1', 'BCR', 'KIT']</span>
+<span class="fn">print</span>([d.drug <span class="kw">for</span> d <span class="kw">in</span> report.approved][:3])     <span class="cm"># ['ASCIMINIB', 'BOSUTINIB', 'BUSULFAN']</span>
+
+<span class="kw">for</span> c <span class="kw">in</span> report.candidates[:2]:
+    <span class="fn">print</span>(c.drug, c.max_stage, c.lanes_agreeing, [t.target.symbol <span class="kw">for</span> t <span class="kw">in</span> c.targets])
+
+<span class="cm"># REGORAFENIB  APPROVAL  3  ['ABL1', 'KIT', 'PDGFRB']</span>
+<span class="cm"># AVAPRITINIB  APPROVAL  1  ['KIT']</span>
+<span class="cm"># Hypotheses for expert review: not evidence that a drug works.</span></pre>
       </div>
     </div>
   </div>
