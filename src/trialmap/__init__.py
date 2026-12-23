@@ -42,7 +42,7 @@ from .enums import (
 from .exceptions import APIError, NotFoundError, RateLimitedError, ResolverError, TrialmapError
 from .frame import study_rows, to_frame
 from .landscape import Landscape, LandscapeRow, landscape
-from .models import DateInfo, Intervention, Organization, Sponsor, StudiesPage, Study
+from .models import ArmGroup, DateInfo, Intervention, Organization, Sponsor, StudiesPage, Study
 from .pipeline import Pipeline, PipelineAsset, build_pipeline
 from .query import GeoDistance, StudyQuery, StudyQueryParams
 
@@ -51,6 +51,7 @@ __all__ = [
     "MAX_PAGE_SIZE",
     "APIError",
     "AgencyClass",
+    "ArmGroup",
     "CTGovClient",
     "Company",
     "DateInfo",

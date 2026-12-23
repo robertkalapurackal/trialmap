@@ -492,11 +492,13 @@ ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
   (`"Name | alias"`, as in a companies file) or `target` (see below).
 - `condition='"atopic dermatitis"'` narrows any search except `disease` to one condition.
 - Pivot dimensions: `company`, `role`, `sponsor_class`, `drug`, `resolved`, `molecule_type`,
-  `phase`, `status`, `study_type`, `start_year`, `route`, `modality_hint`, `condition`, `target`
-  (needs target evidence).
+  `phase`, `status`, `study_type`, `start_year`, `route`, `modality_hint`, `arm_role`,
+  `masking`, `healthy_volunteers`, `condition`, `country`, `target` (needs target evidence).
+  `condition` and `country` split a trial across each of its conditions or site countries.
 - `route` and `modality_hint` are **hints** read from the record's free text (see
-  [Route and modality hints](#route-and-modality-hints)); rows also carry `official_title` and
-  `acronym`.
+  [Route and modality hints](#route-and-modality-hints)); rows also carry `official_title`,
+  `acronym`, `age_groups`, `countries`, `site_count` and `primary_outcomes` (see
+  [Arms, eligibility, outcomes and sites](#arms-eligibility-outcomes-and-sites)).
   Measures: `trials`, `enrollment`, `drugs`, `companies`. Counts are of *distinct* trials, drugs
   or companies.
 - Keyword, disease and drug searches keep industry sponsors by default; pass
@@ -721,7 +723,8 @@ $ trialmap cache info
 
 `trials` writes three files:
 - `<out>_trials.csv`: one row per (trial, company, role), with the official title, acronym,
-  each intervention's description, and `routes` and `modality_hints` (see below).
+  each intervention's description and arm role, `routes` and `modality_hints`, masking,
+  eligibility, primary outcomes, countries and site count (see below).
 - `<out>_drugs.csv`: intervention → asset.
 - `<out>_assets.csv`: the company × asset pipeline.
 
@@ -753,6 +756,33 @@ bispecific, antibody, vaccine, oligonucleotide, gene therapy, degrader).
 ```console
 $ trialmap landscape 'JNJ-88549968 OR INCA035784 OR DMR-001' --by drug --all-sponsors \
     --pivot modality_hint,phase
+```
+
+### Arms, eligibility, outcomes and sites
+
+These come from fields of the record itself, so unlike the hints they are what the registrant
+entered:
+
+- **`arm_role`** (per drug): `experimental` if the drug is in an arm that tests it, alone or
+  combined; `comparator` if it is only in active, placebo or sham comparator arms; empty when the
+  record does not link the drug to its arms. A backbone drug given in the experimental arm
+  (ruxolitinib with a new MPN drug) is `experimental` too, and some sponsors mark a
+  best-available-therapy arm as experimental, so read it as what the record says.
+- **`masking`** (`NONE`, `SINGLE` ... `QUADRUPLE`) and `intervention_model` (`PARALLEL`,
+  `CROSSOVER`, `SEQUENTIAL` ...).
+- **Eligibility**: `healthy_volunteers`, `sex`, `minimum_age`, `maximum_age` and `age_groups`
+  (`CHILD`, `ADULT`, `OLDER_ADULT`). `--pivot healthy_volunteers` separates early studies in
+  healthy people from trials in patients.
+- **`primary_outcomes`**: what each trial measures first (response rate, survival, dose-limiting
+  toxicities ...).
+- **`countries`** and **`site_count`**: `--pivot country,phase` shows where a field is running.
+
+Only these short fields are requested, not the eligibility criteria text, outcome descriptions
+or site addresses, so a page of results grows by about a fifth.
+
+```console
+$ trialmap landscape 'INCA033989 OR INCA035784 OR JNJ-88549968 OR DMR-001' --by drug \
+    --all-sponsors --pivot healthy_volunteers,phase
 ```
 
 `landscape` writes `<out>_landscape.csv` (one row per trial, company and drug, plus evidence

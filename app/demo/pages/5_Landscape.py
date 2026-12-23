@@ -45,7 +45,13 @@ DIM_LABELS = {
     "status": "Status",
     "study_type": "Study type",
     "start_year": "Start year",
+    "route": "Route (hint)",
+    "modality_hint": "Modality (hint)",
+    "arm_role": "Arm role",
+    "masking": "Masking",
+    "healthy_volunteers": "Healthy volunteers",
     "condition": "Condition",
+    "country": "Site country",
     "target": "Drug target",
 }
 MEASURE_LABELS = {

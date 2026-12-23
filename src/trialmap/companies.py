@@ -43,12 +43,20 @@ PIPELINE_FIELDS: tuple[str, ...] = (
     "protocolSection.conditionsModule",
     "protocolSection.designModule",
     "protocolSection.armsInterventionsModule",
+    "protocolSection.eligibilityModule.healthyVolunteers",
+    "protocolSection.eligibilityModule.sex",
+    "protocolSection.eligibilityModule.minimumAge",
+    "protocolSection.eligibilityModule.maximumAge",
+    "protocolSection.eligibilityModule.stdAges",
+    "protocolSection.outcomesModule.primaryOutcomes.measure",
+    "protocolSection.contactsLocationsModule.locations.country",
     "derivedSection.conditionBrowseModule",
     "derivedSection.interventionBrowseModule",
     "hasResults",
 )
 """The parts of a record the company/pipeline workflows use. Requesting only these makes
-pages ~5-10x smaller than full records (results sections are large)."""
+pages ~5-10x smaller than full records (results sections are large). Of eligibility, outcomes
+and sites only the short fields are asked for: not the criteria text or site addresses."""
 
 KeywordField = Literal["term", "cond", "intr", "titles", "outc", "spons", "lead", "locn"]
 
@@ -284,18 +292,29 @@ class TrialSponsor:
             "overall_status": s.overall_status,
             "phases": sep.join(s.phases),
             "study_type": s.study_type,
+            "intervention_model": s.intervention_model,
+            "masking": s.masking,
             "start_date": s.start_date.date if s.start_date else None,
             "primary_completion_date": (
                 s.primary_completion_date.date if s.primary_completion_date else None
             ),
             "enrollment": s.enrollment,
             "conditions": sep.join(s.conditions),
+            "healthy_volunteers": s.healthy_volunteers,
+            "sex": s.sex,
+            "minimum_age": s.minimum_age,
+            "maximum_age": s.maximum_age,
+            "age_groups": sep.join(s.std_ages),
             "interventions": sep.join(f"{i.type}: {i.name}" for i in s.interventions),
+            "intervention_arm_roles": sep.join(s.arm_role(i) or "" for i in s.interventions),
             "intervention_descriptions": sep.join(
                 _one_line(i.description, sep) for i in s.interventions
             ),
             "routes": sep.join(route_hints(*drug_intervention_text(s))),
             "modality_hints": sep.join(modality_hints(*study_text(s))),
+            "primary_outcomes": sep.join(_one_line(o, sep) for o in s.primary_outcomes),
+            "countries": sep.join(s.countries),
+            "site_count": s.site_count,
             "lead_sponsor": s.lead_sponsor.name if s.lead_sponsor else None,
             "collaborators": sep.join(c.name for c in s.collaborators),
             "url": s.url,

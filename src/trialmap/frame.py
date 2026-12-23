@@ -48,6 +48,8 @@ def _base_row(s: Study, sep: str) -> dict[str, Any]:
         "phases": sep.join(s.phases),
         "allocation": s.allocation,
         "primary_purpose": s.primary_purpose,
+        "intervention_model": s.intervention_model,
+        "masking": s.masking,
         "enrollment": s.enrollment,
         "enrollment_type": s.enrollment_type,
         "start_date": s.start_date.date if s.start_date else None,
@@ -62,12 +64,24 @@ def _base_row(s: Study, sep: str) -> dict[str, Any]:
         "collaborators": sep.join(c.name for c in s.collaborators),
         "conditions": sep.join(s.conditions),
         "keywords": sep.join(s.keywords),
+        "healthy_volunteers": s.healthy_volunteers,
+        "sex": s.sex,
+        "minimum_age": s.minimum_age,
+        "maximum_age": s.maximum_age,
+        "age_groups": sep.join(s.std_ages),
+        "arm_types": sep.join(dict.fromkeys(a.type for a in s.arm_groups if a.type)),
         "interventions": sep.join(i.name for i in s.interventions),
         "intervention_types": sep.join(i.type or "" for i in s.interventions),
+        "intervention_arm_roles": sep.join(s.arm_role(i) or "" for i in s.interventions),
         "routes": sep.join(route_hints(*drug_intervention_text(s))),
         "modality_hints": sep.join(modality_hints(*study_text(s))),
         "condition_mesh_terms": sep.join(s.condition_mesh_terms),
         "intervention_mesh_terms": sep.join(s.intervention_mesh_terms),
+        "primary_outcomes": sep.join(
+            " ".join(o.replace(sep, " ").split()) for o in s.primary_outcomes
+        ),
+        "countries": sep.join(s.countries),
+        "site_count": s.site_count,
         "has_results": s.has_results,
         "url": s.url,
     }
@@ -98,6 +112,8 @@ def study_rows(
                         "intervention_routes": sep.join(route_hints(*intervention_text(i)))
                         if i
                         else None,
+                        "intervention_arm_role": s.arm_role(i) if i else None,
+                        "intervention_arm_types": sep.join(s.arm_types(i)) if i else None,
                     }
                 )
         elif explode == "sponsors":

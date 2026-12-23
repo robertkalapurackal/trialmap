@@ -22,8 +22,19 @@ All notable changes to this project are documented here. The format follows
   titles, so "stage IIIB/IV" or "oral cancer" is not taken for a route. Hints, not facts: an
   empty value means no phrase matched.
 
+- **Arms, masking, eligibility, primary outcomes and sites.** `Study` gains `arm_groups`
+  (`ArmGroup`: label, type, description, intervention names), `intervention_model`, `masking`,
+  `healthy_volunteers`, `sex`, `minimum_age`, `maximum_age`, `std_ages`, `primary_outcomes`,
+  `countries` and `site_count`, and `Study.arm_types()` / `Study.arm_role()` for an
+  intervention. Landscape rows gain `arm_role`, `masking`, `healthy_volunteers`, `age_groups`,
+  `countries`, `site_count` and `primary_outcomes`, with new pivot dimensions `arm_role`,
+  `masking`, `healthy_volunteers` and `country` (one count per site country). `trials` output
+  and `study_rows()` gain the same columns, and `intervention_arm_roles`.
+
 ### Changed
 
+- The company and landscape searches (`PIPELINE_FIELDS`) now also request the eligibility
+  summary fields, primary outcome measures and site countries: about 20% more data per page.
 - New columns in `<out>_trials.csv` and `<out>_landscape.csv` (listed above). Code that reads
   these files by column name is unaffected; code that reads them by position needs updating.
 

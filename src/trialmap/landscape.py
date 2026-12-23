@@ -81,13 +81,19 @@ DIMENSIONS: tuple[str, ...] = (
     "start_year",
     "route",
     "modality_hint",
+    "arm_role",
+    "masking",
+    "healthy_volunteers",
     "condition",
+    "country",
     "target",
 )
 """What :meth:`Landscape.pivot` can group by. ``condition`` splits a trial across each of its
-conditions; ``target`` splits a drug across each of its targets, and needs mechanism evidence
-(:class:`~trialmap.rwe.MechanismSource`). ``route`` and ``modality_hint`` are read from the
-record's free text (see :mod:`trialmap.hints`)."""
+conditions, and ``country`` across each country with a site; ``target`` splits a drug across
+each of its targets, and needs mechanism evidence (:class:`~trialmap.rwe.MechanismSource`).
+``route`` and ``modality_hint`` are read from the record's free text (see
+:mod:`trialmap.hints`). ``arm_role`` says whether the drug is in an experimental arm or only a
+comparator arm."""
 
 MECHANISM = "mechanism"  # the MechanismSource's name
 NO_TARGET_DATA = "(no target data)"
@@ -140,6 +146,16 @@ class LandscapeRow:
     """The most specific modality named for the drug, e.g. ``T-cell engager``. Read from its
     intervention text; for a drug that did not resolve, from the trial titles when its own text
     names none. A hint: prefer ``molecule_type`` when the drug resolved."""
+    arm_role: str | None = None
+    """``experimental`` (in an arm that tests it, alone or combined), ``comparator`` (only in
+    active, placebo or sham comparator arms), or another arm type; ``None`` when the record does
+    not link the drug to its arms."""
+    masking: str | None = None
+    healthy_volunteers: bool | None = None
+    age_groups: tuple[str, ...] = ()
+    countries: tuple[str, ...] = ()
+    site_count: int | None = None
+    primary_outcomes: tuple[str, ...] = ()
 
     def value(self, dim: str) -> str:
         """The row's label for a dimension (never empty, so it can be a pivot key)."""
@@ -147,6 +163,12 @@ class LandscapeRow:
             return self.drug or NO_DRUG
         if dim == "resolved":
             return "yes" if self.resolved else ("no" if self.drug else NO_DRUG)
+        if dim == "healthy_volunteers":
+            return (
+                NOT_GIVEN
+                if self.healthy_volunteers is None
+                else ("yes" if self.healthy_volunteers else "no")
+            )
         v = getattr(self, dim)
         return str(v) if v not in (None, "") else NOT_GIVEN
 
@@ -172,6 +194,15 @@ class LandscapeRow:
             "acronym": self.acronym,
             "route": self.route,
             "modality_hint": self.modality_hint,
+            "arm_role": self.arm_role,
+            "masking": self.masking,
+            "healthy_volunteers": self.healthy_volunteers,
+            "age_groups": sep.join(self.age_groups),
+            "countries": sep.join(self.countries),
+            "site_count": self.site_count,
+            "primary_outcomes": sep.join(
+                " ".join(o.replace(sep, " ").split()) for o in self.primary_outcomes
+            ),
             "url": self.url,
         }
 
@@ -305,6 +336,9 @@ class Landscape:
             for r in self.rows:
                 if dim == "condition":
                     for c in r.conditions or (NOT_GIVEN,):
+                        yield c, r
+                elif dim == "country":
+                    for c in r.countries or (NOT_GIVEN,):
                         yield c, r
                 elif dim == "target":
                     if not r.drug_key:
@@ -571,6 +605,13 @@ def _facts(trials: Iterable[TrialSponsor], resolver: AssetResolver | None) -> li
                     acronym=study.acronym,
                     route="/".join(routes) or None,
                     modality_hint=modalities[0] if modalities else None,
+                    arm_role=study.arm_role(iv) if iv else None,
+                    masking=study.masking,
+                    healthy_volunteers=study.healthy_volunteers,
+                    age_groups=study.std_ages,
+                    countries=study.countries,
+                    site_count=study.site_count,
+                    primary_outcomes=study.primary_outcomes,
                 )
             )
     return out
