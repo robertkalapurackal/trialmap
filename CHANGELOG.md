@@ -18,7 +18,9 @@ All notable changes to this project are documented here. The format follows
   `ROUTE_PATTERNS` and `MODALITY_PATTERNS`. They appear as `routes` and `modality_hints` in
   `trials` output and `study_rows()`, `intervention_routes` with `explode="interventions"`, and
   as `route` and `modality_hint` on landscape rows, which are also new pivot dimensions
-  (`--pivot modality_hint,phase`). Hints, not facts: an empty value means no phrase matched.
+  (`--pivot modality_hint,phase`). Routes are read from drug interventions only, never from
+  titles, so "stage IIIB/IV" or "oral cancer" is not taken for a route. Hints, not facts: an
+  empty value means no phrase matched.
 
 ### Changed
 

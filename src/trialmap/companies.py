@@ -20,7 +20,7 @@ from typing import Any, Literal
 
 from .client import CTGovClient
 from .enums import AgencyClass
-from .hints import modality_hints, route_hints, study_text
+from .hints import drug_intervention_text, modality_hints, route_hints, study_text
 from .models import SponsorRole, Study
 from .query import StudyQuery
 
@@ -294,7 +294,7 @@ class TrialSponsor:
             "intervention_descriptions": sep.join(
                 _one_line(i.description, sep) for i in s.interventions
             ),
-            "routes": sep.join(route_hints(*study_text(s))),
+            "routes": sep.join(route_hints(*drug_intervention_text(s))),
             "modality_hints": sep.join(modality_hints(*study_text(s))),
             "lead_sponsor": s.lead_sponsor.name if s.lead_sponsor else None,
             "collaborators": sep.join(c.name for c in s.collaborators),

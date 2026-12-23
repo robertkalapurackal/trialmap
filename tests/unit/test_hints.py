@@ -10,7 +10,7 @@ from tests.unit.test_companies_pipeline import mk_study
 from tests.unit.test_resolver import Fake
 from trialmap import Study, TrialSponsor, landscape, study_rows
 from trialmap.assets import AssetResolver
-from trialmap.hints import modality_hints, route_hints, study_text
+from trialmap.hints import drug_intervention_text, modality_hints, route_hints, study_text
 
 # Real strings from ClinicalTrials.gov records (Dec 2026), with the NCT ID they came from.
 
@@ -29,10 +29,23 @@ from trialmap.hints import modality_hints, route_hints, study_text
         ("tablets taken by mouth", ("oral",)),
         ("PO BID", ("oral",)),
         ("intratumoral injection", ("intratumoral",)),
+        ("given IV over 30 minutes", ("intravenous",)),
+        ("administered SC/IV", ("intravenous", "subcutaneous")),
         # not routes
         ("Patients with stage IV non-small cell lung cancer", ()),
         ("Grade IV neutropenia; phase IV study", ()),
         ("Prevention of oral mucositis", ()),
+        # roman numerals in stage and grade ranges, in any case
+        ("Pembrolizumab in Stage IIIB/IV Non-Small Cell Lung Cancer", ()),
+        ("Stage III-IV melanoma", ()),
+        ("STAGE IV PANCREATIC CANCER", ()),
+        ("stage-IV disease", ()),
+        ("Grade III/IV neutropenia", ()),
+        ("Phase I/IV study", ()),
+        # "oral" as a body site
+        ("Nivolumab in Oral Squamous Cell Carcinoma", ()),
+        ("Oral Cancer Screening", ()),
+        ("oral leukoplakia", ()),
         ("Science of the IVF clinic", ()),
         ("", ()),
     ],
@@ -59,6 +72,10 @@ def test_route_hints(text: str, expected: tuple[str, ...]) -> None:
         ("anti-MUC1 CAR-pNK cells", ("cell therapy",)),
         ("Mutant CALR-peptide Based Vaccine", ("vaccine",)),
         ("STAT-3 mRNA 3'UTR antisense inhibitor", ("oligonucleotide",)),
+        ("177Lu-DOTATATE", ("radioligand",)),
+        ("[177Lu]Lu-PSMA-617", ("radioligand",)),
+        ("225Ac-PSMA-617", ("radioligand",)),
+        ("Lu-177 PSMA", ("radioligand",)),
         ("pembrolizumab", ("antibody",)),
         # not modalities
         ("ruxolitinib", ()),
@@ -100,6 +117,23 @@ def test_study_text_skips_non_drug_interventions() -> None:
     text = study_text(Study.from_raw(calr_study()))
     assert "Radiotherapy" not in text
     assert route_hints(*text) == ("subcutaneous", "oral")
+
+
+def test_routes_ignore_titles() -> None:
+    """A title describes the disease: "Stage IIIB/IV" or "Oral Cancer" is not a route."""
+    raw = mk_study(
+        "NCT00000001",
+        ("Sponsor", "INDUSTRY"),
+        interventions=[{"type": "DRUG", "name": "XYZ-123", "description": "Given once daily."}],
+    )
+    raw["protocolSection"]["identificationModule"].update(
+        {"briefTitle": "XYZ-123 in Stage IIIB/IV Oral Cancer", "officialTitle": "Given IV"}
+    )
+    s = Study.from_raw(raw)
+    assert drug_intervention_text(s) == ("XYZ-123", "Given once daily.")
+    assert TrialSponsor("S", "S", "lead", "INDUSTRY", s).to_row()["routes"] == ""
+    [row] = study_rows([raw])
+    assert row["routes"] == ""
 
 
 def test_trials_row_has_titles_descriptions_and_hints() -> None:

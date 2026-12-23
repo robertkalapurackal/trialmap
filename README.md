@@ -706,6 +706,8 @@ bispecific, antibody, vaccine, oligonucleotide, gene therapy, degrader).
 - **They help most with research codes** that no database knows yet: in a landscape row, a drug
   takes its hints from its own intervention text, and an unresolved code with none falls back to
   the trial titles. So in a T-cell engager trial given with ruxolitinib, only the code is tagged.
+- **Routes come only from the drug interventions' own text**, never from titles: titles describe
+  the disease, and "stage IIIB/IV" or "oral squamous cell carcinoma" are not routes.
 - `trials` lists every hint for the trial (`T-cell engager|bispecific|antibody`); a landscape row
   keeps the most specific one, so it can be a pivot key.
 

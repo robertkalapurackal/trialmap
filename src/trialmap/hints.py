@@ -24,6 +24,7 @@ from .models import Intervention, Study
 __all__ = [
     "MODALITY_PATTERNS",
     "ROUTE_PATTERNS",
+    "drug_intervention_text",
     "intervention_text",
     "modality_hints",
     "route_hints",
@@ -35,8 +36,13 @@ _I = re.IGNORECASE
 ROUTE_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
     "intravenous": (
         re.compile(r"\bintra-?venous(ly)?\b|\binfus(ion|ed)\b|\bi\.v\.", _I),
-        # "IV" in capitals, but not "stage IV", "grade IV", "phase IV", "type IV", "class IV"
-        re.compile(r"(?<![Ss]tage )(?<![Gg]rade )(?<![Pp]hase )(?<![Tt]ype )(?<![Cc]lass )\bIV\b"),
+        # "IV" in capitals, but not the roman numeral: "stage IV" (any case, with a space or a
+        # hyphen), "grade IV", "phase IV", "type IV", "class IV", or a range such as "III/IV",
+        # "IIIB/IV" or "III-IV". "SC/IV" still counts.
+        re.compile(
+            r"(?<!(?i:stage)[ -])(?<!(?i:grade)[ -])(?<!(?i:phase)[ -])(?<!(?i:type)[ -])"
+            r"(?<!(?i:class)[ -])(?<![IVX][/–-])(?<![IVX][A-C][/–-])\bIV\b"
+        ),
     ),
     "subcutaneous": (
         re.compile(r"\bsub-?cutaneous(ly)?\b|\bs\.c\.|\bsubcut\b", _I),
@@ -44,8 +50,9 @@ ROUTE_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
     ),
     "oral": (
         re.compile(
-            r"\borally\b|\bby mouth\b|\boral(?! (mucositis|cavity|hygiene|care|health|lesion)"
-            r"\b)\b|\btablets?\b|\bcapsules?\b",
+            r"\borally\b|\bby mouth\b|\boral(?! (mucositis|cavity|hygiene|care|health|lesions?"
+            r"|cancers?|carcinomas?|squamous|leukoplakia|lichen|mucosa|tumou?rs?|neoplasms?"
+            r"|submucous|surgery|microbiome)\b)\b|\btablets?\b|\bcapsules?\b",
             _I,
         ),
         re.compile(r"\bPO\b"),
@@ -78,7 +85,9 @@ MODALITY_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
     "radioligand": (
         re.compile(
             r"\bradio(ligand|pharmaceutical|conjugate)|\b(177)?Lu[- ]?177\b|\blutetium"
-            r"|\b(225)?Ac[- ]?225\b|\bactinium",
+            r"|\b(225)?Ac[- ]?225\b|\bactinium"
+            # isotope-first notation: 177Lu-DOTATATE, [177Lu]Lu-PSMA-617, 225Ac-PSMA-617
+            r"|\b(177Lu|225Ac|212Pb|227Th|131I)\b",
             _I,
         ),
     ),
@@ -120,14 +129,23 @@ def intervention_text(iv: Intervention) -> tuple[str | None, ...]:
     return (iv.name, *iv.other_names, iv.description)
 
 
-def study_text(study: Study) -> tuple[str | None, ...]:
-    """The free text of a study that can name a route or modality: titles, then interventions.
+_DRUG_TYPES = (None, "DRUG", "BIOLOGICAL", "GENETIC", "COMBINATION_PRODUCT")
+
+
+def drug_intervention_text(study: Study) -> tuple[str | None, ...]:
+    """The free text of a study's drug interventions: where a route is named.
 
     Only drug and biological interventions are read, so a radiotherapy or device arm does not
-    add its route to the drugs'.
+    add its route to the drugs'. Titles are left out: they describe the disease, and "stage
+    IIIB/IV" or "oral squamous cell carcinoma" are not routes.
     """
-    out: list[str | None] = [study.brief_title, study.official_title]
+    out: list[str | None] = []
     for iv in study.interventions:
-        if iv.type in (None, "DRUG", "BIOLOGICAL", "GENETIC", "COMBINATION_PRODUCT"):
+        if iv.type in _DRUG_TYPES:
             out.extend(intervention_text(iv))
     return tuple(out)
+
+
+def study_text(study: Study) -> tuple[str | None, ...]:
+    """The free text of a study that can name a modality: titles, then drug interventions."""
+    return (study.brief_title, study.official_title, *drug_intervention_text(study))

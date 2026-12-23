@@ -14,7 +14,13 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING, Any, Literal
 
-from .hints import intervention_text, modality_hints, route_hints, study_text
+from .hints import (
+    drug_intervention_text,
+    intervention_text,
+    modality_hints,
+    route_hints,
+    study_text,
+)
 from .models import Study
 
 if TYPE_CHECKING:
@@ -58,7 +64,7 @@ def _base_row(s: Study, sep: str) -> dict[str, Any]:
         "keywords": sep.join(s.keywords),
         "interventions": sep.join(i.name for i in s.interventions),
         "intervention_types": sep.join(i.type or "" for i in s.interventions),
-        "routes": sep.join(route_hints(*study_text(s))),
+        "routes": sep.join(route_hints(*drug_intervention_text(s))),
         "modality_hints": sep.join(modality_hints(*study_text(s))),
         "condition_mesh_terms": sep.join(s.condition_mesh_terms),
         "intervention_mesh_terms": sep.join(s.intervention_mesh_terms),
