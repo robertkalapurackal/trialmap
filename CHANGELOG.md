@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README: a "How it works" section with an architecture diagram and a data integration diagram
+  (`docs/images/`, PNG with editable SVG, with the logos of the data sources). The images use
+  absolute URLs so they show on PyPI.
+
 ### Security
 
 - Demo app requires `streamlit>=1.54.0` (PYSEC-2026-212, PYSEC-2026-2285).
