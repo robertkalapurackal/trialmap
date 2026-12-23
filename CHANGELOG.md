@@ -12,6 +12,11 @@ All notable changes to this project are documented here. The format follows
   (`docs/images/`, PNG with editable SVG, with the logos of the data sources). The images use
   absolute URLs so they show on PyPI.
 
+### Security
+
+- Demo app requires `streamlit>=1.54.0` (PYSEC-2026-212, PYSEC-2026-2285).
+- GitHub Actions and the demo's Docker base image are pinned to commit SHAs and digests; Dependabot now also updates the Docker base image.
+
 ## [0.3.1] - 2026-12-10
 
 The repository is public. The PyPI page now shows the logo and links to the new website.
