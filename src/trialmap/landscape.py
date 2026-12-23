@@ -32,6 +32,7 @@ from .client import CTGovClient
 from .companies import Company, TrialSponsor, companies_for_keywords, trials_for_companies
 from .enums import AgencyClass
 from .frame import require_pandas
+from .hints import intervention_text, modality_hints, route_hints
 from .pipeline import PHASE_ORDER, intervention_key, resolve_all
 from .query import StudyQuery
 
@@ -39,7 +40,7 @@ if TYPE_CHECKING:
     import pandas as pd
 
     from .loe import LoeReport
-    from .models import Study
+    from .models import Intervention, Study
     from .rwe import RweCollector, RweProfile
     from .targets import DrugInfo, OpenTargetsClient, Target
 
@@ -78,12 +79,15 @@ DIMENSIONS: tuple[str, ...] = (
     "status",
     "study_type",
     "start_year",
+    "route",
+    "modality_hint",
     "condition",
     "target",
 )
 """What :meth:`Landscape.pivot` can group by. ``condition`` splits a trial across each of its
 conditions; ``target`` splits a drug across each of its targets, and needs mechanism evidence
-(:class:`~trialmap.rwe.MechanismSource`)."""
+(:class:`~trialmap.rwe.MechanismSource`). ``route`` and ``modality_hint`` are read from the
+record's free text (see :mod:`trialmap.hints`)."""
 
 MECHANISM = "mechanism"  # the MechanismSource's name
 NO_TARGET_DATA = "(no target data)"
@@ -127,6 +131,15 @@ class LandscapeRow:
     conditions: tuple[str, ...]
     title: str | None
     url: str | None
+    official_title: str | None = None
+    acronym: str | None = None
+    route: str | None = None
+    """How the drug is given, read from its intervention text, e.g. ``intravenous``; several
+    routes are joined with ``/``. A hint (see :mod:`trialmap.hints`)."""
+    modality_hint: str | None = None
+    """The most specific modality named for the drug, e.g. ``T-cell engager``. Read from its
+    intervention text; for a drug that did not resolve, from the trial titles when its own text
+    names none. A hint: prefer ``molecule_type`` when the drug resolved."""
 
     def value(self, dim: str) -> str:
         """The row's label for a dimension (never empty, so it can be a pivot key)."""
@@ -155,6 +168,10 @@ class LandscapeRow:
             "enrollment": self.enrollment,
             "conditions": sep.join(self.conditions),
             "title": self.title,
+            "official_title": self.official_title,
+            "acronym": self.acronym,
+            "route": self.route,
+            "modality_hint": self.modality_hint,
             "url": self.url,
         }
 
@@ -510,24 +527,26 @@ def _facts(trials: Iterable[TrialSponsor], resolver: AssetResolver | None) -> li
         study: Study = t.study
         if not study.nct_id:
             continue
-        matches: list[DrugMatch] = []
-        for iv in study.interventions:
-            matches.extend(memo[intervention_key(iv)])
-        drugs: list[tuple[str, str, DrugMatch | None]] = []
-        for m in matches:
-            k = normalize_key(m.asset_name)
-            if k:
-                drugs.append((names.setdefault(k, m.asset_name), k, m))
+        drugs: list[tuple[str, str, DrugMatch | None, Intervention | None]] = []
+        for item in study.interventions:
+            for m in memo[intervention_key(item)]:
+                k = normalize_key(m.asset_name)
+                if k:
+                    drugs.append((names.setdefault(k, m.asset_name), k, m, item))
         if not drugs:
-            drugs = [("", "", None)]
+            drugs = [("", "", None, None)]
+        title_modalities = modality_hints(study.brief_title, study.official_title)
 
         start = study.start_date.date[:4] if study.start_date and study.start_date.date else None
-        for name, k, match in drugs:
+        for name, k, match, iv in drugs:
             dedupe = (study.nct_id, t.company.casefold(), t.role, k)
             if dedupe in seen:
                 continue
             seen.add(dedupe)
             r = match.resolution if match else None
+            own = intervention_text(iv) if iv else ()
+            routes = route_hints(*own)
+            modalities = modality_hints(*own) or (title_modalities if match and not r else ())
             out.append(
                 LandscapeRow(
                     nct_id=study.nct_id,
@@ -548,6 +567,10 @@ def _facts(trials: Iterable[TrialSponsor], resolver: AssetResolver | None) -> li
                     conditions=study.conditions,
                     title=study.brief_title,
                     url=study.url,
+                    official_title=study.official_title,
+                    acronym=study.acronym,
+                    route="/".join(routes) or None,
+                    modality_hint=modalities[0] if modalities else None,
                 )
             )
     return out

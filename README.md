@@ -472,7 +472,11 @@ ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
   (`"Name | alias"`, as in a companies file) or `target` (see below).
 - `condition='"atopic dermatitis"'` narrows any search except `disease` to one condition.
 - Pivot dimensions: `company`, `role`, `sponsor_class`, `drug`, `resolved`, `molecule_type`,
-  `phase`, `status`, `study_type`, `start_year`, `condition`, `target` (needs target evidence).
+  `phase`, `status`, `study_type`, `start_year`, `route`, `modality_hint`, `condition`, `target`
+  (needs target evidence).
+- `route` and `modality_hint` are **hints** read from the record's free text (see
+  [Route and modality hints](#route-and-modality-hints)); rows also carry `official_title` and
+  `acronym`.
   Measures: `trials`, `enrollment`, `drugs`, `companies`. Counts are of *distinct* trials, drugs
   or companies.
 - Keyword, disease and drug searches keep industry sponsors by default; pass
@@ -677,7 +681,8 @@ $ trialmap cache info
 ```
 
 `trials` writes three files:
-- `<out>_trials.csv`: one row per (trial, company, role).
+- `<out>_trials.csv`: one row per (trial, company, role), with the official title, acronym,
+  each intervention's description, and `routes` and `modality_hints` (see below).
 - `<out>_drugs.csv`: intervention → asset.
 - `<out>_assets.csv`: the company × asset pipeline.
 
@@ -685,6 +690,29 @@ With `--rwe` it also writes `<out>_rwe.csv`: each resolved asset row with its re
 evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`, and the opt-in
 `patents`, `crl` and `mechanism`). `--fallback-names` retries shorter forms of company names
 that find nothing.
+
+### Route and modality hints
+
+ClinicalTrials.gov has no field for how a drug is given or what kind of drug it is, but
+registrants often say so in the official title or the intervention description ("a T-cell
+Redirecting Bispecific Antibody", "Administered intravenous (IV)"). `trialmap.hints` looks for
+those phrases with two plain keyword maps you can read and replace, `ROUTE_PATTERNS` (intravenous,
+subcutaneous, oral, intramuscular, inhaled, intratumoral, intrathecal, topical) and
+`MODALITY_PATTERNS` (T-cell engager, antibody-drug conjugate, CAR-T, cell therapy, radioligand,
+bispecific, antibody, vaccine, oligonucleotide, gene therapy, degrader).
+
+- **They are hints, not facts.** An empty value means no phrase matched, not that there is no
+  route or modality. For a drug that resolves, prefer `molecule_type` and `--targets`.
+- **They help most with research codes** that no database knows yet: in a landscape row, a drug
+  takes its hints from its own intervention text, and an unresolved code with none falls back to
+  the trial titles. So in a T-cell engager trial given with ruxolitinib, only the code is tagged.
+- `trials` lists every hint for the trial (`T-cell engager|bispecific|antibody`); a landscape row
+  keeps the most specific one, so it can be a pivot key.
+
+```console
+$ trialmap landscape 'JNJ-88549968 OR INCA035784 OR DMR-001' --by drug --all-sponsors \
+    --pivot modality_hint,phase
+```
 
 `landscape` writes `<out>_landscape.csv` (one row per trial, company and drug, plus evidence
 columns with `--rwe`), `<out>_drugs.csv` and `<out>_trials.csv`. With `--pivot ROWS[,COLUMNS]`
