@@ -21,7 +21,8 @@ and adds **real-world evidence** from public sources (FDA approvals, adverse-eve
 observational studies, PubMed), **US patents and exclusivities** (FDA Orange and Purple Books)
 and **drug targets and mechanisms** (Open Targets). One search joins all of it into a
 **landscape**, including which approved drugs lose protection soon and which phase 3 drugs are
-ready to replace them.
+ready to replace them. From a disease it can also build **drug repurposing hypotheses** for
+expert review.
 
 ```console
 $ pip install trialmap              # core: httpx + platformdirs
@@ -69,6 +70,7 @@ They only show where data comes from, and trialmap is not affiliated with or end
 - **Landscape in one search** — Search a disease, drug, keyword, company or target once and get every trial, sponsor and drug joined into one table: pivot it by company × phase, target × phase, drug × condition, or anything else, and export it. Optionally add real-world evidence, patents and targets.
 - **Loss-of-exclusivity watch** — For a disease, list the approved drugs whose US patents and exclusivities run out in the next few years, next to the phase 3 drugs not yet approved, and which of them act on the same target.
 - **Mechanism landscape** — Start from a target (`IL13`, `JAK1`): every drug acting on it, every trial of those drugs, optionally for one disease.
+- **Repurposing hypotheses**: Start from a disease: its top targets, the drugs that act on them, which of those are already approved or in development for it, and which are not, each with trial, literature, boxed-warning and exclusivity context. A list for experts to review, not evidence that a drug works.
 - **No-code researcher interface** — The bundled [Streamlit demo app](https://github.com/robertkalapurackal/trialmap/tree/main/app/demo) lets non-programmers search trials, resolve drugs, build pipelines, pull real-world evidence and explore landscapes, patents and targets from a browser. Run it locally with one Docker command.
 
 ## Why
@@ -85,6 +87,7 @@ ClinicalTrials.gov retired its classic API in 2024. Existing wrappers leave gaps
 | Real-world evidence | — | openFDA approvals + FAERS, observational studies, PubMed counts |
 | Patents and exclusivity | — | FDA Orange and Purple Books: patents, exclusivities, generics, biosimilars |
 | Targets and mechanisms | — | Open Targets: drug → targets, target → drugs, search trials by target |
+| Repurposing hypotheses | none | disease → targets → drugs not yet developed for it, with trial, literature, label and exclusivity context |
 
 ## Quick start: the API client
 
@@ -572,6 +575,84 @@ TLL-018                  1  NOT_YET_RECRUITING 1          2026  Hangzhou Highlig
   that share a target with a drug losing protection.
 - The Landscape page of the demo app has the same report as a **Loss of exclusivity** tab.
 
+## Drug repurposing: hypotheses from a disease
+
+> **What this is.** A list of hypotheses for experts to review: existing drugs that act on the
+> proteins a disease depends on, but are not developed for it. It is **not** evidence that a drug
+> works for the disease, and it is not medical, legal or investment advice.
+
+`trialmap.repurposing` starts from a disease and uses [Open Targets](https://platform.opentargets.org/)
+to find its **targets** (the proteins that matter in the disease, ranked by evidence), then the
+**drugs** that act on those targets. It splits those drugs into the ones already approved for the
+disease, the ones already in development for it, and the rest: the **candidates**.
+
+```python
+from trialmap.repurposing import repurpose
+
+report = repurpose("chronic myeloid leukemia", targets=10)  # or an ID: "MONDO_0011996"
+[a.target.symbol for a in report.targets[:3]]  # ['ABL1', 'BCR', 'KIT']
+[d.drug for d in report.approved][:3]  # ['ASCIMINIB', 'BOSUTINIB', 'BUSULFAN']
+for c in report.candidates[:3]:
+    print(c.drug, c.max_stage, c.lanes_agreeing, [t.target.symbol for t in c.targets])
+report.candidate_rows()  # flat rows for a CSV or a data frame; report.to_dict() for JSON
+```
+
+How it works, in order:
+
+1. **Disease.** An ontology ID (`MONDO_0011996`), a `Disease` object, or an *exact* disease name.
+   A name that is not an exact match (`"CML"`) raises `AmbiguousDiseaseError`, which carries the
+   ranked hits in `.hits` so an application can show a picker. The first search hit is never
+   taken on trust.
+2. **Targets.** The top `targets` by Open Targets' association score (a ranking of evidence, not a
+   probability).
+3. **Drugs.** Every drug acting on those targets, with salt forms merged into their parent
+   molecule (`IMATINIB MESYLATE` into `IMATINIB`; the parent's name is shown and the salt names
+   are kept in `salts`).
+4. **Filters.** `actions="inhibiting"` keeps drugs that lower a target's activity (inhibitors,
+   antagonists, blockers, degraders...), checked for each drug and target pair, so an agonist such
+   as becaplermin never shows up as a CML candidate. Use `"any"` or your own set of action
+   types. `min_stage` drops drugs that never got that far (and drugs with an unknown stage).
+5. **Lanes.** Each candidate gets three lines of support, each with a count behind it:
+
+| Lane | Agrees when (defaults) | Comes with |
+|---|---|---|
+| target | one of its targets is in the disease's top list, the drug's action on it is allowed, and at least 2 *non-clinical* kinds of evidence (genetics, somatic mutation, literature, animal models...) score 0.5 or more | the target and those kinds of evidence |
+| trial | at least 1 interventional ClinicalTrials.gov study of the drug in the disease | counts by status, NCT IDs |
+| literature | at least 3 PubMed papers with both drug and disease in the title or abstract | the count and the PubMed query |
+
+   Thresholds are parameters (`LaneThresholds`). A lane that was not looked up or failed is
+   reported as such (`status` is `failed` or `not_looked_up`, `value` is `None`), which is
+   different from a lookup that found nothing (`not_supported`, `value` 0).
+6. **Context.** Boxed-warning body systems from US labels (`FdaLabelSource`), whether a generic
+   is marketed and when protection ends (`FdaExclusivitySource`), and the other diseases the
+   drug is used for.
+
+The cheap Open Targets fields (target lane, stage, other indications) are computed for every
+candidate. The lookups on ClinicalTrials.gov, PubMed and openFDA run for the first
+`max_candidates` (default 50), in report order (furthest stage, then number of supported targets,
+then name); `report.not_enriched` says how many were skipped. Lookups run on a few threads
+(`workers`), each source within its own rate limit, and `progress(step, done, total)` lets an
+application show a stepper (`PROGRESS_STEPS` lists the steps).
+
+Read the result for what it is:
+
+- **The lanes are not independent.** Trials produce papers, and Open Targets' indications come
+  from trials. `lanes_agreeing` is a count for sorting and reading, not a score, and there is no
+  single ranking.
+- **Inhibition is an assumption.** The default filter treats lowering a target's activity as the
+  right direction. For loss-of-function diseases that is wrong: the right drug *restores* activity.
+- **A trial is a registration, and a paper mention is a mention.** Neither says the drug worked.
+- **No boxed-warning flag is not a safety claim.** The flags are a keyword match on label text
+  (`BOXED_WARNING_ORGANS`, a plain constant you can read and replace); each shows the phrase, its
+  sentence and the label it came from. A drug with no US label shows `no_label`, not "safe".
+- **Names are matched exactly** and the result is deterministic: no model scores or guesses
+  anything. The same data gives the same report. Keep `report.data_dates` (the Open Targets
+  release and the source dates) with your outputs.
+
+Open Targets data is CC0, and its mechanisms come from ChEMBL (CC BY-SA 3.0): attribute ChEMBL
+and the release when you publish results. openFDA data is public domain but unvalidated. See
+[Data sources and terms](#data-sources-and-terms).
+
 ## Command line
 
 ```console
@@ -668,7 +749,7 @@ governed by each provider's terms:
 | [ChEMBL](https://chembl.gitbook.io/chembl-interface-documentation/about) (EMBL-EBI) | antibody/code → name | **CC BY-SA 3.0.** Attribute ChEMBL. Commercial use is allowed. Data derived from it that you *redistribute* must be shared under the same licence: that includes trialmap's resolver cache and exports with ChEMBL names, if you share them. ChEMBL's computed compound properties come from commercial software and carry its terms (trialmap does not read them). |
 | [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/programmatic-access) (NCBI) | small-molecule/peptide synonyms | NCBI usage policy: keep to ≤ 5 requests/second (the default here). Individual depositors' records may carry their own terms. |
 | [NCI Thesaurus / EVS](https://evs.nci.nih.gov/) (NCI) | optional resolver | NCIt is published under CC BY 4.0. Attribute NCI. |
-| [openFDA](https://open.fda.gov/terms/) (U.S. FDA) | approvals, labels, FAERS adverse events | Public domain (see the [openFDA licence](https://open.fda.gov/license/)). The data is unvalidated: don't use it for medical decisions, and don't imply FDA endorsement. ≤ 240 requests/minute without a key. |
+| [openFDA](https://open.fda.gov/terms/) (U.S. FDA) | approvals, labels and boxed warnings, FAERS adverse events | Public domain (see the [openFDA licence](https://open.fda.gov/license/)). The data is unvalidated: don't use it for medical decisions, and don't imply FDA endorsement. ≤ 240 requests/minute without a key. |
 | [Orange Book](https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book) and [Purple Book](https://purplebooksearch.fda.gov/) (U.S. FDA) | patents, exclusivities, generics, biosimilars | Public domain. Monthly bulk files, downloaded on first use and kept 30 days. Listed patents only; don't use the dates as legal advice. |
 | [Complete Response Letters](https://open.fda.gov/apis/transparency/completeresponseletters/) (U.S. FDA, via openFDA) | rejected applications, and why | Public domain ([openFDA licence](https://open.fda.gov/license/)). Bulk file, downloaded on first use and kept 30 days. Redacted by FDA; mostly 2020 on. |
 | [Open Targets Platform](https://platform-docs.opentargets.org/licence) (EMBL-EBI and partners) | drug targets and mechanisms | Open Targets' own data is CC0, but each source it integrates keeps its own licence (listed on the licence page). The mechanisms trialmap reads come from ChEMBL: attribute ChEMBL (CC BY-SA 3.0) when you publish them. |

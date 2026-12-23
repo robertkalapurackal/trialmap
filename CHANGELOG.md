@@ -6,11 +6,49 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
+Drug repurposing hypotheses: from a disease to existing drugs that act on its targets but are not
+developed for it. The output is a list for expert review. It is not evidence that a drug works,
+and it is not medical, legal or investment advice.
+
 ### Added
 
+- **`trialmap.repurposing.repurpose`**: a disease in (an ID, a `Disease`, or an exact name), a
+  `RepurposingReport` out: the disease's top targets, the drugs approved for it, the drugs in
+  development for it, and the candidates. Salt forms are merged into their parent molecule.
+  Candidates are filtered by action type (default: inhibiting actions, per drug and target pair)
+  and stage, and carry three lanes of support (target, trial, literature) with thresholds as
+  parameters, boxed-warning body systems, exclusivity and generic availability, other
+  indications, and links. A lane says whether it found nothing (`not_supported`), could not look
+  (`failed`) or was not looked up. Expensive lookups run for the first `max_candidates` (default
+  50) only, on a bounded number of threads, with a `progress` callback for steppers.
+- **Open Targets, diseases:** `OpenTargetsClient.find_disease`, `get_disease`, `resolve_disease`,
+  `disease_targets`, `disease_drugs`, `drug_indications` (batched) and `data_release`; the types
+  `Disease`, `TargetAssociation`, `Indication`; `INHIBITING_ACTIONS`, `action_matcher` and
+  `stage_rank`. A disease name must match exactly: otherwise `AmbiguousDiseaseError` (or
+  `DiseaseNotFoundError`) carries the ranked hits in `.hits`.
+- `DrugInfo.parent_id`, `parent_name`, `merge_key` and `display_name`: the parent molecule of a
+  salt form, read from Open Targets.
+- **`FdaLabelSource`** (`fda_label`): which body systems the boxed warning on a drug's US labels
+  names, from a visible keyword map (`BOXED_WARNING_ORGANS`). Three states (a boxed warning,
+  labels but none, no US label), the matched phrase and sentence, and the label's set ID and date.
+  No flag is not a safety claim.
+- **`CtgovInterventionalSource`** (`ctgov_interventional`): interventional ClinicalTrials.gov
+  studies of a drug, optionally in a condition, with counts by status and the most recent studies.
+- `PubMedSource(condition=..., condition_synonyms=...)`: counts papers with both the drug and the
+  disease in the title or abstract. The source name stays `pubmed`.
 - README: a "How it works" section with an architecture diagram and a data integration diagram
   (`docs/images/`, PNG with editable SVG, with the logos of the data sources). The images use
   absolute URLs so they show on PyPI.
+
+### Changed
+
+- `RweCollector` caches a source's answer under the drug plus the source's optional
+  `cache_scope`, so a count for "imatinib AND a disease" never answers for plain "imatinib".
+  Sources without a `cache_scope` use the same keys as before, so existing caches stay valid.
+- `OpenTargetsClient.target_drugs` also reads each drug's parent molecule (one more field in the
+  same request).
 
 ### Security
 
@@ -180,7 +218,8 @@ replace them.
 - **CLI:** `trialmap trials | resolve | rwe | cache`, writing CSV or JSON; `trials --rwe` adds
   an `<out>_rwe` file.
 
-[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/robertkalapurackal/trialmap/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/robertkalapurackal/trialmap/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/robertkalapurackal/trialmap/compare/v0.1.2...v0.2.0
