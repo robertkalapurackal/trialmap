@@ -15,6 +15,8 @@ from ._raw import (
     VersionDict,
 )
 from .study import (
+    COMPARATOR_ARM_TYPES,
+    ArmGroup,
     DateInfo,
     Intervention,
     Organization,
@@ -25,6 +27,8 @@ from .study import (
 )
 
 __all__ = [
+    "COMPARATOR_ARM_TYPES",
+    "ArmGroup",
     "DateInfo",
     "EnumInfoDict",
     "FieldNodeDict",

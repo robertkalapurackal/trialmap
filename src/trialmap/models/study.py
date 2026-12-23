@@ -22,6 +22,8 @@ from ._raw import (
 )
 
 __all__ = [
+    "COMPARATOR_ARM_TYPES",
+    "ArmGroup",
     "DateInfo",
     "Intervention",
     "Organization",
@@ -32,6 +34,11 @@ __all__ = [
 ]
 
 SponsorRole = Literal["lead", "collaborator"]
+
+COMPARATOR_ARM_TYPES: frozenset[str] = frozenset(
+    {"ACTIVE_COMPARATOR", "PLACEBO_COMPARATOR", "SHAM_COMPARATOR"}
+)
+"""Arm types that hold what a drug is measured against, not the drug under test."""
 
 
 def _get(d: Mapping[str, Any] | None, *path: str) -> Any:
@@ -111,6 +118,34 @@ class Intervention:
 
 
 @dataclass(frozen=True, slots=True)
+class ArmGroup:
+    """One entry of ``armsInterventionsModule.armGroups``.
+
+    ``type`` is e.g. ``EXPERIMENTAL``, ``ACTIVE_COMPARATOR``, ``PLACEBO_COMPARATOR``,
+    ``NO_INTERVENTION`` or ``OTHER``. ``intervention_names`` are as the record gives them,
+    ``"Drug: Ruxolitinib"``.
+    """
+
+    label: str
+    type: str | None = None
+    description: str | None = None
+    intervention_names: tuple[str, ...] = ()
+
+    @classmethod
+    def from_raw(cls, d: Mapping[str, Any]) -> ArmGroup:
+        return cls(
+            label=str(d.get("label") or ""),
+            type=d.get("type"),
+            description=d.get("description"),
+            intervention_names=_strs(d.get("interventionNames")),
+        )
+
+
+def _fold(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+@dataclass(frozen=True, slots=True)
 class Study:
     """A ClinicalTrials.gov study record.
 
@@ -145,10 +180,26 @@ class Study:
     phases: tuple[str, ...] = ()
     allocation: str | None = None
     primary_purpose: str | None = None
+    intervention_model: str | None = None
+    masking: str | None = None
     enrollment: int | None = None
     enrollment_type: str | None = None
-    # interventions
+    # arms and interventions
+    arm_groups: tuple[ArmGroup, ...] = ()
     interventions: tuple[Intervention, ...] = ()
+    # eligibility
+    healthy_volunteers: bool | None = None
+    sex: str | None = None
+    minimum_age: str | None = None
+    maximum_age: str | None = None
+    std_ages: tuple[str, ...] = ()
+    # outcomes and sites
+    primary_outcomes: tuple[str, ...] = ()
+    countries: tuple[str, ...] = ()
+    """Distinct countries of the trial's sites, in the order the record first lists them."""
+    site_count: int | None = None
+    """Number of sites listed; ``None`` when the record lists none (or locations were not
+    requested), not ``0``."""
     # derived (MeSH terms assigned by NLM)
     condition_mesh_terms: tuple[str, ...] = ()
     intervention_mesh_terms: tuple[str, ...] = ()
@@ -162,6 +213,9 @@ class Study:
         status = _get(p, "statusModule") or {}
         spons = _get(p, "sponsorCollaboratorsModule") or {}
         design = _get(p, "designModule") or {}
+        elig = _get(p, "eligibilityModule") or {}
+        healthy = elig.get("healthyVolunteers")
+        locations = _get(p, "contactsLocationsModule", "locations") or []
         derived = raw.get("derivedSection") or {}
 
         org = ident.get("organization")
@@ -195,12 +249,37 @@ class Study:
             phases=_strs(design.get("phases")),
             allocation=_get(design, "designInfo", "allocation"),
             primary_purpose=_get(design, "designInfo", "primaryPurpose"),
+            intervention_model=_get(design, "designInfo", "interventionModel"),
+            masking=_get(design, "designInfo", "maskingInfo", "masking"),
             enrollment=int(enrollment) if isinstance(enrollment, (int, float)) else None,
             enrollment_type=_get(design, "enrollmentInfo", "type"),
+            arm_groups=tuple(
+                ArmGroup.from_raw(a)
+                for a in _get(p, "armsInterventionsModule", "armGroups") or []
+                if isinstance(a, Mapping)
+            ),
             interventions=tuple(
                 Intervention.from_raw(i)
                 for i in _get(p, "armsInterventionsModule", "interventions") or []
             ),
+            healthy_volunteers=healthy if isinstance(healthy, bool) else None,
+            sex=elig.get("sex"),
+            minimum_age=elig.get("minimumAge"),
+            maximum_age=elig.get("maximumAge"),
+            std_ages=_strs(elig.get("stdAges")),
+            primary_outcomes=tuple(
+                str(o["measure"])
+                for o in _get(p, "outcomesModule", "primaryOutcomes") or []
+                if isinstance(o, Mapping) and o.get("measure")
+            ),
+            countries=tuple(
+                dict.fromkeys(
+                    str(loc["country"])
+                    for loc in locations
+                    if isinstance(loc, Mapping) and loc.get("country")
+                )
+            ),
+            site_count=len(locations) if locations else None,
             condition_mesh_terms=tuple(
                 str(m["term"])
                 for m in _get(derived, "conditionBrowseModule", "meshes") or []
@@ -222,6 +301,42 @@ class Study:
             ((self.lead_sponsor, "lead"),) if self.lead_sponsor else ()
         )
         return lead + tuple((c, "collaborator") for c in self.collaborators)
+
+    def arm_types(self, intervention: Intervention) -> tuple[str, ...]:
+        """Types of the arms an intervention is given in, e.g. ``("EXPERIMENTAL",)``.
+
+        Matched on the intervention's arm labels, else on the arms' intervention names
+        (``"Drug: X"``). Empty when the record does not link them.
+        """
+        labels = {_fold(x) for x in intervention.arm_group_labels}
+        name = _fold(f"{intervention.type or ''}: {intervention.name}")
+        bare = _fold(intervention.name)
+        types: dict[str, None] = {}
+        for arm in self.arm_groups:
+            if not arm.type:
+                continue
+            names = {_fold(n) for n in arm.intervention_names}
+            if (
+                _fold(arm.label) in labels
+                or name in names
+                or (not labels and any(n.split(": ", 1)[-1] == bare for n in names))
+            ):
+                types[arm.type] = None
+        return tuple(types)
+
+    def arm_role(self, intervention: Intervention) -> str | None:
+        """``experimental`` if any arm giving the intervention tests it, ``comparator`` if it
+        is only in comparator arms, the lower-cased arm type otherwise (``other``), ``None``
+        when the record does not say. A drug added to the tested drug in the experimental
+        arm (a combination or backbone) is ``experimental`` too."""
+        types = self.arm_types(intervention)
+        if not types:
+            return None
+        if "EXPERIMENTAL" in types:
+            return "experimental"
+        if all(t in COMPARATOR_ARM_TYPES for t in types):
+            return "comparator"
+        return next(t for t in types if t not in COMPARATOR_ARM_TYPES).lower()
 
     @property
     def url(self) -> str | None:

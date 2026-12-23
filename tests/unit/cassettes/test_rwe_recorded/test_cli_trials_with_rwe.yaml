@@ -11,7 +11,7 @@ interactions:
       host:
       - clinicaltrials.gov
     method: GET
-    uri: https://clinicaltrials.gov/api/v2/studies?fields=protocolSection.identificationModule%7CprotocolSection.statusModule%7CprotocolSection.sponsorCollaboratorsModule%7CprotocolSection.conditionsModule%7CprotocolSection.designModule%7CprotocolSection.armsInterventionsModule%7CderivedSection.conditionBrowseModule%7CderivedSection.interventionBrowseModule%7ChasResults&format=json&pageSize=3&query.spons=%22National+Cancer+Institute+%28NCI%29%22
+    uri: https://clinicaltrials.gov/api/v2/studies?fields=protocolSection.identificationModule%7CprotocolSection.statusModule%7CprotocolSection.sponsorCollaboratorsModule%7CprotocolSection.conditionsModule%7CprotocolSection.designModule%7CprotocolSection.armsInterventionsModule%7CprotocolSection.eligibilityModule.healthyVolunteers%7CprotocolSection.eligibilityModule.sex%7CprotocolSection.eligibilityModule.minimumAge%7CprotocolSection.eligibilityModule.maximumAge%7CprotocolSection.eligibilityModule.stdAges%7CprotocolSection.outcomesModule.primaryOutcomes.measure%7CprotocolSection.contactsLocationsModule.locations.country%7CderivedSection.conditionBrowseModule%7CderivedSection.interventionBrowseModule%7ChasResults&format=json&pageSize=3&query.spons=%22National+Cancer+Institute+%28NCI%29%22
   response:
     body:
       string: '{"studies":[
