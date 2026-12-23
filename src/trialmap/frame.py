@@ -14,6 +14,13 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING, Any, Literal
 
+from .hints import (
+    drug_intervention_text,
+    intervention_text,
+    modality_hints,
+    route_hints,
+    study_text,
+)
 from .models import Study
 
 if TYPE_CHECKING:
@@ -57,6 +64,8 @@ def _base_row(s: Study, sep: str) -> dict[str, Any]:
         "keywords": sep.join(s.keywords),
         "interventions": sep.join(i.name for i in s.interventions),
         "intervention_types": sep.join(i.type or "" for i in s.interventions),
+        "routes": sep.join(route_hints(*drug_intervention_text(s))),
+        "modality_hints": sep.join(modality_hints(*study_text(s))),
         "condition_mesh_terms": sep.join(s.condition_mesh_terms),
         "intervention_mesh_terms": sep.join(s.intervention_mesh_terms),
         "has_results": s.has_results,
@@ -86,6 +95,9 @@ def study_rows(
                         "intervention_name": i.name if i else None,
                         "intervention_other_names": sep.join(i.other_names) if i else None,
                         "intervention_description": i.description if i else None,
+                        "intervention_routes": sep.join(route_hints(*intervention_text(i)))
+                        if i
+                        else None,
                     }
                 )
         elif explode == "sponsors":

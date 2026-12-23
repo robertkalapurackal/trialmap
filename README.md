@@ -305,6 +305,26 @@ with RweCollector() as rwe:  # all four sources; 30-day on-disk cache
 | `FdaApprovalsSource` | `fda_approvals` | approved in the US, NDA / BLA / ANDA counts, first and latest original approval, marketed, labels, boxed warning |
 | `FdaAdverseEventsSource` | `fda_adverse_events` | FAERS reports, serious, deaths, top 10 reactions |
 | `PubMedSource` | `pubmed` | articles mentioning the drug, those that are observational / real-world (`RWE_FILTER`), share |
+| `CtgovInterventionalSource` | `ctgov_interventional` | interventional trials of the drug: total, active, completed, stopped, counts by status, latest start, most recent trials |
+| `FdaLabelSource` | `fda_label` | boxed warning on the US labels (`boxed_warning`, `no_boxed_warning` or `no_label`), labels read, body systems flagged (`BOXED_WARNING_ORGANS`) with the matching sentence |
+
+The last two are not among the four default sources: pass them to `RweCollector([...])`.
+`trialmap.repurposing` uses both.
+
+**For one disease:** `PubMedSource(condition="chronic myeloid leukemia", condition_synonyms=("CML",))`
+counts papers that mention both the drug and the disease, and `CtgovInterventionalSource(condition=...)`
+counts the drug's trials in that disease. Counts for different conditions are cached separately.
+
+```python
+from trialmap.rwe import CtgovInterventionalSource, FdaLabelSource, PubMedSource, RweCollector
+
+cml = "chronic myeloid leukemia"
+sources = [CtgovInterventionalSource(condition=cml), PubMedSource(condition=cml), FdaLabelSource()]
+with RweCollector(sources) as rwe:
+    profile = rwe.collect("dasatinib")
+    profile.get("ctgov_interventional").metrics  # n_studies, n_active, n_completed, ...
+    profile.get("fda_label").metrics  # state, organs, ...
+```
 
 **How to read the numbers:**
 - **FAERS counts reports, not patients or rates.** Widely used drugs collect more reports, and
@@ -472,7 +492,11 @@ ls.to_csv("ad_landscape.csv")  # or ls.to_frame() with pandas
   (`"Name | alias"`, as in a companies file) or `target` (see below).
 - `condition='"atopic dermatitis"'` narrows any search except `disease` to one condition.
 - Pivot dimensions: `company`, `role`, `sponsor_class`, `drug`, `resolved`, `molecule_type`,
-  `phase`, `status`, `study_type`, `start_year`, `condition`, `target` (needs target evidence).
+  `phase`, `status`, `study_type`, `start_year`, `route`, `modality_hint`, `condition`, `target`
+  (needs target evidence).
+- `route` and `modality_hint` are **hints** read from the record's free text (see
+  [Route and modality hints](#route-and-modality-hints)); rows also carry `official_title` and
+  `acronym`.
   Measures: `trials`, `enrollment`, `drugs`, `companies`. Counts are of *distinct* trials, drugs
   or companies.
 - Keyword, disease and drug searches keep industry sponsors by default; pass
@@ -498,6 +522,25 @@ with OpenTargetsClient() as ot:
     il13 = ot.find_target("IL-13")  # symbol, name or Ensembl ID
     [d.name for d in ot.target_drugs(il13)]  # ['LEBRIKIZUMAB', 'TRALOKINUMAB', 'CENDAKIMAB', ...]
 ```
+
+From a disease, the same client finds its targets and drugs (this is what
+[drug repurposing](#drug-repurposing-hypotheses-from-a-disease) is built on):
+
+```python
+with OpenTargetsClient() as ot:
+    ot.data_release()  # '26.09': keep it with your results, scores change between releases
+    cml = ot.resolve_disease("chronic myeloid leukemia")  # or an ID: "MONDO_0011996"
+    ot.find_disease("CML", size=3)  # search hits, best first; resolve_disease("CML") raises
+    [(a.target.symbol, round(a.score, 2)) for a in ot.disease_targets(cml, size=3)]
+    # [('ABL1', 0.84), ('BCR', 0.83), ('KIT', 0.71)]
+    drugs = ot.disease_drugs(cml)  # every drug linked to the disease, furthest stage first
+    ot.drug_indications(["CHEMBL941"])  # imatinib → every disease it has been taken to
+```
+
+- A name must match a disease exactly: `resolve_disease("CML")` raises `AmbiguousDiseaseError`
+  with the ranked hits in `.hits`, and an unknown ID raises `DiseaseNotFoundError`.
+- A salt form knows its parent molecule: `ASCIMINIB HYDROCHLORIDE` has `parent_name`
+  `ASCIMINIB`, and `display_name` and `merge_key` let you count the two as one drug.
 
 Search trials by target, optionally for one disease, and pivot by target:
 
@@ -677,7 +720,8 @@ $ trialmap cache info
 ```
 
 `trials` writes three files:
-- `<out>_trials.csv`: one row per (trial, company, role).
+- `<out>_trials.csv`: one row per (trial, company, role), with the official title, acronym,
+  each intervention's description, and `routes` and `modality_hints` (see below).
 - `<out>_drugs.csv`: intervention → asset.
 - `<out>_assets.csv`: the company × asset pipeline.
 
@@ -685,6 +729,31 @@ With `--rwe` it also writes `<out>_rwe.csv`: each resolved asset row with its re
 evidence columns. `--rwe-sources` picks the sources (`ctgov,fda,faers,pubmed`, and the opt-in
 `patents`, `crl` and `mechanism`). `--fallback-names` retries shorter forms of company names
 that find nothing.
+
+### Route and modality hints
+
+ClinicalTrials.gov has no field for how a drug is given or what kind of drug it is, but
+registrants often say so in the official title or the intervention description ("a T-cell
+Redirecting Bispecific Antibody", "Administered intravenous (IV)"). `trialmap.hints` looks for
+those phrases with two plain keyword maps you can read and replace, `ROUTE_PATTERNS` (intravenous,
+subcutaneous, oral, intramuscular, inhaled, intratumoral, intrathecal, topical) and
+`MODALITY_PATTERNS` (T-cell engager, antibody-drug conjugate, CAR-T, cell therapy, radioligand,
+bispecific, antibody, vaccine, oligonucleotide, gene therapy, degrader).
+
+- **They are hints, not facts.** An empty value means no phrase matched, not that there is no
+  route or modality. For a drug that resolves, prefer `molecule_type` and `--targets`.
+- **They help most with research codes** that no database knows yet: in a landscape row, a drug
+  takes its hints from its own intervention text, and an unresolved code with none falls back to
+  the trial titles. So in a T-cell engager trial given with ruxolitinib, only the code is tagged.
+- **Routes come only from the drug interventions' own text**, never from titles: titles describe
+  the disease, and "stage IIIB/IV" or "oral squamous cell carcinoma" are not routes.
+- `trials` lists every hint for the trial (`T-cell engager|bispecific|antibody`); a landscape row
+  keeps the most specific one, so it can be a pivot key.
+
+```console
+$ trialmap landscape 'JNJ-88549968 OR INCA035784 OR DMR-001' --by drug --all-sponsors \
+    --pivot modality_hint,phase
+```
 
 `landscape` writes `<out>_landscape.csv` (one row per trial, company and drug, plus evidence
 columns with `--rwe`), `<out>_drugs.csv` and `<out>_trials.csv`. With `--pivot ROWS[,COLUMNS]`

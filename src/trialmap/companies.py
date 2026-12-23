@@ -20,6 +20,7 @@ from typing import Any, Literal
 
 from .client import CTGovClient
 from .enums import AgencyClass
+from .hints import drug_intervention_text, modality_hints, route_hints, study_text
 from .models import SponsorRole, Study
 from .query import StudyQuery
 
@@ -278,6 +279,8 @@ class TrialSponsor:
             "sponsor_class": self.sponsor_class,
             "nct_id": s.nct_id,
             "brief_title": s.brief_title,
+            "official_title": s.official_title,
+            "acronym": s.acronym,
             "overall_status": s.overall_status,
             "phases": sep.join(s.phases),
             "study_type": s.study_type,
@@ -288,10 +291,21 @@ class TrialSponsor:
             "enrollment": s.enrollment,
             "conditions": sep.join(s.conditions),
             "interventions": sep.join(f"{i.type}: {i.name}" for i in s.interventions),
+            "intervention_descriptions": sep.join(
+                _one_line(i.description, sep) for i in s.interventions
+            ),
+            "routes": sep.join(route_hints(*drug_intervention_text(s))),
+            "modality_hints": sep.join(modality_hints(*study_text(s))),
             "lead_sponsor": s.lead_sponsor.name if s.lead_sponsor else None,
             "collaborators": sep.join(c.name for c in s.collaborators),
             "url": s.url,
         }
+
+
+def _one_line(text: str | None, sep: str) -> str:
+    """Free text on one line, without ``sep``, so a joined column splits back into one entry
+    per intervention."""
+    return " ".join((text or "").replace(sep, " ").split())
 
 
 def _dedupe(rows: Iterable[TrialSponsor]) -> list[TrialSponsor]:
