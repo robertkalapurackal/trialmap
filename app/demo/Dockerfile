@@ -1,5 +1,6 @@
-# Pin to an explicit Debian release so the base never silently changes.
-FROM python:3.12-slim-bookworm
+# Pin to an explicit Debian release and image digest so the base never silently
+# changes. Dependabot (docker ecosystem) bumps the digest.
+FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
 
 # ── SSL proxy fix (optional) ──────────────────────────────────────────────────
 # Standard networks: nothing to do, leave CA_CERT unset.

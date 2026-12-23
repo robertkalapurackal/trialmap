@@ -22,3 +22,13 @@ updates:
     labels: ["dependencies", "github-actions"]
     commit-message:
       prefix: "chore(ci)"
+
+  # Demo app container base image (digest-pinned)
+  - package-ecosystem: docker
+    directory: /app/demo
+    schedule:
+      interval: weekly
+      day: monday
+    labels: ["dependencies", "docker"]
+    commit-message:
+      prefix: "chore(docker)"
